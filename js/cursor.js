@@ -1,5 +1,6 @@
-// Custom cursor (mouse and trackpad only): an orange dot that leaves a short streak on fast moves. Thin brackets lock
-// onto anything clickable, with a readout of what clicking does. Touch keeps the normal behaviour.
+// Custom cursor (mouse and trackpad only): the usual arrow and pointing hand, hollowed out and drawn like the
+// centerpiece: thin white outlines with a dot on every corner. Over anything clickable the arrow turns into the
+// hand and thin brackets lock onto the target, with a readout of what clicking does. Touch keeps the normal behaviour.
 import { stage, reduceMotion, clamp, hint } from './core.js';
 import { makeReveal, drawText, textWidth, LABEL_COLOR, ACCENT } from './type.js';
 import { state } from './state.js';
@@ -21,7 +22,7 @@ const cur = {
   touch: false, lastDraw: 0, lastT: 0, lastTg: null, lastTgAt: -1, frameMs: 16, slow: false, lastFrame: 0,
   key: '', from: null, to: null, flyStart: -1,   // bracket frame and its fly-out tween
   label: '', labelScr: null, scrText: '',
-  trail: []
+  hand: 0, press: 0      // how far it has turned into the hand, and pressed down (0 to 1)
 };
 const FLY = 0.09;
 
@@ -121,7 +122,7 @@ export function drawCursor(t) {
   ctx.clearRect(0, 0, cv.width, cv.height);
   trackFrameRate();
   // The scene clock restarts when the scene starts; drop anything timed on the old clock
-  if (t < cur.lastT - 0.05) { cur.flyStart = -1; cur.trail = []; cur.scrText = ''; cur.labelScr = null; coordScr = null; }
+  if (t < cur.lastT - 0.05) { cur.flyStart = -1; cur.scrText = ''; cur.labelScr = null; coordScr = null; }
   cur.lastT = t;
   cur.lastDraw = performance.now();   // the loop is alive
   if (!mouseDevice()) { root.classList.remove('cursor-on'); return; }
@@ -135,24 +136,6 @@ export function drawCursor(t) {
   // Slow frames: the system cursor takes over (a canvas cursor would lag), but the readout keeps counting
   if (cur.slow) { root.classList.remove('cursor-on'); drawCoords({ x: grid.ox + ci * C, y: grid.oy + cj * C, w: C, h: C }, t); return; }
   root.classList.add('cursor-on');
-
-  // Trail: the dot swept fast leaves a short fading streak behind it
-  if (!reduceMotion) {
-    const last = cur.trail[cur.trail.length - 1];
-    if (!last || Math.hypot(mx - last.x, my - last.y) > d) cur.trail.push({ x: mx, y: my, at: t });
-  }
-  cur.trail = cur.trail.filter(function (p) { return t - p.at < 0.12; });
-  if (cur.trail.length > 1) {
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = ACCENT;
-    for (let s = 1; s < cur.trail.length; s++) {
-      const a = cur.trail[s - 1], b = cur.trail[s], k = 1 - (t - a.at) / 0.12;
-      ctx.globalAlpha = 0.45 * k;
-      ctx.lineWidth = Math.max(1, 3 * d * k);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
 
   // Resting frame: the grid square under the pointer (jumps in whole squares). Locked: the target, snapped out to the grid.
   // A lock holds for a moment after the pointer slips off a target's edge, so edges don't flicker the frame
@@ -178,8 +161,10 @@ export function drawCursor(t) {
   }
 
   // At rest the dot is the whole cursor; the brackets only show when locked onto something
-  const L = Math.max(3 * u, Math.round(Math.min(fr.w, fr.h) * 0.3));
-  if (cur.key !== 'cell') drawBrackets(ctx, fr.x, fr.y, fr.w, fr.h, Math.min(L, 8 * u), Math.max(1, Math.round(d)), ACCENT);
+  if (cur.key !== 'cell') {
+    const L = Math.max(3 * u, Math.round(Math.min(fr.w, fr.h) * 0.3));
+    drawBrackets(ctx, fr.x, fr.y, fr.w, fr.h, Math.min(L, 8 * u), Math.max(1, Math.round(d)), ACCENT);
+  }
 
   // Readout beside a locked target, coming in letter by letter (again whenever the text changes)
   const readout = cur.key !== 'cell' ? cur.label : '';
@@ -205,16 +190,55 @@ export function drawCursor(t) {
 
   drawCoords(fr, t);
 
-  // The dot, on the exact pointer position: a soft orange glow, an orange dot, and a pale centre that keeps it
-  // readable over anything
-  const bloomR = 9 * d;
-  const bloom = ctx.createRadialGradient(mx, my, 0, mx, my, bloomR);
-  bloom.addColorStop(0, 'rgba(255,107,26,0.45)');
-  bloom.addColorStop(1, 'rgba(255,107,26,0)');
-  ctx.fillStyle = bloom;
-  ctx.beginPath(); ctx.arc(mx, my, bloomR, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = ACCENT;
-  ctx.beginPath(); ctx.arc(mx, my, 3 * d, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#ffe4d1';
-  ctx.beginPath(); ctx.arc(mx, my, 1.3 * d, 0, Math.PI * 2); ctx.fill();
+  drawPointer(mx, my, d);
 }
+
+// ---------- The pointer shapes ----------
+// Outlines in CSS pixels with the click point at (0, 0)
+const ARROW = {
+  pts: [[0, 0], [0, 17], [4, 13], [7, 20], [9.5, 19], [6.5, 12.5], [11.5, 12.5]]
+};
+const HAND = {
+  pts: [[0, 0], [1.7, 1.2], [1.7, 7.4], [3.5, 6.6], [5.2, 7.6], [6.9, 7], [8.6, 8.2], [10.1, 7.9], [11.4, 9.2],
+    [11.4, 14.2], [9.4, 18.6], [2.4, 18.6], [-1.2, 14], [-4.1, 10.6], [-3.9, 9.1], [-2.5, 8.8], [-1.7, 10.2], [-1.7, 1.2]],
+  size: 1.2
+};
+// Pressed while the mouse button is down
+window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch') cur.pressed = true; }, { passive: true });
+window.addEventListener('pointerup', function () { cur.pressed = false; }, { passive: true });
+
+function drawPointer(mx, my, d) {
+  const ease = reduceMotion ? 1 : 0.28;
+  cur.hand += ((cur.key !== 'cell' ? 1 : 0) - cur.hand) * ease;
+  cur.press += ((cur.pressed ? 1 : 0) - cur.press) * (reduceMotion ? 1 : 0.35);
+  const scale = d * (1 - 0.12 * cur.press);
+  // Arrow and hand cross-fade, the incoming one popping up a little from smaller
+  [[ARROW, 1 - cur.hand], [HAND, cur.hand]].forEach(function (pair) {
+    const shape = pair[0], a = pair[1];
+    if (a < 0.02) return;
+    const s = scale * (shape.size || 1) * (0.85 + 0.15 * a);
+    const P = shape.pts.map(function (p) { return [mx + p[0] * s, my + p[1] * s]; });
+    const path = function () {
+      ctx.beginPath();
+      P.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+      ctx.closePath();
+    };
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    // A dark halo under the outline so it reads over the white type
+    ctx.globalAlpha = a * 0.6;
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = Math.max(3, 3.2 * d);
+    path(); ctx.stroke();
+    // The outline
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = Math.max(1, 1.3 * d);
+    path(); ctx.stroke();
+    // A dot on every corner
+    ctx.fillStyle = '#ffffff';
+    P.forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 1.05 * d, 0, Math.PI * 2); ctx.fill(); });
+  });
+  ctx.globalAlpha = 1;
+}
+

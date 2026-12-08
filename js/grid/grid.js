@@ -1,4 +1,5 @@
-import { stage, camera, camBase, degToRad, clamp } from '../core.js';
+import { stage, camera, camBase, degToRad, clamp, reduceMotion } from '../core.js';
+import { state } from '../state.js';
 import { ACCENT } from '../type.js';
 import { page } from '../pages.js';
 import { NAME_COLS, drawName } from './name.js';
@@ -7,8 +8,9 @@ import { drawCorners } from './corners.js';
 import { caseOverlay } from '../case.js';
 
 // ---------- The grid universe behind everything ----------
-// An invisible lattice of squares that things are measured in (the name, the cursor readout).
-// The name, the page sweep line, the labels and the corner texts are drawn on this layer.
+// A lattice of squares that things are measured in (the name, the cursor readout). It's invisible except
+// round the cursor, where a dot shows on each square's corner. The name, the page sweep line, the labels and
+// the corner texts are drawn on this layer too.
 const gridCanvas = document.createElement('canvas');
 gridCanvas.className = 'grid';
 gridCanvas.setAttribute('aria-hidden', 'true');
@@ -59,6 +61,9 @@ export function updateGrid(t, dt) {
   const ctx = gctx;
   ctx.clearRect(0, 0, grid.w, grid.h);
 
+  // The lattice, round the cursor
+  drawDots(ctx);
+
   // The name (slides off to the right when the About page opens)
   drawName(ctx, t);
 
@@ -72,6 +77,41 @@ export function updateGrid(t, dt) {
 
   // Corners (inside a case study they go on the veil's canvas, above the case page, so nothing covers them)
   drawCorners(caseOverlay() || ctx, t);
+}
+
+// ---------- Dots: the grid shows round the cursor ----------
+// A soft circle follows the pointer (a little behind it); inside it every square's corner gets a faint dot,
+// brightest in the middle. Only with a mouse or trackpad, and it fades out when the pointer leaves.
+const fineHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+const spot = { x: 0, y: 0, amt: 0, placed: false };
+const SPOT_R = 230;   // CSS pixels
+function drawDots(ctx) {
+  const d = grid.dpr;
+  const on = fineHover.matches && state.hasPointer && state.booted;
+  const sr = stage.getBoundingClientRect();
+  const mx = (state.clientX - sr.left) * d, my = (state.clientY - sr.top) * d;
+  if (on && !spot.placed) { spot.x = mx; spot.y = my; spot.placed = true; }
+  const follow = reduceMotion ? 1 : 0.16;
+  spot.x += (mx - spot.x) * follow;
+  spot.y += (my - spot.y) * follow;
+  spot.amt += ((on ? 1 : 0) - spot.amt) * (reduceMotion ? 1 : 0.08);
+  if (spot.amt < 0.01) return;
+  const C = grid.cell, R = SPOT_R * d;
+  const size = Math.max(1, Math.round(1.5 * d)), half = size / 2;
+  const i0 = Math.ceil((spot.x - R - grid.ox) / C), i1 = Math.floor((spot.x + R - grid.ox) / C);
+  const j0 = Math.ceil((spot.y - R - grid.oy) / C), j1 = Math.floor((spot.y + R - grid.oy) / C);
+  ctx.fillStyle = '#ffffff';
+  for (let j = j0; j <= j1; j++) {
+    const y = grid.oy + j * C;
+    for (let i = i0; i <= i1; i++) {
+      const x = grid.ox + i * C;
+      const k = 1 - Math.hypot(x - spot.x, y - spot.y) / R;
+      if (k <= 0) continue;
+      ctx.globalAlpha = 0.45 * k * k * spot.amt;
+      ctx.fillRect(Math.round(x - half), Math.round(y - half), size, size);
+    }
+  }
+  ctx.globalAlpha = 1;
 }
 
 // Page transition: a thin orange line sweeps across the screen with the page edge, a soft glow trailing behind it.

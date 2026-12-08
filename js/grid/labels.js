@@ -1,5 +1,5 @@
 // ABOUT ME / PORTFOLIO / CONTACT: letters set one by one along a ring round the centerpiece, fixed at 9, 3 and 12 o'clock
-import { stage, reduceMotion, clamp, lerp, camBase } from '../core.js';
+import { stage, reduceMotion, clamp, lerp, smoothstep, camBase } from '../core.js';
 import { makeReveal, revealState, charWidth, drawChar, ACCENT } from '../type.js';
 import { state } from '../state.js';
 import { grid, projectToGrid } from './grid.js';
@@ -131,6 +131,9 @@ export function labelBounds(lab) {
 }
 
 // Hover detection, the selection rail, then the letters themselves
+// The faint ring and the hover rail sit this far in from the letters
+function ringRadius() { return labelGeo.R - labelPx * 3; }
+
 export function drawLabels(ctx, t, dt) {
   placeLabels();
   ctx.globalAlpha = 1;
@@ -159,12 +162,27 @@ export function drawLabels(ctx, t, dt) {
   });
   stage.style.cursor = hoveredLabel ? 'pointer' : '';
 
+  // The ring itself: a faint dashed circle a little inside the letters (the rail runs on it). It sweeps round
+  // during the intro and then drifts slowly.
+  const ringIn = reduceMotion ? 1 : smoothstep(0.35, 1.35, t);
+  if (ringIn > 0) {
+    const d = grid.dpr, rr = ringRadius();
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = Math.max(1, d);
+    ctx.setLineDash([2 * d, 7 * d]);
+    ctx.lineDashOffset = reduceMotion ? 0 : -t * 6 * d;
+    ctx.beginPath(); ctx.arc(labelGeo.cx, labelGeo.cy, rr, -Math.PI / 2, -Math.PI / 2 + ringIn * Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
   // Selection rail: a thin orange arc that draws itself along the hovered word, with a dot at its leading end
   SIDE_LABELS.forEach(function (lab) {
     if (lab.h <= 0.01) return;
     const gs = labelGlyphs.filter(function (g) { return g.label === lab && g.ink; });
     const a0 = gs[0].a, a1 = gs[gs.length - 1].a;
-    const rr = labelGeo.R + lp * 1.5;
+    const rr = ringRadius();
     const k = Math.min(1, lab.h * 1.3), aEnd = lerp(a0, a1, k);
     ctx.globalAlpha = Math.min(1, lab.h * 1.5);
     ctx.strokeStyle = ACCENT;
