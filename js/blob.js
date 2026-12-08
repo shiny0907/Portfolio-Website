@@ -15,7 +15,7 @@ import { ACCENT } from './type.js';
 import { page } from './pages.js';
 
 const PERSPECTIVE = 900;
-const BOOT_DONE = 1.42;   // seconds into the scene: the intro is over and the site takes input
+const BOOT_DONE = 1.3;    // seconds into the scene: the intro is over and the site takes input
 
 const cv = document.createElement('canvas');
 cv.className = 'blob';
@@ -195,7 +195,7 @@ export function pokeBlob(clientX, clientY, t) {
   spinV += (x < blob.cx + blob.offX ? -1 : 1) * 2.2 * k;
 }
 // ---------- Motion state ----------
-const blob = { offX: 0, offY: 0, ease: 0, dirX: 1, dirY: 0, R: 120, r0: 0, alpha: 0, cx: 0, cy: 0 };
+const blob = { offX: 0, offY: 0, ease: 0, dirX: 1, dirY: 0, R: 120, r0: 0, alpha: 0, cx: 0, cy: 0, build: 0 };
 const hover = SIDE_LABELS.map(function () { return { amt: 0, cx: 0, cy: 0 }; });
 
 // R is the invisible wall the blob moves inside, r0 its body radius. It's as big as the screen allows, but the
@@ -244,8 +244,10 @@ export function updateBlob(t) {
   blob.offY += (ty - blob.offY) * 0.06;
   blob.ease += (easeTarget - blob.ease) * 0.06;
 
-  // Fades in as the intro finishes
-  blob.alpha = reduceMotion ? 1 : smoothstep(0.55, 1.35, t);
+  // The intro: it draws itself in, edge by edge from the top down, growing slightly into place (blob.build 0 to 1)
+  blob.build = reduceMotion ? 1 : clamp((t - 0.1) / (state.introQuick ? 0.7 : 1.3), 0, 1);
+  const grow = lerp(0.86, 1, 1 - Math.pow(1 - blob.build, 3));
+  blob.alpha = reduceMotion ? 1 : smoothstep(0.02, 0.15, t);
   if (dive.hidden || blob.alpha <= 0) return;
 
   // Rotation: a slow turn, tilting toward the cursor, plus any spin a click gave it (eases off)
@@ -308,7 +310,7 @@ export function updateBlob(t) {
     // Perspective projection (screen y runs down)
     const zp = z2 * r0;
     const s = PERSPECTIVE / (PERSPECTIVE - zp);
-    let px = x1 * r0 * s, py = -y2 * r0 * s;
+    let px = x1 * r0 * s * grow, py = -y2 * r0 * s * grow;
     // Click ripple: a decaying wave that reaches each vertex a little later the further it is from the click
     for (let j = 0; j < ripples.length; j++) {
       const rp = ripples[j];
@@ -343,6 +345,26 @@ export function updateBlob(t) {
   draw(d);
 }
 
+// ---------- Intro: drawing itself in ----------
+// Each point's turn, 0 (first) to 1 (last): top to bottom in the shape's own space, a little shuffled
+const ORDER = verts.map(function (v, i) { return clamp((1 - v.u[1]) / 2 * 0.85 + ((i * 0.618034) % 1) * 0.15, 0, 1); });
+const START = 0.7, LEN = 0.3;   // when (in blob.build) the last line starts, and how long each takes to draw
+// A line from a to b, drawn only as far as the intro has got: it grows out of whichever end comes first
+function line(ia, ib) {
+  if (ORDER[ia] > ORDER[ib]) { const k = ia; ia = ib; ib = k; }
+  const p = blob.build >= 1 ? 1 : clamp((blob.build - ORDER[ia] * START) / LEN, 0, 1);
+  if (p <= 0) return;
+  const a = verts[ia], b = verts[ib];
+  ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(a.sx + (b.sx - a.sx) * p, a.sy + (b.sy - a.sy) * p); ctx.stroke();
+}
+// A dot's size during the intro: 0 until its first line starts, then up past full size and back
+function dotPop(i) {
+  if (blob.build >= 1) return 1;
+  const s = clamp((blob.build - ORDER[i] * START) / 0.12, 0, 1);
+  const c = 1.70158;
+  return s <= 0 ? 0 : 1 + (c + 1) * Math.pow(s - 1, 3) + c * Math.pow(s - 1, 2);
+}
+
 // ---------- Drawing: back to front ----------
 const items = [];
 for (let i = 0; i < edges.length; i++) items.push({ kind: 0, i: i, z: 0 });
@@ -370,14 +392,16 @@ function draw(d) {
   for (let k = 0; k < items.length; k++) {
     const it = items[k];
     if (it.kind === 0) {
-      const a = verts[edges[it.i][0]], b = verts[edges[it.i][1]];
       ctx.globalAlpha = (it.z < 0 ? 0.13 : 0.5) * meshDim * blob.alpha;
       ctx.strokeStyle = ink;
-      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      line(edges[it.i][0], edges[it.i][1]);
     } else {
       const v = verts[it.i], depth = clamp((v.z + 1) / 2, 0, 1);
-      const r = lerp(1.5, 4.5, depth);
-      ctx.globalAlpha = lerp(0.3, 1.0, depth) * blob.alpha;
+      // During the intro each dot pops on (with a little overshoot) as the lines reach it
+      const pop = dotPop(it.i);
+      if (pop <= 0) continue;
+      const r = lerp(1.5, 4.5, depth) * pop;
+      ctx.globalAlpha = lerp(0.3, 1.0, depth) * blob.alpha * Math.min(1, pop);
       ctx.fillStyle = ink;
       ctx.beginPath(); ctx.arc(v.sx, v.sy, r, 0, Math.PI * 2); ctx.fill();
       if (hot[it.i] > 0) {
@@ -396,7 +420,7 @@ function draw(d) {
     list.forEach(function (e) {
       const a = verts[e[0]], b = verts[e[1]];
       ctx.globalAlpha = w * ((a.z + b.z) / 2 < 0 ? 0.25 : 0.95) * blob.alpha;
-      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      line(e[0], e[1]);
     });
   };
   SHAPE_LIST.forEach(function (sh) { frame(sh.edges, sh.w); });

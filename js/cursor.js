@@ -90,10 +90,10 @@ function frameFor(r, side) {
 
 // Bottom-right corner: which grid square the cursor frame is on, counted from the centre square of the site (0, 0).
 // Y counts up, like a graph. Locked onto a target, it reads the target's centre square.
-// It comes in with the other corner texts, never during the loading screen.
-let coordScr = null, coordsOn = false;
+// It comes in with the other corner texts.
+let coordScr = null;
 function drawCoords(fr, t) {
-  if (!coordsOn || t < CLOCK_APPEAR) return;
+  if (t < CLOCK_APPEAR) return;
   const C = grid.cell, cpx = labelPx;
   const fmt = function (n) { const a = Math.abs(n); return (n < 0 ? '-' : '+') + (a < 10 ? '0' : '') + a; };
   let str = 'X ---  Y ---';   // pointer not seen yet
@@ -116,12 +116,11 @@ function drawCoords(fr, t) {
 }
 
 const READ = { weight: 500, track: 0.08 };
-export function drawCursor(t, loading) {
-  coordsOn = !loading;
+export function drawCursor(t) {
   if (cv.width !== grid.w || cv.height !== grid.h) { cv.width = grid.w; cv.height = grid.h; }
   ctx.clearRect(0, 0, cv.width, cv.height);
   trackFrameRate();
-  // The scene clock restarts when the loading screen hands over; drop anything timed on the old clock
+  // The scene clock restarts when the scene starts; drop anything timed on the old clock
   if (t < cur.lastT - 0.05) { cur.flyStart = -1; cur.trail = []; cur.scrText = ''; cur.labelScr = null; coordScr = null; }
   cur.lastT = t;
   cur.lastDraw = performance.now();   // the loop is alive

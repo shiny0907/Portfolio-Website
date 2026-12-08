@@ -2,6 +2,7 @@
 export const state = {
   mouse: { x: 0, y: 0 }, hasPointer: false, lastMove: -1e9, clientX: 0, clientY: 0,
   booted: false,                       // the intro has finished and the site takes input (set by blob.js)
+  introQuick: false,                   // a repeat visit in this tab: the intro runs faster (set by loader.js)
   rigX: 0, vRigX: 0, rigY: 0, vRigY: 0  // the centerpiece's travel with the pages, in world units (pages.js)
 };
 
