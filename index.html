@@ -7,8 +7,8 @@
 <meta name="description" content="Shining Yu is a UI/UX designer and software engineering student at George Mason University in the Washington DC area, open to Summer 2027 internships.">
 <meta name="author" content="Shining Yu">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#12161b">
-<!-- Tab icon: the eye with its cat ears in chunky 8x8 pixels (SVG for sharp tabs, PNGs for browsers that don't take SVG and for home screens) -->
+<meta name="theme-color" content="#141414">
+<!-- Tab icon: a low-poly wireframe of the blob with one orange vertex (SVG for sharp tabs, PNGs for browsers that don't take SVG and for home screens) -->
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/icons/favicon-16.png" sizes="16x16" type="image/png">
@@ -125,6 +125,19 @@
      "position": 1,
      "item": {
       "@type": "CreativeWork",
+      "name": "Mindset2Learn",
+      "url": "https://mindset2learn.com",
+      "description": "Client website: a live site for an in-home K-12 tutoring company.",
+      "creator": {
+       "@id": "https://shiningyu.com/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "CreativeWork",
       "name": "Colliseam",
       "description": "A community platform for junior developers and designers. Lead Designer and Project Manager for a team of 7; built the full design system in Figma.",
       "creator": {
@@ -134,7 +147,7 @@
     },
     {
      "@type": "ListItem",
-     "position": 2,
+     "position": 3,
      "item": {
       "@type": "CreativeWork",
       "name": "Joshua Edwards",
@@ -146,7 +159,7 @@
     },
     {
      "@type": "ListItem",
-     "position": 3,
+     "position": 4,
      "item": {
       "@type": "CreativeWork",
       "name": "Joe McDavid",
@@ -158,7 +171,7 @@
     },
     {
      "@type": "ListItem",
-     "position": 4,
+     "position": 5,
      "item": {
       "@type": "CreativeWork",
       "name": "Mapalo",
@@ -170,7 +183,7 @@
     },
     {
      "@type": "ListItem",
-     "position": 5,
+     "position": 6,
      "item": {
       "@type": "CreativeWork",
       "name": "Lumnos",
@@ -182,7 +195,7 @@
     },
     {
      "@type": "ListItem",
-     "position": 6,
+     "position": 7,
      "item": {
       "@type": "CreativeWork",
       "name": "GenreTrade",
@@ -194,7 +207,7 @@
     },
     {
      "@type": "ListItem",
-     "position": 7,
+     "position": 8,
      "item": {
       "@type": "CreativeWork",
       "name": "Indesign",
@@ -206,7 +219,7 @@
     },
     {
      "@type": "ListItem",
-     "position": 8,
+     "position": 9,
      "item": {
       "@type": "CreativeWork",
       "name": "Acura",
@@ -223,9 +236,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<!-- Remember where the pointer is from the very first instant, before the modules (and Three.js) have loaded,
+<!-- Remember where the pointer is from the very first instant, before the modules have loaded,
      so the custom cursor can appear right away instead of waiting for the next mouse move -->
 <script>
   window.__ptr = null;
@@ -233,23 +246,19 @@
     addEventListener(n, function (e) { window.__ptr = { clientX: e.clientX, clientY: e.clientY, pointerType: e.pointerType }; }, { passive: true, capture: true });
   });
 </script>
-<!-- Fetch every module in parallel up front (they still only run after main.js checks for WebGL) -->
+<!-- Fetch every module in parallel up front (they only run once main.js has the fonts) -->
 <link rel="modulepreload" href="js/core.js">
+<link rel="modulepreload" href="js/type.js">
 <link rel="modulepreload" href="js/app.js">
 <link rel="modulepreload" href="js/state.js">
-<link rel="modulepreload" href="js/pixel-font.js">
 <link rel="modulepreload" href="js/layout.js">
 <link rel="modulepreload" href="js/pages.js">
 <link rel="modulepreload" href="js/input.js">
-<link rel="modulepreload" href="js/reactions.js">
-<link rel="modulepreload" href="js/gaze.js">
+<link rel="modulepreload" href="js/blob.js">
 <link rel="modulepreload" href="js/about.js">
 <link rel="modulepreload" href="js/portfolio.js">
 <link rel="modulepreload" href="js/contact.js">
 <link rel="modulepreload" href="js/case.js">
-<link rel="modulepreload" href="js/interior.js">
-<link rel="modulepreload" href="js/cats.js">
-<link rel="modulepreload" href="js/cat-model.js">
 <link rel="modulepreload" href="js/projects.js">
 <link rel="modulepreload" href="js/loader.js">
 <link rel="modulepreload" href="js/cursor.js">
@@ -257,41 +266,35 @@
 <link rel="modulepreload" href="js/grid/name.js">
 <link rel="modulepreload" href="js/grid/labels.js">
 <link rel="modulepreload" href="js/grid/corners.js">
-<link rel="modulepreload" href="js/eye/textures.js">
-<link rel="modulepreload" href="js/eye/materials.js">
-<link rel="modulepreload" href="js/eye/eyeball.js">
-<link rel="modulepreload" href="js/eye/ears.js">
-<link rel="modulepreload" href="js/eye/laser.js">
-<link rel="modulepreload" href="js/eye/hud.js">
-<link rel="modulepreload" href="js/eye/lighting.js">
-<link rel="modulepreload" href="js/eye/pixel-boot.js">
 </head>
 <body>
-<div id="stage" role="img" aria-label="A mechanical robot eye with cat ears and a red iris that follows your cursor, blinks, and fires a laser when you hold the mouse button"></div>
+<div id="stage" role="img" aria-label="A slowly turning wireframe shape, like a low-poly rock, that drifts toward your cursor"></div>
 <h1 class="name" id="name">Shining Yu</h1>
 <div class="loader" id="loader" role="status" aria-label="Loading">
   <canvas class="loader-bg" id="loaderBg" aria-hidden="true"></canvas>
 </div>
 <p class="hint" id="hint">Move your cursor around</p>
-<section class="about" id="about" aria-label="About me" aria-hidden="true">
+<section class="about" id="about" aria-label="About me" aria-hidden="true" inert>
   <div class="about-inner">
+    <div class="about-head">
+      <canvas class="px-heading about-title" data-text="ABOUT ME" data-px="4" aria-hidden="true"></canvas>
+      <h2 class="sr-only">About me</h2>
+    </div>
     <div class="about-photo">
       <canvas id="aboutPhoto" role="img" aria-label="Shining sitting on stone steps in a sunny palace courtyard, wearing sunglasses"></canvas>
     </div>
     <div class="about-body about-intro">
-      <canvas class="px-heading about-title" data-text="ABOUT ME" data-px="4" aria-hidden="true"></canvas>
-      <h2 class="sr-only">About me</h2>
-      <p class="about-lead">I'm Shining Yu, a UI/UX designer and software engineering student at George Mason. I design in Figma and build in code, so the details make it all the way to the final product.</p>
-      <p>Most recently I was Lead Designer and project manager on Colliseam, a community platform for junior developers and designers. I led a team of seven from discovery through delivery and built the design system in Figma that kept the product consistent as it grew. Before that I led design on Markpacks, a showcase site for Minecraft mod packs, prototyping the layouts in Figma and CSS.</p>
-      <p>I also like fixing messy workflows. At Mindset2Learn Tutoring I run tutor hiring end to end and replaced paper applications and manual scheduling with an automated pipeline for nine tutors. Before university I served two years as Military Police in the Singapore Armed Forces, supervising night shifts. I'm fluent in English and Mandarin, and my drumming channel on TikTok has 50K followers and 32M views.</p>
+      <p class="about-lead">I'm Shining Yu, a UX/UI designer and Computer Science student at George Mason. I design in Figma and build in code, so the details make it all the way to the final product.</p>
+      <p>Right now I'm the Executive Assistant at Mindset2Learn Tutoring. I designed its new logo and website, now live at mindset2learn.com, run tutor hiring end to end, and replaced paper applications and manual scheduling with a Google Forms and Sheets pipeline for nine tutors.</p>
+      <p>Before that I led design and a team of seven on Colliseam, a community platform for junior developers and designers, and designed Markpacks, a showcase site for Minecraft mod packs. I also served two years as Military Police in the Singapore Armed Forces, speak English and Mandarin, and my drumming on TikTok has 55K followers and 34M views.</p>
     </div>
     <div class="about-body about-details">
       <div class="about-section">
         <canvas class="px-heading" data-text="EXPERIENCE" data-px="2" data-red="1" aria-hidden="true"></canvas>
         <h3 class="sr-only">Experience</h3>
         <ul class="about-list">
-          <li><span class="role">Executive Assistant and Tutor</span><span class="org">Mindset2Learn Tutoring</span><span class="when">2026–Now</span></li>
-          <li><span class="role">Tutor</span><span class="org">EduTutorVA, remote</span><span class="when">2025–Now</span></li>
+          <li><span class="role">Executive Assistant</span><span class="org">Mindset2Learn Tutoring</span><span class="when">2026–Now</span></li>
+          <li><span class="role">Tutor</span><span class="org">EduTutorVA, remote</span><span class="when">2025–2026</span></li>
           <li><span class="role">Military Police</span><span class="org">Singapore Armed Forces</span><span class="when">2023–2025</span></li>
           <li><span class="role">Coding Instructor</span><span class="org">Code Ninjas</span><span class="when">2021–2022</span></li>
         </ul>
@@ -307,13 +310,13 @@
         <div>
           <canvas class="px-heading" data-text="TOOLS" data-px="2" data-red="1" aria-hidden="true"></canvas>
           <h3 class="sr-only">Tools</h3>
-          <div class="tags"><span>Figma</span><span>Miro</span><span>Notion</span><span>Canva</span><span>GitHub</span><span>VS Code</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Java</span><span>C</span><span>R</span></div>
+          <div class="tags"><span>Figma</span><span>Miro</span><span>Notion</span><span>Canva</span><span>WordPress</span><span>GitHub</span><span>VS Code</span><span>RStudio</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Java</span><span>C</span><span>R</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
-<section class="pf" id="pf" aria-label="Portfolio" aria-hidden="true">
+<section class="pf" id="pf" aria-label="Portfolio" aria-hidden="true" inert>
   <div class="pf-inner">
     <div class="pf-carousel" id="pfCarousel"></div>
     <div class="pf-details" aria-live="polite">
@@ -323,14 +326,17 @@
       <p class="pf-meta" id="pfMeta"></p>
       <p class="pf-desc" id="pfDesc"></p>
       <div class="tags" id="pfTags"></div>
-      <button class="pf-case" type="button" data-click="case" data-cursor="OPEN">VIEW CASE STUDY</button>
+      <div class="pf-actions">
+        <button class="pf-case" type="button" data-click="case" data-cursor="OPEN">VIEW CASE STUDY</button>
+        <a class="pf-case" id="pfVisit" href="#" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="VISIT" hidden>VISIT SITE</a>
+      </div>
       <p class="pf-note" id="pfNote"></p>
     </div>
     <div class="pf-track" id="pfTrack" data-click="track" aria-hidden="true"><canvas id="pfTrackCv"></canvas></div>
   </div>
 </section>
 
-<section class="contact" id="contact" aria-label="Contact" aria-hidden="true">
+<section class="contact" id="contact" aria-label="Contact" aria-hidden="true" inert>
   <div class="contact-inner">
     <canvas class="contact-status" id="ctStatus" aria-hidden="true"></canvas>
     <h2 class="sr-only">Contact</h2>
@@ -340,9 +346,9 @@
       <button class="pf-case" type="button" id="ctCopy" data-nofire data-cursor="COPY">COPY ADDRESS</button>
     </div>
     <nav class="contact-social" aria-label="Social links">
-      <a class="ct-social" href="https://www.linkedin.com/in/shiningyu" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="LINKEDIN" data-icon="linkedin" aria-label="LinkedIn"><canvas aria-hidden="true"></canvas></a>
-      <a class="ct-social" href="https://www.instagram.com/shiny_0907" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="INSTAGRAM" data-icon="instagram" aria-label="Instagram"><canvas aria-hidden="true"></canvas></a>
-      <a class="ct-social" href="https://www.tiktok.com/@shiny_drums" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="TIKTOK" data-icon="tiktok" aria-label="TikTok"><canvas aria-hidden="true"></canvas></a>
+      <a class="ct-social" href="https://www.linkedin.com/in/shiningyu" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="LINKEDIN" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M11.5 17v-6.5M11.5 13.25c0-1.6 1.1-2.75 2.5-2.75s2.5 1.15 2.5 2.75V17"/></svg></a>
+      <a class="ct-social" href="https://www.instagram.com/shiny_0907" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="INSTAGRAM" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.25 6.75v.01"/></svg></a>
+      <a class="ct-social" href="https://www.tiktok.com/@shiny_drums" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="TIKTOK" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v12.25a3.25 3.25 0 1 1-3.25-3.25M13 3c.4 2.6 2.3 4.5 5 4.75"/></svg></a>
     </nav>
     <p class="contact-note" id="ctNote" aria-live="polite"></p>
   </div>
@@ -353,7 +359,6 @@
 </section>
 <canvas class="case-veil" id="caseVeil" aria-hidden="true"></canvas>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="module" src="js/main.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6edc1e36bd2481798e456973ad6522d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

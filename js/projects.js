@@ -1,5 +1,7 @@
 // Newest work first. Covers are the top of each design at full width (WebP, 1024x768).
+// url (optional): the live site, shown as a VISIT SITE button next to VIEW CASE STUDY.
 export const PROJECTS = [
+  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp' },
   { title: "JOE MCDAVID", role: "Landing page design", year: "", desc: "A portfolio for a landscape and travel photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-joe-mcdavid.webp' },
   { title: "MAPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp' },
   { title: "LUMNOS", role: "Landing page design", year: "", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp' },

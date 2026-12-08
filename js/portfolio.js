@@ -1,17 +1,16 @@
 import { stage, reduceMotion, clamp, lerp, camBase } from './core.js';
-import { makeScramble, drawPixelText, pixelTextWidth, LABEL_COLOR } from './pixel-font.js';
+import { makeReveal, drawText, textWidth, fitTextCanvas, LABEL_COLOR, ACCENT } from './type.js';
 import { state } from './state.js';
 import { page } from './pages.js';
-import { grid } from './grid/grid.js';
+import { grid, drawBrackets } from './grid/grid.js';
 import { labelGeo, LABEL_Z } from './grid/labels.js';
-import { EYE_PARK_X } from './layout.js';
+import { PARK_X } from './layout.js';
 import { PROJECTS } from './projects.js';
 import { openCase, caseActive } from './case.js';
-import { glanceAt } from './gaze.js';
 
 export const pfEl = document.getElementById('pf');
 
-// ---------- Portfolio page: a looping vertical carousel, details that decode, and a position track ----------
+// ---------- Portfolio page: a looping vertical carousel, details that come in letter by letter, and a position track ----------
 const PN = PROJECTS.length;
 const pfCarousel = document.getElementById('pfCarousel');
 const pfTitle = document.getElementById('pfTitle'), pfTitleCtx = pfTitle.getContext('2d');
@@ -28,7 +27,7 @@ const pfCards = PROJECTS.map(function (pr, k) {
   pfCarousel.appendChild(el);
   return { el: el, cv: cv };
 });
-// Card art: the project's cover image cropped to fill the card, with red corner brackets
+// Card art: the project's cover image cropped to fill the card, with thin orange corner brackets
 PROJECTS.forEach(function (pr, k) {
   pr.img = new Image();
   pr.img.onload = function () { if (car.w0) drawCardArt(k); };
@@ -41,7 +40,7 @@ function drawCardArt(k) {
   c.art.width = W; c.art.height = H;
   c.shown = -1;   // force the visible canvas to refresh
   const g = c.art.getContext('2d');
-  g.fillStyle = '#0d1115'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1c1c1c'; g.fillRect(0, 0, W, H);
   if (pr.img && pr.img.complete && pr.img.naturalWidth) {
     // Always show the design's full width (like a browser window), trimming only below the fold
     const ia = pr.img.naturalWidth / pr.img.naturalHeight, ra = W / H;
@@ -50,29 +49,19 @@ function drawCardArt(k) {
     g.imageSmoothingQuality = 'high';
     g.drawImage(pr.img, sx, sy, sw, sh, 0, 0, W, H);
   }
-  const b = Math.max(2, Math.round(2.5 * dpr)), L = b * 6;
-  g.fillStyle = '#ff0a1e';
-  g.fillRect(0, 0, L, b); g.fillRect(0, 0, b, L);
-  g.fillRect(W - L, 0, L, b); g.fillRect(W - b, 0, b, L);
-  g.fillRect(0, H - b, L, b); g.fillRect(0, H - L, b, L);
-  g.fillRect(W - L, H - b, L, b); g.fillRect(W - b, H - L, b, L);
+  drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
 }
-// Copy a card's art to its visible canvas at a given pixel size (1 = full detail)
-function showCard(c, px) {
-  if (c.shown === px || !c.art) return;
-  c.shown = px;
-  const W = c.art.width, H = c.art.height;
-  const w = Math.max(1, Math.ceil(W / px)), h = Math.max(1, Math.ceil(H / px));
-  c.cv.width = w; c.cv.height = h;
-  c.cv.style.imageRendering = px > 1 ? 'pixelated' : 'auto';
-  const g = c.cv.getContext('2d');
-  g.imageSmoothingEnabled = true;
-  g.drawImage(c.art, 0, 0, w, h);
+// Copy a card's art to its visible canvas (once per redraw of the art)
+function showCard(c) {
+  if (c.shown === 1 || !c.art) return;
+  c.shown = 1;
+  c.cv.width = c.art.width; c.cv.height = c.art.height;
+  c.cv.getContext('2d').drawImage(c.art, 0, 0);
 }
 export function layoutPortfolio() {
   const w = stage.clientWidth || window.innerWidth;
   const ppuCss = labelGeo.ppu / grid.dpr;
-  const left = labelGeo.cx0 / grid.dpr + (-EYE_PARK_X * (camBase.z - LABEL_Z) / camBase.z + 2.75) * ppuCss;
+  const left = labelGeo.cx0 / grid.dpr + (-PARK_X * (camBase.z - LABEL_Z) / camBase.z + 2.75) * ppuCss;
   const narrow = w - left < w * 0.58;
   pfEl.classList.toggle('is-narrow', narrow);
   pfEl.style.setProperty('--pf-left', Math.max(0, left) + 'px');
@@ -102,26 +91,27 @@ function pfSetDetails(k, t) {
   document.getElementById('pfDesc').textContent = pr.desc;
   document.getElementById('pfTags').innerHTML = pr.tags.map(function (tg) { return '<span>' + tg + '</span>'; }).join('');
   document.getElementById('pfNote').textContent = '';
-  car.titleScr = makeScramble(pr.title.length, t);
+  // A live site gets a VISIT SITE button beside VIEW CASE STUDY
+  const visit = document.getElementById('pfVisit');
+  visit.hidden = !pr.url;
+  if (pr.url) { visit.href = pr.url; visit.setAttribute('aria-label', 'Visit the live ' + pr.title.toLowerCase() + ' site (opens in a new tab)'); }
+  car.titleScr = makeReveal(pr.title.length, t);
   car.titleText = pr.title;
   pfCards.forEach(function (c, i) { c.el.classList.toggle('is-current', i === k); });
 }
-// Every title shares one pixel size, sized so the longest one still fits the details column
+// Every title shares one size, sized so the longest one still fits the details column
 const pfDetails = pfTitle.parentElement;
-const pfTitleUnits = Math.max.apply(null, PROJECTS.map(function (p) { return pixelTextWidth(p.title, 1); }));
+const TITLE = { display: true };
+const pfTitleUnits = Math.max.apply(null, PROJECTS.map(function (p) { return textWidth(p.title, 1, TITLE); }));
 function drawPfTitle(t) {
   if (!car.titleText) return;
   const vw = stage.clientWidth || window.innerWidth;
   const dpr = grid.dpr;
   const fitD = Math.floor(pfDetails.clientWidth * dpr / pfTitleUnits);
   const pxD = Math.max(2, Math.min(Math.round((vw >= 1700 ? 6 : vw >= 1300 ? 5 : 4) * dpr), fitD));
-  const W = pixelTextWidth(car.titleText, pxD), H = 7 * pxD;
-  if (pfTitle.width !== W || pfTitle.height !== H) {
-    pfTitle.width = W; pfTitle.height = H;
-    pfTitle.style.width = (W / dpr) + 'px'; pfTitle.style.height = (H / dpr) + 'px';
-  }
-  pfTitleCtx.clearRect(0, 0, W, H);
-  drawPixelText(pfTitleCtx, car.titleText, 0, 0, pxD, function () { return LABEL_COLOR; }, car.titleScr, t);
+  const tf = fitTextCanvas(pfTitle, car.titleText, pxD, TITLE, dpr);
+  pfTitleCtx.clearRect(0, 0, pfTitle.width, pfTitle.height);
+  drawText(pfTitleCtx, car.titleText, 0, tf.ext.up, pxD, function () { return LABEL_COLOR; }, car.titleScr, t, TITLE);
 }
 function pfStep(dir) {
   if (page.target !== 'portfolio') return;
@@ -141,7 +131,7 @@ export function pfClick(el) {
     o = ((o % PN) + PN) % PN; if (o > PN / 2) o -= PN;
     if (o !== 0) { car.target += o; return; }
   }
-  // Centre card or the button: dive into the eye for this project's case study
+  // Centre card or the button: dive into this project's case study
   openCase(car.cur);
 }
 // Jump the carousel straight to a project (used when a case study opens from a link, or NEXT moves on)
@@ -189,7 +179,7 @@ export function updatePortfolio(t, dt) {
   const vis = page.p < -0.001;
   pfEl.style.visibility = vis ? 'visible' : 'hidden';
   if (!vis) return;
-  // Rides the tear the same way, mirrored
+  // Rides the sweep line the same way, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
   // Carousel spring
   const h = dt / 2;
@@ -198,14 +188,9 @@ export function updatePortfolio(t, dt) {
     car.pos += car.vel * h;
   }
   positionCards();
-  pfCards.forEach(function (c) { showCard(c, 1); });
+  pfCards.forEach(function (c) { showCard(c); });
   const cur = ((Math.round(car.pos) % PN) + PN) % PN;
   if (cur !== car.cur) {
-    // A new project lands in the centre: the eye glances over to present it (not while the page is still arriving)
-    if (car.cur >= 0 && !page.moving && page.target === 'portfolio') {
-      const p = centerCardPoint();
-      if (p) glanceAt(p, 0.8);
-    }
     car.cur = cur;
     pfSetDetails(cur, t);
   }
@@ -214,7 +199,7 @@ export function updatePortfolio(t, dt) {
 }
 
 // ---- Position track: a HUD-style gauge (numbered ticks, a scanning highlight, and a red pointer) ----
-const trackState = { lastFrac: null, glitchUntil: 0 };
+const trackState = { lastFrac: null, wrapUntil: 0 };
 function trackY(k, top, span) { return top + (k + 0.5) / PN * span; }
 function drawTrack(t) {
   const dpr = grid.dpr;
@@ -225,22 +210,22 @@ function drawTrack(t) {
   const g = pfTrackCtx;
   g.clearRect(0, 0, W, H);
   const u = Math.max(1, Math.round(dpr));            // one hairline
-  const px = Math.max(1, Math.round(2 * dpr));       // pixel-font size
+  const px = Math.max(1, Math.round(2 * dpr));       // text size (one seventh of the cap height)
   const top = 4 * px, span = H - 8 * px;
   // Center the gauge by its real width (arrow 9px left of the rail, numbers end 14px right of it);
   // px rounds up on some scalings (dpr 1.25 -> 3), so a fixed midpoint would clip the numbers
   const railX = Math.round((W - 23 * px) / 2) + 9 * px;
   const frac = ((car.pos % PN) + PN) % PN;
   // Pointer position along the track (0..PN). It only jumps when the loop really wraps between the last
-  // project and the first; make that jump a glitch instead of a slide. (Checking frac itself misfired on 01:
+  // project and the first; make that jump a quick fade instead of a slide. (Checking frac itself misfired on 01:
   // the spring settling around 0 flips frac between 0 and almost PN every frame.)
   const pf = (frac + 0.5) % PN;
-  if (trackState.lastFrac !== null && Math.abs(pf - trackState.lastFrac) > PN / 2) trackState.glitchUntil = t + 0.2;
+  if (trackState.lastFrac !== null && Math.abs(pf - trackState.lastFrac) > PN / 2) trackState.wrapUntil = t + 0.2;
   trackState.lastFrac = pf;
   const my = top + pf / PN * span;
   const reach = span / PN * 0.9;
   // Rail
-  g.fillStyle = 'rgba(201,212,222,0.16)';
+  g.fillStyle = 'rgba(255,255,255,0.16)';
   g.fillRect(railX, top - 2 * px, u, span + 4 * px);
   // Ticks: a major tick at each project, three minor ticks between, brightening near the pointer
   for (let i = -2; i < PN * 4 + 2; i++) {
@@ -248,7 +233,7 @@ function drawTrack(t) {
     if (y < top - px || y > top + span + px) continue;
     const major = ((i % 4) + 4) % 4 === 0;
     const b = clamp(1 - Math.abs(y - my) / reach, 0, 1);
-    g.fillStyle = 'rgba(201,212,222,' + ((major ? 0.35 : 0.14) + (major ? 0.65 : 0.5) * b).toFixed(3) + ')';
+    g.fillStyle = 'rgba(255,255,255,' + ((major ? 0.35 : 0.14) + (major ? 0.65 : 0.5) * b).toFixed(3) + ')';
     const len = (major ? 5 : 2.5) * px + Math.round(b * 2 * px);
     g.fillRect(railX - len, Math.round(y), len, u);
   }
@@ -258,27 +243,21 @@ function drawTrack(t) {
     const b = clamp(1 - Math.abs(y - my) / reach, 0, 1);
     const label = (k + 1 < 10 ? '0' : '') + (k + 1);
     g.globalAlpha = k === car.cur ? 1 : 0.3 + 0.7 * b;
-    drawPixelText(g, label, railX + 3 * px, y - Math.round(3.5 * px), px, function () {
-      return k === car.cur ? '#ff0a1e' : LABEL_COLOR;
-    });
+    drawText(g, label, railX + 3 * px, y - Math.round(3.5 * px), px, function () {
+      return k === car.cur ? ACCENT : LABEL_COLOR;
+    }, null, t, { tabular: true });
   }
   g.globalAlpha = 1;
-  // Pointer: a red pixel arrow on the left, and a hairline across the rail
-  const glitch = t < trackState.glitchUntil && !reduceMotion;
-  const jy = Math.round(my + (glitch ? (Math.random() - 0.5) * 6 * px : 0));
-  if (!glitch || Math.random() > 0.3) {
-    g.fillStyle = '#ff0a1e';
-    const ax = railX - 9 * px;
-    for (let r = 0; r < 4; r++) g.fillRect(ax + r * px, jy - (3 - r) * px, px, (3 - r) * 2 * px + px);
-    g.fillRect(ax + 4 * px, jy, railX - ax - 4 * px + 2 * px, u);
-  }
-}
-// Centre slot of the carousel in CSS pixels, where the current card sits
-export function centerCardPoint() {
-  if (page.p > -0.5) return null;
-  const r = pfCarousel.getBoundingClientRect();
-  if (!r.width) return null;
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: car.w0, h: car.h0 };
+  // Pointer: a small orange triangle on the left and a hairline across the rail. When the loop wraps from the
+  // last project to the first it fades out and back in at its new spot instead of sliding the whole way
+  const wrap = reduceMotion ? 0 : clamp((trackState.wrapUntil - t) / 0.2, 0, 1);
+  const jy = Math.round(my);
+  g.globalAlpha = 1 - Math.sin(wrap * Math.PI);
+  g.fillStyle = ACCENT;
+  const ax = railX - 9 * px;
+  g.beginPath(); g.moveTo(ax, jy - 3 * px); g.lineTo(ax + 4 * px, jy); g.lineTo(ax, jy + 3 * px); g.closePath(); g.fill();
+  g.fillRect(ax + 4 * px, jy, railX - ax - 4 * px + 2 * px, u);
+  g.globalAlpha = 1;
 }
 // The numbered row of the track under a client point, as a CSS-pixel rect (for the cursor's target lock)
 export function trackRowAt(clientY) {

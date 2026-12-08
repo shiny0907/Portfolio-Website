@@ -1,34 +1,22 @@
-// Shared foundations: DOM refs, the renderer, scene and camera, math helpers, and the clock
+// Shared foundations: DOM refs, the camera, math helpers, and the clock
 export const stage = document.getElementById('stage');
 export const hint = document.getElementById('hint');
 export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- Renderer, scene, camera ----------
-// null when WebGL isn't available; main.js shows the fallback and stops loading the rest
-export const renderer = (function () {
-  try {
-    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    return r.getContext() ? r : null;
-  } catch (e) { return null; }
-})();
-
-if (renderer) {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(0x000000, 0);
-  stage.appendChild(renderer.domElement);
-}
-
-export const scene = new THREE.Scene();
-export const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+// ---------- Camera ----------
+// The site is laid out in "world units" seen through a perspective camera: the nav label ring, the blob's
+// resting spot and where it parks on the side pages are all measured this way (layout.js sets the numbers on
+// resize, grid.js projectToGrid() turns world points into canvas pixels).
+// There's no 3D library loaded: this is the same camera Three.js would use (30° vertical field of view,
+// on the z axis looking at the origin). To bring Three.js back later, make a
+// THREE.PerspectiveCamera(camera.fov, camera.aspect, 0.1, 100) at (0, 0, camBase.z) looking at the origin
+// and anything it renders will line up with the labels and the blob.
+export const camera = { fov: 30, aspect: 1 };
 // The camera's resting position, set on resize
-export const camBase = new THREE.Vector3();
+export const camBase = { x: 0, y: 0, z: 10 };
+export const degToRad = (d) => d * Math.PI / 180;
 
 export const TAU = Math.PI * 2;
-export const srgb = (hex) => new THREE.Color(hex).convertSRGBToLinear();
-export const hdr = (hex, k) => srgb(hex).multiplyScalar(k);
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smoothstep = (a, b, v) => { const x = clamp((v - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
