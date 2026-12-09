@@ -3,8 +3,8 @@
 // as a brighter frame. Thin lines and vertex dots in the text colour, no fills or glow. It follows the cursor as a whole inside an invisible round
 // wall, leans a little toward it, and reaches toward a nav label when you hover or focus one.
 // It sits centred on the hero, parked at the screen edge on About, Portfolio and Contact (pages.js moves
-// state.rigX / rigY), where it morphs into a solid: a tetrahedron, a cube and an octahedron. A click ripples it
-// and spins it; dragging spins it the way you drag, and it keeps turning when you let go. On the hero it turns into a different shape, picked at random, every 5 seconds or when you
+// state.rigX / rigY), and keeps the same shape and behaviour there as on the hero. A click ripples it
+// and spins it; dragging spins it the way you drag, and it keeps turning when you let go. On every page it turns into a different shape, picked at random, every 5 seconds or when you
 // click it (the five Platonic solids, prisms, a pyramid, an antiprism, a bipyramid, a cuboctahedron, a truncated
 // tetrahedron, a rhombic dodecahedron). It swells to fill the screen on a case study dive (case.js drives dive).
 import { stage, reduceMotion, clamp, lerp, smoothstep } from './core.js';
@@ -163,8 +163,7 @@ const SHAPES = {
   rhombic: solid('rhombic', corners.rhombic, 1.05)
 };
 const SHAPE_LIST = Object.keys(SHAPES).map(function (k) { return SHAPES[k]; });
-// Each side page has its own; the hero picks from all of them
-const PAGE_SHAPE = { about: SHAPES.tetra, portfolio: SHAPES.cube, contact: SHAPES.octa };
+// The same cycle on every page: the side pages keep whatever shape the hero had, and it carries on changing
 const HERO_CYCLE = SHAPE_LIST;
 const SWITCH_EVERY = 5;   // seconds
 let heroIdx = SHAPE_LIST.indexOf(SHAPES.icosa), nextSwitch = -1;
@@ -177,7 +176,7 @@ function nextShape() {
 
 // ---------- Clicks ----------
 // A click sends a wave through the vertices from the point nearest the click and gives the spin a kick.
-// A click on the blob itself (on the hero) also turns it into the next shape.
+// A click on the blob itself also turns it into the next shape.
 const ripples = [];
 let spinV = 0, spin = 0, lastT = 0;
 let tiltV = 0, tilt = 0;   // the same, around the horizontal axis (only a drag turns it that way)
@@ -192,7 +191,7 @@ export function pokeBlob(clientX, clientY, t) {
   if (!reachable(x, y)) return;
   const dist = Math.hypot(x - blob.cx, y - blob.cy);
   const onBlob = Math.hypot(x - blob.cx - blob.offX, y - blob.cy - blob.offY) < blob.r0 * 1.15;
-  if (onBlob && page.target === 'hero') { nextShape(); nextSwitch = t + SWITCH_EVERY; }
+  if (onBlob) { nextShape(); nextSwitch = t + SWITCH_EVERY; }
   if (reduceMotion) return;
   const k = onBlob ? 1 : clamp(1.4 - dist / (2.5 * blob.r0), 0.4, 1);
   ripples.push({ t0: t, x: x, y: y, k: k });
@@ -312,23 +311,17 @@ export function updateBlob(t) {
     if (b) { h.cx = (b.x + b.w / 2) / d; h.cy = (b.y + b.h / 2) / d; h.b = b; }
   });
 
-  // Shape weights. The side pages pull toward their own shape as they slide in (About 1, Portfolio -1, Contact q);
-  // whatever is left goes to the hero's current shape, which cross-fades when a click changes it.
-  const wAbout = smoothstep(0.15, 0.9, Math.max(0, page.p));
-  const wPf = smoothstep(0.15, 0.9, Math.max(0, -page.p));
-  const wCt = smoothstep(0.15, 0.9, page.q);
-  const heroAmt = Math.max(0, 1 - wAbout - wPf - wCt);
-  // Every few seconds on the hero (not with reduced motion), a new shape. The clock restarts when you come back.
-  const onHero = page.target === 'hero' && !page.moving && state.booted && dive.dir === 0 && !dive.open;
-  if (!onHero || reduceMotion || nextSwitch < 0 || drag.on) nextSwitch = t + SWITCH_EVERY;
+  // Shape weights: the current shape, which cross-fades when it changes. Every few seconds (not with reduced
+  // motion), on any page, a new shape; the clock holds while a page is moving, during a case study, or mid-drag.
+  const cycling = !page.moving && state.booted && dive.dir === 0 && !dive.open;
+  if (!cycling || reduceMotion || nextSwitch < 0 || drag.on) nextSwitch = t + SWITCH_EVERY;
   else if (t >= nextSwitch) { nextShape(); nextSwitch = t + SWITCH_EVERY; }
   const heroShape = HERO_CYCLE[heroIdx], ease = reduceMotion ? 1 : 0.07;
   let heroSum = 0;
   SHAPE_LIST.forEach(function (sh) { sh.hero += ((sh === heroShape ? 1 : 0) - sh.hero) * ease; heroSum += sh.hero; });
   heroSum = heroSum || 1;
   SHAPE_LIST.forEach(function (sh) {
-    sh.w = heroAmt * sh.hero / heroSum +
-      (sh === PAGE_SHAPE.about ? wAbout : 0) + (sh === PAGE_SHAPE.portfolio ? wPf : 0) + (sh === PAGE_SHAPE.contact ? wCt : 0);
+    sh.w = sh.hero / heroSum;
   });
   // Ripples that have finished go
   while (ripples.length && t - ripples[0].t0 > 2) ripples.shift();
