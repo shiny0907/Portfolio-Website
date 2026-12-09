@@ -193,16 +193,11 @@ export function updatePage(t) {
   updateNavButtons();
 }
 
-export function updateTravel(dt) {
+export function updateTravel() {
   // The centerpiece travels in step with the page (right edge for About, left edge for Portfolio, bottom edge
   // for Contact), so it stays the same distance from the sliding content the whole way
   // (diving into a case study, it leaves its parking spot for the middle of the screen)
-  const tx = page.p * PARK_X * (1 - state.dive.center), ty = -page.q * PARK_Y;
-  const rh = dt / 2;
-  for (let s2 = 0; s2 < 2; s2++) {
-    state.vRigX += ((tx - state.rigX) * 170 - state.vRigX * 22) * rh;
-    state.rigX += state.vRigX * rh;
-    state.vRigY += ((ty - state.rigY) * 170 - state.vRigY * 22) * rh;
-    state.rigY += state.vRigY * rh;
-  }
+  // Locked to the page's own progress (no spring), so it never lags behind in the middle of the screen
+  state.rigX = page.p * PARK_X * (1 - state.dive.center);
+  state.rigY = -page.q * PARK_Y;
 }

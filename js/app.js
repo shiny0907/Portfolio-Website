@@ -24,7 +24,7 @@ function frame() {
 
   updatePage(t);
   updateCase(t);
-  updateTravel(dt);
+  updateTravel();
 
   updateGrid(t, dt);
   updateBlob(t);

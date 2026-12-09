@@ -197,13 +197,13 @@ export function pokeBlob(clientX, clientY, t) {
   const k = onBlob ? 1 : clamp(1.4 - dist / (2.5 * blob.r0), 0.4, 1);
   ripples.push({ t0: t, x: x, y: y, k: k });
   if (ripples.length > 4) ripples.shift();
-  spinV += (x < blob.cx + blob.offX ? -1 : 1) * 2.2 * k;
+  spinV += (x < blob.cx + blob.offX ? -1 : 1) * 1.2 * k;
 }
 
 // ---------- Dragging ----------
 // Press and drag: it turns with the pointer (sideways drags spin it round, up and down tip it over) and stays
 // put instead of following the cursor. Let go and it keeps the speed it had, slowing down on its own.
-const DRAG_TURN = 0.012;   // radians per CSS pixel dragged
+const DRAG_TURN = 0.006;   // radians per CSS pixel dragged
 const drag = { on: false, x: 0, y: 0, at: 0, moved: 0 };
 export function dragStart(clientX, clientY, t) {
   const sr = stage.getBoundingClientRect();
@@ -228,7 +228,7 @@ export function dragEnd(t) {
   if (!drag.on) return -1;
   drag.on = false;
   if (t - drag.at > 0.08) { spinV = 0; tiltV = 0; }   // held still before letting go: no throw
-  spinV = clamp(spinV, -14, 14); tiltV = clamp(tiltV, -14, 14);
+  spinV = clamp(spinV, -5, 5); tiltV = clamp(tiltV, -5, 5);
   return drag.moved;
 }
 export function dragging() { return drag.on && drag.moved > 4; }
@@ -338,13 +338,18 @@ export function updateBlob(t) {
   for (let i = 0; i < verts.length; i++) {
     const v = verts[i];
     // Its point in the blob's own space: a blend of the shapes it's currently made of
-    let x = 0, y = 0, z = 0;
+    let x = 0, y = 0, z = 0, reach = 0;
     for (let j = 0; j < SHAPE_LIST.length; j++) {
       const sh = SHAPE_LIST[j], w = sh.w;
       if (w <= 0.0005) continue;
       const p = v.shape[sh.idx];
       x += p[0] * w; y += p[1] * w; z += p[2] * w;
+      reach += Math.hypot(p[0], p[1], p[2]) * w;
     }
+    // Mid-change, averaging two shapes' points pulls them inward; push each back out to the shapes' average
+    // distance, so it never shrinks while it morphs
+    const blendLen = Math.hypot(x, y, z);
+    if (blendLen > 1e-6 && reach > 0) { const k = reach / blendLen; x *= k; y *= k; z *= k; }
     const len = Math.hypot(x, y, z) || 1;
     // Rotate: around Y, then X
     const x1 = x * cY + z * sY, z1 = -x * sY + z * cY;
