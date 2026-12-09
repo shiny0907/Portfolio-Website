@@ -130,7 +130,15 @@
 
   .about.is-narrow .about-photo { max-width: 260px; }
   /* A pill: the top and bottom are full semicircles */
+  .about-photo { position: relative; }
   .about-photo canvas { display: block; width: 100%; aspect-ratio: 3 / 5; border-radius: 9999px; }
+  /* A thin pill-shaped ring floats just outside it, with a tiny gap; about.js drifts it toward a nearby cursor
+     (and draws the orange line from it to the cursor) */
+  .about-ring {
+    position: absolute; inset: -6px;
+    border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 9999px;
+    pointer-events: none; will-change: transform;
+  }
   .px-heading { display: block; }
   .about-lead {
     margin: 0 0 14px;
