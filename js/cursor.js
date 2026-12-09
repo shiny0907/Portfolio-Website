@@ -89,18 +89,17 @@ function frameFor(r, side) {
 }
 
 
-// Bottom-right corner: which grid square the cursor frame is on, counted from the centre square of the site (0, 0).
-// Y counts up, like a graph. Locked onto a target, it reads the target's centre square.
+// Bottom-right corner: the pointer's position in screen pixels, from the top-left corner (0, 0), Y counting down.
 // It comes in with the other corner texts.
 let coordScr = null;
-function drawCoords(fr, t) {
+function drawCoords(seen, t) {
   if (t < CLOCK_APPEAR) return;
-  const C = grid.cell, cpx = labelPx;
-  const fmt = function (n) { const a = Math.abs(n); return (n < 0 ? '-' : '+') + (a < 10 ? '0' : '') + a; };
-  let str = 'X ---  Y ---';   // pointer not seen yet
-  if (fr) {
-    const ci = Math.floor((fr.x + fr.w / 2 - grid.ox) / C), cj = Math.floor((fr.y + fr.h / 2 - grid.oy) / C);
-    str = 'X ' + fmt(ci) + '  Y ' + fmt(-cj);
+  const cpx = labelPx;
+  const fmt = function (n) { return ('000' + Math.max(0, Math.round(n))).slice(-4); };
+  let str = 'X ----  Y ----';   // pointer not seen yet
+  if (seen) {
+    const sr = stage.getBoundingClientRect();
+    str = 'X ' + fmt(state.clientX - sr.left) + '  Y ' + fmt(state.clientY - sr.top);
   }
   if (!coordScr || coordScr.length !== str.length) coordScr = makeReveal(str.length, coordScr ? t : CLOCK_APPEAR);
   const margin = Math.round(clamp(grid.w / grid.dpr * 0.03, 16, 48) * grid.dpr);   // same as the top corners
@@ -127,14 +126,14 @@ export function drawCursor(t) {
   cur.lastDraw = performance.now();   // the loop is alive
   if (!mouseDevice()) { root.classList.remove('cursor-on'); return; }
   if (state.hasPointer) cur.seen = true;
-  if (!cur.seen) { root.classList.remove('cursor-on'); drawCoords(null, t); return; }
+  if (!cur.seen) { root.classList.remove('cursor-on'); drawCoords(false, t); return; }
 
   const C = grid.cell, d = grid.dpr;
   const u = Math.max(2, Math.round(1.5 * d));                 // the cursor's unit size
   const mx = (state.mouse.x + 1) / 2 * grid.w, my = (1 - state.mouse.y) / 2 * grid.h;
   const ci = Math.floor((mx - grid.ox) / C), cj = Math.floor((my - grid.oy) / C);
   // Slow frames: the system cursor takes over (a canvas cursor would lag), but the readout keeps counting
-  if (cur.slow) { root.classList.remove('cursor-on'); drawCoords({ x: grid.ox + ci * C, y: grid.oy + cj * C, w: C, h: C }, t); return; }
+  if (cur.slow) { root.classList.remove('cursor-on'); drawCoords(true, t); return; }
   root.classList.add('cursor-on');
 
   // Resting frame: the grid square under the pointer (jumps in whole squares). Locked: the target, snapped out to the grid.
@@ -188,7 +187,7 @@ export function drawCursor(t) {
     drawText(ctx, readout, lx, ly, px, function () { return ACCENT; }, cur.labelScr, t, READ);
   }
 
-  drawCoords(fr, t);
+  drawCoords(true, t);
 
   drawPointer(mx, my, d);
 }

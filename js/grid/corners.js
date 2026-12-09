@@ -6,12 +6,12 @@ import { labelPx } from './labels.js';
 
 export const CLOCK_APPEAR = reduceMotion ? 0 : 1.1;
 const CT = { weight: 400, track: 0.08, tabular: true };
-export const CORNER_LEFT = 'UI/UX DESIGNER';
-export const CLOCK_PLACE = 'WASHINGTON DC';
-export const CORNER_STATUS = 'OPEN TO WORK';
-export const scrLeft = makeReveal(CORNER_LEFT.length, CLOCK_APPEAR);
-export const scrRight = makeReveal(CLOCK_PLACE.length + 2 + 8, CLOCK_APPEAR);
-export const scrStatus = makeReveal(CORNER_STATUS.length, CLOCK_APPEAR + 0.2);
+const CORNER_LEFT = 'UI/UX DESIGNER';
+const CLOCK_PLACE = 'WASHINGTON DC';
+const CORNER_STATUS = 'OPEN TO WORK';
+const scrLeft = makeReveal(CORNER_LEFT.length, CLOCK_APPEAR);
+const scrRight = makeReveal(CLOCK_PLACE.length + 2 + 8, CLOCK_APPEAR);
+const scrStatus = makeReveal(CORNER_STATUS.length, CLOCK_APPEAR + 0.2);
 // Washington DC time (Eastern), whatever the visitor's own time zone is
 let dcClock = null;
 try {

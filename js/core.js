@@ -16,15 +16,12 @@ export const camera = { fov: 30, aspect: 1 };
 export const camBase = { x: 0, y: 0, z: 10 };
 export const degToRad = (d) => d * Math.PI / 180;
 
-export const TAU = Math.PI * 2;
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smoothstep = (a, b, v) => { const x = clamp((v - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 
 // ---------- Clock ----------
-// Scene time in seconds, restarted when the scene starts after the loading screen
+// Scene time in seconds, restarted when the scene starts
 let clockStart = performance.now();
 export const nowSec = () => (performance.now() - clockStart) / 1000;
 export function resetClock() { clockStart = performance.now(); }
-// Real wall-clock milliseconds, for anything locked to actual seconds
-export const wallMs = () => performance.timeOrigin + performance.now();
