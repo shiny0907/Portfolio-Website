@@ -1,7 +1,7 @@
 // Case studies. VIEW CASE STUDY dives into the centerpiece: it moves to the middle and swells until it fills the
 // screen, a black veil closes over it, and the veil opens from the centre onto the case study. BACK reverses it.
-// For now every project gets the same shell: its real title, role and description, and COMING SOON sections.
-// Fill a project in by giving it a `caseStudy` object in projects.js (keys match CASE_SECTIONS below).
+// Each project's sections come from its `caseStudy` object in projects.js (keys match CASE_SECTIONS below);
+// OVERVIEW falls back to the project's description, and any other missing section shows COMING SOON.
 import { reduceMotion, nowSec, clamp, smoothstep } from './core.js';
 import { makeReveal, drawText, textWidth, fitTextCanvas, LABEL_COLOR, ACCENT } from './type.js';
 import { state, dive } from './state.js';
