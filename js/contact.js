@@ -80,25 +80,27 @@ emailBtn.addEventListener('click', copyEmail);
 copyBtn.addEventListener('click', copyEmail);
 
 // ---- Drawing ----
-// Status: an orange dot that pulses while the link is being made, then holds steady once the channel is open
+// Status: an orange dot that blinks fast while the link is being made, then keeps a slow live pulse once the
+// channel is open
 function drawStatus(t) {
   const px = Math.max(2, Math.round(2 * grid.dpr));
   const text = t - ct.enterAt < 1.7 ? STATUS_WAIT : STATUS_OPEN;
   if (text !== ct.statusText) { ct.statusText = text; ct.statusScr = makeReveal(text.length, Math.max(t, ct.enterAt + 0.35)); }
-  // Sized for the longer text, so the dot doesn't move when it changes
+  // The canvas is sized for the longer text (so the page layout never shifts); the dot and the words are drawn
+  // as one group centred in it, so the dot always sits right beside whichever text is showing
   const up = fitTextCanvas(statusCv, STATUS_WAIT, px, STATUS_OPTS, grid.dpr || 1, 9 * px).ext.up;
   const g = statusCtx;
   g.clearRect(0, 0, statusCv.width, statusCv.height);
+  const x0 = Math.round((textWidth(STATUS_WAIT, px, STATUS_OPTS) - textWidth(text, px, STATUS_OPTS)) / 2);
   const live = text === STATUS_OPEN;
   if (t > ct.enterAt + 0.35) {
-    g.globalAlpha = live || reduceMotion ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(t * Math.PI * 4));
+    const rate = live ? 2 : 4;   // cos(t * PI * rate) pulses rate / 2 times a second: once open, like OPEN TO WORK
+    g.globalAlpha = reduceMotion ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(t * Math.PI * rate));
     g.fillStyle = ACCENT;
-    g.beginPath(); g.arc(3.5 * px, up + 3.5 * px, 2.3 * px, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(x0 + 3.5 * px, up + 3.5 * px, 2.3 * px, 0, Math.PI * 2); g.fill();
     g.globalAlpha = 1;
   }
-  // Centre the shorter text under the same width so the dot doesn't jump
-  const tx = 9 * px + (textWidth(STATUS_WAIT, px, STATUS_OPTS) - textWidth(text, px, STATUS_OPTS)) / 2;
-  drawText(g, text, Math.round(tx), up, px, function () { return LABEL_COLOR; }, ct.statusScr, t, STATUS_OPTS);
+  drawText(g, text, x0 + 9 * px, up, px, function () { return LABEL_COLOR; }, ct.statusScr, t, STATUS_OPTS);
 }
 // The address: hover warms it to the accent colour; a copy flashes it
 function drawEmail(t) {

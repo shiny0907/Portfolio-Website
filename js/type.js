@@ -142,7 +142,7 @@ export function drawText(ctx, str, x, y, px, colorAt, rev, t, opts) {
 // How far a string's real glyphs reach outside the capitals, in canvas pixels: up (ascenders and accents above
 // the cap top) and down (descenders below the baseline, plus room for the reveal's rise). Measured from the font,
 // so canvases holding lowercase text (the Contact email) never clip a g, y or @.
-export function textExtent(str, px, opts) {
+function textExtent(str, px, opts) {
   const font = fontFor(px, opts);
   mctx.font = font.css;
   const m = mctx.measureText(str);

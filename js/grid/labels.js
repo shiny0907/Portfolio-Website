@@ -33,7 +33,7 @@ const LABEL_LEVELS = Array.from({ length: 9 }, function (_, k) {
 export let hoveredLabel = null;
 const LABEL_RADIUS = 2.27;   // world units: the ring the letters sit on
 export const LABEL_Z = -1.2;        // its depth (the labels' spacing and travel are measured there)
-export const labelGlyphs = [];      // { ch, ink, x, y } in device pixels, plus appear timing
+const labelGlyphs = [];      // { ch, ink, x, y } in device pixels, plus appear timing
 export let labelPx = 3;
 export const labelGeo = { cx: 0, cy: 0, cx0: 0, cy0: 0, ppu: 1, R: 0, dirty: true };
 function pushLabelGlyphs(lab, startAt, spread) {
