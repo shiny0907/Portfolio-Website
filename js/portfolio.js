@@ -7,6 +7,7 @@ import { labelGeo, LABEL_Z } from './grid/labels.js';
 import { PARK_X } from './layout.js';
 import { PROJECTS } from './projects.js';
 import { openCase, caseActive } from './case.js';
+import { trackpadSwipes, restingIndex } from './trackpad.js';
 
 export const pfEl = document.getElementById('pf');
 
@@ -115,9 +116,11 @@ function drawPfTitle(t) {
 }
 function pfStep(dir) {
   if (page.target !== 'portfolio') return;
+  stopSwipe();
   car.target += dir;
 }
 export function pfClick(el) {
+  stopSwipe();
   if (el.dataset.click === 'track') {
     const k = trackIndexAt(state.clientY);
     let o = k - car.target;
@@ -136,19 +139,42 @@ export function pfClick(el) {
 }
 // Jump the carousel straight to a project (used when a case study opens from a link, or NEXT moves on)
 export function showProject(k) {
+  stopSwipe();
   let o = k - car.target;
   o = ((o % PN) + PN) % PN; if (o > PN / 2) o -= PN;
   car.target += o;
   car.pos = car.target;
   car.vel = 0;
 }
-// Trackpad: the carousel moves with the fingers, with a light pull toward each project as it passes (like
-// detents on a dial). The fading tail of a swipe's momentum is ignored, and as soon as the scrolling stops it
-// settles, leaning the way it was going, so a short deliberate swipe moves on instead of springing back. Mouse wheel: one project per notch; after a step, more of the same way is
-// ignored until the stream breaks, and the same way can't step twice within 140 ms. Reversing works at once.
-const PX_PER_PROJECT = 420;   // trackpad scroll distance that moves one project (higher is slower)
-const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16, freeAt: 0, free: false, sign: 0 };
-// A mouse wheel moves in whole notches (Chrome and Edge report them as multiples of 120); a trackpad in small steps
+// Trackpad: the carousel follows the fingers, and when they lift it settles on a project: the next one if the
+// swipe was a flick, otherwise the nearest. The momentum macOS adds afterwards is ignored (trackpad.js works out
+// when the fingers lifted, and whether it was a flick). Mouse wheel: one project per notch; after a step, more of
+// the same way is ignored until the stream breaks, and the same way can't step twice within 140 ms. Reversing
+// works at once.
+const PX_PER_PROJECT = 330;          // trackpad travel (softened px, see trackpad.js) that moves one project; higher is slower
+const FOLLOW_W = 45;                 // spring while it follows the fingers: stiff enough to keep up, no overshoot
+const SNAP_W = 17, SNAP_Z = 0.74;    // spring the rest of the time: a quick settle with a slight overshoot
+const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16, padAt: -1e9 };
+let swipeFrom = 0;                   // the project the current trackpad swipe started from
+const pad = trackpadSwipes({
+  begin: function () { swipeFrom = car.target; },
+  move: function (dist) { car.target = swipeFrom + dist / PX_PER_PROJECT; },
+  end: function (flick, dir) {
+    car.target = restingIndex(swipeFrom, car.target, dir, flick);
+    // It lets go at the speed it was following, but not so fast that it sails past and has to come back, and
+    // hardly at all if it was heading the other way
+    const left = car.target - car.pos, cap = SNAP_W * Math.max(Math.abs(left), 0.1) * 1.3;
+    car.vel = car.vel * left < 0 ? car.vel * 0.3 : clamp(car.vel, -cap, cap);
+  }
+});
+// Something else moved the carousel: drop the trackpad swipe in progress, and the rest of its momentum
+function stopSwipe() {
+  pad.cancel();
+  car.target = Math.round(car.target);
+}
+// A mouse wheel moves in whole notches (Chrome and Edge report them as multiples of 120); a trackpad in small steps.
+// On a Mac a trackpad's wheelDeltaY is three times its deltaY, so its bigger events (80, 120, 160 px...) pass for
+// notches too, but never on their own: one that comes in the middle of a trackpad's stream is the trackpad's
 function isNotch(e) {
   return e.deltaMode !== 0 || (e.wheelDeltaY !== undefined && e.wheelDeltaY !== 0 && e.wheelDeltaY % 120 === 0 && Math.abs(e.deltaY) >= 50);
 }
@@ -158,17 +184,15 @@ window.addEventListener('wheel', function (e) {
   const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
   const d = e.deltaY * scale;
   if (!d || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // sideways swipes belong to pages.js
-  if (!isNotch(e)) {
-    if (Math.abs(d) < 2.5) return;   // the last dribble of momentum: ignored, so it stops drifting
-    car.target += d / PX_PER_PROJECT;
-    const near = Math.round(car.target);
-    car.target += (near - car.target) * 0.07;   // detent: a light pull toward the nearest project
-    wheel.free = true;
-    wheel.sign = Math.sign(d);
-    wheel.freeAt = performance.now();
+  const now = performance.now();
+  if (!isNotch(e) || now - wheel.padAt < 200) {
+    wheel.padAt = now;
+    // When the event was made, which says more than when it arrived (a busy frame delivers several at once). A
+    // browser whose event times aren't on performance.now()'s clock gets the arrival time instead
+    pad.wheel(d, Math.abs(e.timeStamp - now) < 1000 ? e.timeStamp : now);
     return;
   }
-  const now = performance.now(), dir = Math.sign(d), gap = now - wheel.lastAt;
+  const dir = Math.sign(d), gap = now - wheel.lastAt;
   const isBreak = gap > Math.max(80, wheel.interval * 4);
   if (!isBreak) wheel.interval += (Math.min(gap, 200) - wheel.interval) * 0.2;
   if (isBreak) wheel.blockDir = 0;
@@ -191,17 +215,17 @@ window.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowUp' || e.key === 'PageUp') { pfStep(-1); e.preventDefault(); }
 });
 export function updatePortfolio(t, dt) {
+  pad.tick(performance.now());   // a trackpad swipe with no momentum after it ends when its events stop
   const vis = page.p < -0.001;
   pfEl.style.visibility = vis ? 'visible' : 'hidden';
   if (!vis) return;
   // Rides the sweep line the same way, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
-  // Free trackpad scrolling has stopped: settle on the nearest project
-  if (wheel.free && performance.now() - wheel.freeAt > 90) { wheel.free = false; car.target = Math.round(car.target + 0.25 * wheel.sign); }
-  // Carousel spring
-  const h = dt / 2;
-  for (let s2 = 0; s2 < 2; s2++) {
-    car.vel += ((car.target - car.pos) * 140 - car.vel * 22) * h;
+  // Carousel spring (small steps, so the stiff one stays steady at any frame rate)
+  const following = pad.following, w = following ? FOLLOW_W : SNAP_W, z = following ? 1 : SNAP_Z;
+  const n = Math.ceil(dt * 480), h = dt / n;
+  for (let s2 = 0; s2 < n; s2++) {
+    car.vel += ((car.target - car.pos) * w * w - car.vel * 2 * z * w) * h;
     car.pos += car.vel * h;
   }
   positionCards();
