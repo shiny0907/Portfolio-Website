@@ -76,42 +76,55 @@
     max-width: 1100px;
     padding: calc(var(--edge) + 64px) var(--edge) calc(var(--edge) + 72px);
     display: grid;
-    /* Title across the top; the photo beside the intro, the résumé details below them */
-    grid-template-columns: 1.4fr minmax(170px, 0.8fr);
-    grid-template-areas: "head head" "intro photo" "details details";
+    /* The title over the intro, the photo beside them, the résumé details below */
+    grid-template-columns: minmax(0, 1.4fr) minmax(170px, 0.8fr);   /* minmax(0, …): a column never grows to fit its content (the ABOUT ME canvas is sized from its column) */
+    grid-template-areas: "title photo" "intro photo" "details details";
+    grid-template-rows: auto 1fr auto;
     column-gap: clamp(20px, 3vw, 48px);
     row-gap: 30px;
     align-items: start;
     align-content: start;
   }
-  .about-head { grid-area: head; text-align: center; margin-bottom: clamp(24px, 5vh, 56px); }
-  .about-head .about-title { margin: 0 auto; }
+  .about-title-wrap { grid-area: title; }
   .about-photo { grid-area: photo; }
-  .about-intro { grid-area: intro; }
+  /* The intro sits at the bottom of its column, level with the bottom of the photo */
+  .about-intro { grid-area: intro; align-self: end; }
+  .about-intro p:last-child { margin-bottom: 0; }
   .about-details { grid-area: details; }
-  .about.is-narrow .about-inner { grid-template-columns: 1fr; grid-template-areas: "head" "photo" "intro" "details"; row-gap: 20px; }
-  /* Wide screens: the title centred over three columns: the intro, the photo in the middle, the résumé */
+  .about.is-narrow .about-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "photo" "intro" "details"; grid-template-rows: none; row-gap: 20px; }
+  /* Wide screens: three columns: ABOUT ME over the intro on the left, the photo in the middle, the résumé on the right */
   .about.is-wide .about-inner {
     max-width: none;
-    grid-template-columns: 1fr minmax(200px, 0.72fr) 1fr;
-    grid-template-areas: "head head head" "intro photo details";
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 0.72fr) minmax(0, 1fr);
+    grid-template-areas: "title photo details" "intro photo details";
+    grid-template-rows: auto 1fr;
     column-gap: clamp(32px, 3.5vw, 72px);
     row-gap: clamp(40px, 6vh, 72px);
-    padding-top: calc(var(--edge) + 88px);
-    padding-bottom: calc(var(--edge) + 72px);
+    /* Gaps above and below, clear of the corner texts. about.js sets --about-pad so the page fits the window with
+       no scrolling (and scales it down if even the smallest gaps don't fit). The page fills the window exactly
+       (min-height: 100% and the 1fr row), so the content takes whatever height is left between them. */
+    padding-top: var(--about-pad, calc(var(--edge) + 96px));
+    padding-bottom: var(--about-pad, calc(var(--edge) + 96px));
   }
-  .about.is-wide .about-details > .about-section:first-child { margin-top: 0; }
-  .about.is-wide .about-details .about-cols { grid-template-columns: 1fr; gap: 0; }
-  .about.is-wide .about-details .about-cols > div + div { margin-top: 30px; }
-  .about.is-wide .about-photo canvas { aspect-ratio: 3 / 5.4; }
+  /* All three columns end on the same line. The photo has no height of its own: it fills the row, cropped to fit
+     (never shorter than 300px). The résumé stretches too, its three blocks (Experience, Education, Tools) spread
+     out so Tools ends at the bottom. The intro sits at the bottom of the left column. */
+  .about.is-wide .about-photo { align-self: stretch; position: relative; min-height: 300px; }
+  .about.is-wide .about-photo canvas { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .about.is-wide .about-details {
+    align-self: stretch;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;   /* gap: RESUME_GAP in about.js */
+  }
+  .about.is-wide .about-details .about-section,
+  .about.is-wide .about-details .about-cols > div { margin-top: 0; }
+  .about.is-wide .about-details .about-cols { display: contents; }
+  /* Drop the empty line spacing under the intro's last line, so the text itself sits on the bottom line */
+  .about.is-wide .about-intro p:last-child { text-box: trim-end cap alphabetic; }
 
   .about.is-narrow .about-photo { max-width: 260px; }
-  .about.is-narrow .about-head { text-align: left; }
-  .about.is-narrow .about-head .about-title { margin-left: 0; }
   /* A pill: the top and bottom are full semicircles */
   .about-photo canvas { display: block; width: 100%; aspect-ratio: 3 / 5; border-radius: 9999px; }
   .px-heading { display: block; }
-  .about-title { margin-bottom: 0; }
   .about-lead {
     margin: 0 0 14px;
     max-width: 52ch;
@@ -141,6 +154,7 @@
   .about.is-narrow .about-cols { grid-template-columns: 1fr; }
   .about-body .about-edu { margin: 12px 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink); }
   .about-body .about-edu strong { color: var(--name); font-weight: 500; }
+  .about-cert { margin-top: 30px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tags span { padding: 5px 9px; font-size: 0.8125rem; color: var(--ink); border: 1px solid rgba(255, 255, 255, 0.24); }
   /* ---------- Portfolio page (right of the hero) ---------- */

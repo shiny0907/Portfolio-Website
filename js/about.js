@@ -19,7 +19,58 @@ export function layoutAbout() {
   aboutEl.classList.toggle('is-narrow', narrow);
   aboutEl.classList.toggle('is-wide', !narrow && aw >= 900);
   aboutEl.style.setProperty('--about-w', aw + 'px');
+  fitAbout();
 }
+
+// ---------- Wide layout: fit the window, never scroll ----------
+// The gaps above and below shrink with the window's height, from edge + 96px down to edge + 56px (the least that
+// keeps text clear of the fade under the corner texts). If the content still doesn't fit, the page scales down.
+const aboutInner = aboutEl.querySelector('.about-inner');
+const fitParts = {
+  title: aboutEl.querySelector('.about-title-wrap'),
+  intro: aboutEl.querySelector('.about-intro'),
+  details: aboutEl.querySelector('.about-details')
+};
+const PAD_MIN = 56, PAD_MAX = 96, RESUME_GAP = 20, PHOTO_MIN = 300;
+// The résumé's blocks as they stack on wide screens (Education and Tools come out of their two-column row)
+function resumeBlocks() {
+  const out = [];
+  Array.prototype.forEach.call(fitParts.details.children, function (c) {
+    if (c.classList.contains('about-cols')) Array.prototype.push.apply(out, c.children);
+    else out.push(c);
+  });
+  return out;
+}
+function fitAbout() {
+  if (!aboutInner) return;
+  if (!aboutEl.classList.contains('is-wide')) {
+    aboutInner.style.zoom = '';
+    aboutInner.style.removeProperty('--about-pad');
+    return;
+  }
+  aboutInner.style.zoom = '';   // measure at full size
+  const cs = getComputedStyle(aboutInner);
+  const edge = parseFloat(cs.paddingLeft) || 0, rowGap = parseFloat(cs.rowGap) || 0;
+  const left = fitParts.title.offsetHeight + rowGap + fitParts.intro.offsetHeight;
+  const blocks = resumeBlocks();
+  let right = RESUME_GAP * Math.max(0, blocks.length - 1);
+  blocks.forEach(function (b) { right += b.offsetHeight; });
+  const need = Math.max(left, right, PHOTO_MIN);
+  const avail = aboutEl.clientHeight;
+  const pad = Math.min(edge + PAD_MAX, Math.max(edge + PAD_MIN, (avail - need) / 2));
+  aboutInner.style.setProperty('--about-pad', pad.toFixed(1) + 'px');
+  const zoom = avail / (need + 2 * pad);
+  aboutInner.style.zoom = zoom < 1 ? zoom.toFixed(4) : '';
+}
+// Refit whenever the window or any measured part changes size (fonts loading, headings drawn, text rewrapping)
+if (aboutInner && typeof ResizeObserver === 'function') {
+  const ro = new ResizeObserver(function () { fitAbout(); });
+  ro.observe(aboutEl);
+  ro.observe(fitParts.title);
+  ro.observe(fitParts.intro);
+  resumeBlocks().forEach(function (b) { ro.observe(b); });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAbout);
 
 // ---------- About page: headings, and the photo ----------
 const pxHeadings = Array.prototype.map.call(document.querySelectorAll('.px-heading'), function (cv) {
