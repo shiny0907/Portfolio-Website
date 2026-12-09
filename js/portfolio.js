@@ -142,17 +142,27 @@ export function showProject(k) {
   car.pos = car.target;
   car.vel = 0;
 }
-// Scroll wheel / trackpad: one project per notch or swipe, same rules as the page swipes in pages.js.
-// After a step, more motion the same way (a trackpad's momentum) is ignored until the stream breaks, and
-// the same way can't step twice within 140 ms. Reversing works at once and starts from zero, so leftover
-// momentum can never carry the carousel the wrong way.
-const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16 };
+// Trackpad: the carousel scrolls freely with the fingers (momentum included) and settles on the nearest
+// project once the scrolling stops. Mouse wheel: one project per notch; after a step, more of the same way is
+// ignored until the stream breaks, and the same way can't step twice within 140 ms. Reversing works at once.
+const PX_PER_PROJECT = 220;   // trackpad scroll distance that moves one project
+const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16, freeAt: 0, free: false };
+// A mouse wheel moves in whole notches (Chrome and Edge report them as multiples of 120); a trackpad in small steps
+function isNotch(e) {
+  return e.deltaMode !== 0 || (e.wheelDeltaY !== undefined && e.wheelDeltaY !== 0 && e.wheelDeltaY % 120 === 0 && Math.abs(e.deltaY) >= 50);
+}
 window.addEventListener('wheel', function (e) {
   if (page.target !== 'portfolio' || caseActive()) return;   // inside a case study the wheel scrolls the page
   e.preventDefault();
   const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
   const d = e.deltaY * scale;
   if (!d || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // sideways swipes belong to pages.js
+  if (!isNotch(e)) {
+    car.target += d / PX_PER_PROJECT;
+    wheel.free = true;
+    wheel.freeAt = performance.now();
+    return;
+  }
   const now = performance.now(), dir = Math.sign(d), gap = now - wheel.lastAt;
   const isBreak = gap > Math.max(80, wheel.interval * 4);
   if (!isBreak) wheel.interval += (Math.min(gap, 200) - wheel.interval) * 0.2;
@@ -181,6 +191,8 @@ export function updatePortfolio(t, dt) {
   if (!vis) return;
   // Rides the sweep line the same way, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
+  // Free trackpad scrolling has stopped: settle on the nearest project
+  if (wheel.free && performance.now() - wheel.freeAt > 140) { wheel.free = false; car.target = Math.round(car.target); }
   // Carousel spring
   const h = dt / 2;
   for (let s2 = 0; s2 < 2; s2++) {

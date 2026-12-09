@@ -1,10 +1,11 @@
-// Pointer input: tracking the cursor, and routing clicks to the nav labels and the portfolio controls
+// Pointer input: tracking the cursor, routing clicks to the nav labels and the portfolio controls, and
+// dragging the blob round
 import { stage, hint, nowSec } from './core.js';
 import { state } from './state.js';
 import { page, labelClicked } from './pages.js';
 import { hoveredLabel } from './grid/labels.js';
 import { pfClick } from './portfolio.js';
-import { pokeBlob } from './blob.js';
+import { pokeBlob, dragStart, dragMove, dragEnd } from './blob.js';
 
 let pressedLabel = null, pressedEl = null;
 let hintDismissed = false;
@@ -27,6 +28,7 @@ function setPointer(e) {
 let hintTimer = null;
 window.addEventListener('pointermove', function (e) {
   setPointer(e);
+  dragMove(e.clientX, e.clientY, nowSec());
   if (!hintTimer && !hintDismissed) hintTimer = setTimeout(dismissHint, 12000);
 }, { passive: true });
 // Browsers only report the mouse position through events. When the page loads (or the loading screen opens)
@@ -39,9 +41,10 @@ window.addEventListener('pointerdown', function (e) {
   if (e.button !== 0) return;
   if (state.booted) dismissHint();
   if (hoveredLabel) { pressedLabel = hoveredLabel; return; }
-  // A click on empty space (not a link, button or portfolio control) ripples the blob
+  // A press on empty space (not a link, button or portfolio control) grabs the blob: drag it round, or let go
+  // without moving for a click that ripples it
   const ui = e.target && e.target.closest ? e.target.closest('a, button, input, [data-click], .about, .case') : null;
-  if (!ui) pokeBlob(e.clientX, e.clientY, nowSec());
+  if (!ui) dragStart(e.clientX, e.clientY, nowSec());
   const clickable = e.target && e.target.closest ? e.target.closest('[data-click]') : null;
   if (clickable && page.target === 'portfolio') pressedEl = clickable;
 });
@@ -52,6 +55,8 @@ window.addEventListener('mousedown', function (e) {
   if (e.detail > 1 && !(e.target && e.target.closest && e.target.closest(READABLE))) e.preventDefault();
 });
 function releasePointer(e) {
+  const moved = dragEnd(nowSec());
+  if (moved >= 0 && moved < 6 && e && e.type === 'pointerup') pokeBlob(e.clientX, e.clientY, nowSec());
   if (pressedLabel && pressedLabel === hoveredLabel) labelClicked(pressedLabel);
   pressedLabel = null;
   if (pressedEl) {

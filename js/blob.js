@@ -4,7 +4,7 @@
 // wall, leans a little toward it, and reaches toward a nav label when you hover or focus one.
 // It sits centred on the hero, parked at the screen edge on About, Portfolio and Contact (pages.js moves
 // state.rigX / rigY), where it morphs into a solid: a tetrahedron, a cube and an octahedron. A click ripples it
-// and spins it. On the hero it turns into a different shape, picked at random, every 5 seconds or when you
+// and spins it; dragging spins it the way you drag, and it keeps turning when you let go. On the hero it turns into a different shape, picked at random, every 5 seconds or when you
 // click it (the five Platonic solids, prisms, a pyramid, an antiprism, a bipyramid, a cuboctahedron, a truncated
 // tetrahedron, a rhombic dodecahedron). It swells to fill the screen on a case study dive (case.js drives dive).
 import { stage, reduceMotion, clamp, lerp, smoothstep } from './core.js';
@@ -180,12 +180,17 @@ function nextShape() {
 // A click on the blob itself (on the hero) also turns it into the next shape.
 const ripples = [];
 let spinV = 0, spin = 0, lastT = 0;
+let tiltV = 0, tilt = 0;   // the same, around the horizontal axis (only a drag turns it that way)
+// Whether a press at this point can reach the blob: anywhere on the hero, near the parked shape on the side pages
+function reachable(x, y) {
+  if (!state.booted || dive.dir !== 0 || dive.open || !blob.r0) return false;
+  return page.target === 'hero' || Math.hypot(x - blob.cx, y - blob.cy) <= blob.R * 1.6;
+}
 export function pokeBlob(clientX, clientY, t) {
-  if (!state.booted || dive.dir !== 0 || dive.open || !blob.r0) return;
   const sr = stage.getBoundingClientRect();
   const x = clientX - sr.left, y = clientY - sr.top;
+  if (!reachable(x, y)) return;
   const dist = Math.hypot(x - blob.cx, y - blob.cy);
-  if (page.target !== 'hero' && dist > blob.R * 1.6) return;   // on the side pages only near the parked shape
   const onBlob = Math.hypot(x - blob.cx - blob.offX, y - blob.cy - blob.offY) < blob.r0 * 1.15;
   if (onBlob && page.target === 'hero') { nextShape(); nextSwitch = t + SWITCH_EVERY; }
   if (reduceMotion) return;
@@ -194,6 +199,39 @@ export function pokeBlob(clientX, clientY, t) {
   if (ripples.length > 4) ripples.shift();
   spinV += (x < blob.cx + blob.offX ? -1 : 1) * 2.2 * k;
 }
+
+// ---------- Dragging ----------
+// Press and drag: it turns with the pointer (sideways drags spin it round, up and down tip it over) and stays
+// put instead of following the cursor. Let go and it keeps the speed it had, slowing down on its own.
+const DRAG_TURN = 0.012;   // radians per CSS pixel dragged
+const drag = { on: false, x: 0, y: 0, at: 0, moved: 0 };
+export function dragStart(clientX, clientY, t) {
+  const sr = stage.getBoundingClientRect();
+  if (!reachable(clientX - sr.left, clientY - sr.top)) return false;
+  drag.on = true; drag.x = clientX; drag.y = clientY; drag.at = t; drag.moved = 0;
+  return true;
+}
+export function dragMove(clientX, clientY, t) {
+  if (!drag.on) return;
+  const dx = clientX - drag.x, dy = clientY - drag.y, dt = Math.max(0.008, t - drag.at);
+  drag.x = clientX; drag.y = clientY; drag.at = t;
+  drag.moved += Math.abs(dx) + Math.abs(dy);
+  if (reduceMotion) return;
+  spin += dx * DRAG_TURN;
+  tilt += dy * DRAG_TURN;
+  // Speed for the throw, smoothed over the last few moves
+  spinV += (dx * DRAG_TURN / dt - spinV) * 0.5;
+  tiltV += (dy * DRAG_TURN / dt - tiltV) * 0.5;
+}
+// Ends the drag; returns how far it moved in total (a tiny one counts as a click), or -1 if there was none
+export function dragEnd(t) {
+  if (!drag.on) return -1;
+  drag.on = false;
+  if (t - drag.at > 0.08) { spinV = 0; tiltV = 0; }   // held still before letting go: no throw
+  spinV = clamp(spinV, -14, 14); tiltV = clamp(tiltV, -14, 14);
+  return drag.moved;
+}
+export function dragging() { return drag.on && drag.moved > 4; }
 // ---------- Motion state ----------
 const blob = { offX: 0, offY: 0, ease: 0, dirX: 1, dirY: 0, R: 120, r0: 0, alpha: 0, cx: 0, cy: 0, build: 0 };
 const hover = SIDE_LABELS.map(function () { return { amt: 0, cx: 0, cy: 0 }; });
@@ -240,9 +278,12 @@ export function updateBlob(t) {
     ty = blob.dirY * (sz.R - 1.05 * sz.r0) * e;
     easeTarget = e;
   }
-  blob.offX += (tx - blob.offX) * 0.06;
-  blob.offY += (ty - blob.offY) * 0.06;
-  blob.ease += (easeTarget - blob.ease) * 0.06;
+  // While it's being dragged round it holds its place
+  if (!dragging()) {
+    blob.offX += (tx - blob.offX) * 0.06;
+    blob.offY += (ty - blob.offY) * 0.06;
+    blob.ease += (easeTarget - blob.ease) * 0.06;
+  }
 
   // The intro: it draws itself in, edge by edge from the top down, growing slightly into place (blob.build 0 to 1)
   blob.build = reduceMotion ? 1 : clamp((t - 0.1) / (state.introQuick ? 0.7 : 1.3), 0, 1);
@@ -253,10 +294,12 @@ export function updateBlob(t) {
   // Rotation: a slow turn, tilting toward the cursor, plus any spin a click gave it (eases off)
   const dt = clamp(t - lastT, 0, 0.1);
   lastT = t;
-  spin += spinV * dt;
-  spinV *= Math.pow(0.12, dt);
+  if (!drag.on) {
+    spin += spinV * dt; tilt += tiltV * dt;
+    spinV *= Math.pow(0.12, dt); tiltV *= Math.pow(0.12, dt);
+  }
   const rotY = (reduceMotion ? 0 : t * 0.16) + spin + blob.offX / sz.R * 0.7;
-  const rotX = 0.3 - blob.offY / sz.R * 0.7;
+  const rotX = 0.3 + tilt - blob.offY / sz.R * 0.7;
   const cY = Math.cos(rotY), sY = Math.sin(rotY), cX = Math.cos(rotX), sX = Math.sin(rotX);
 
   // Nav labels: hovering (or keyboard-focusing) one makes the blob reach toward it
@@ -277,7 +320,7 @@ export function updateBlob(t) {
   const heroAmt = Math.max(0, 1 - wAbout - wPf - wCt);
   // Every few seconds on the hero (not with reduced motion), a new shape. The clock restarts when you come back.
   const onHero = page.target === 'hero' && !page.moving && state.booted && dive.dir === 0 && !dive.open;
-  if (!onHero || reduceMotion || nextSwitch < 0) nextSwitch = t + SWITCH_EVERY;
+  if (!onHero || reduceMotion || nextSwitch < 0 || drag.on) nextSwitch = t + SWITCH_EVERY;
   else if (t >= nextSwitch) { nextShape(); nextSwitch = t + SWITCH_EVERY; }
   const heroShape = HERO_CYCLE[heroIdx], ease = reduceMotion ? 1 : 0.07;
   let heroSum = 0;
