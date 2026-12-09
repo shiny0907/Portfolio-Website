@@ -142,12 +142,11 @@ export function showProject(k) {
   car.pos = car.target;
   car.vel = 0;
 }
-// Trackpad: the carousel moves with the fingers and settles on the nearest project once the scrolling stops,
-// but one swipe (momentum included) can only take it one project either way: past that it holds, so a hard
-// flick can't send it flying. Mouse wheel: one project per notch; after a step, more of the same way is
+// Trackpad: the carousel scrolls freely with the fingers (momentum included) and settles on the nearest
+// project once the scrolling stops. Mouse wheel: one project per notch; after a step, more of the same way is
 // ignored until the stream breaks, and the same way can't step twice within 140 ms. Reversing works at once.
-const PX_PER_PROJECT = 300;   // trackpad scroll distance that moves one project
-const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16, freeAt: 0, free: false, anchor: 0 };
+const PX_PER_PROJECT = 500;   // trackpad scroll distance that moves one project (higher is slower)
+const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16, freeAt: 0, free: false };
 // A mouse wheel moves in whole notches (Chrome and Edge report them as multiples of 120); a trackpad in small steps
 function isNotch(e) {
   return e.deltaMode !== 0 || (e.wheelDeltaY !== undefined && e.wheelDeltaY !== 0 && e.wheelDeltaY % 120 === 0 && Math.abs(e.deltaY) >= 50);
@@ -159,12 +158,9 @@ window.addEventListener('wheel', function (e) {
   const d = e.deltaY * scale;
   if (!d || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // sideways swipes belong to pages.js
   if (!isNotch(e)) {
-    const now = performance.now();
-    // A new swipe (after a pause): it may go one project from where the carousel is now
-    if (!wheel.free || now - wheel.freeAt > 160) wheel.anchor = Math.round(car.target);
-    car.target = clamp(car.target + d / PX_PER_PROJECT, wheel.anchor - 1, wheel.anchor + 1);
+    car.target += d / PX_PER_PROJECT;
     wheel.free = true;
-    wheel.freeAt = now;
+    wheel.freeAt = performance.now();
     return;
   }
   const now = performance.now(), dir = Math.sign(d), gap = now - wheel.lastAt;
