@@ -142,11 +142,12 @@ export function showProject(k) {
   car.pos = car.target;
   car.vel = 0;
 }
-// Trackpad: the carousel scrolls freely with the fingers (momentum included) and settles on the nearest
-// project once the scrolling stops. Mouse wheel: one project per notch; after a step, more of the same way is
+// Trackpad: the carousel moves with the fingers, with a light pull toward each project as it passes (like
+// detents on a dial). The fading tail of a swipe's momentum is ignored, and as soon as the scrolling stops it
+// settles, leaning the way it was going, so a short deliberate swipe moves on instead of springing back. Mouse wheel: one project per notch; after a step, more of the same way is
 // ignored until the stream breaks, and the same way can't step twice within 140 ms. Reversing works at once.
-const PX_PER_PROJECT = 500;   // trackpad scroll distance that moves one project (higher is slower)
-const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16, freeAt: 0, free: false };
+const PX_PER_PROJECT = 420;   // trackpad scroll distance that moves one project (higher is slower)
+const wheel = { acc: 0, lastAt: 0, dir: 0, blockDir: 0, firedAt: -1e9, firedDir: 0, interval: 16, freeAt: 0, free: false, sign: 0 };
 // A mouse wheel moves in whole notches (Chrome and Edge report them as multiples of 120); a trackpad in small steps
 function isNotch(e) {
   return e.deltaMode !== 0 || (e.wheelDeltaY !== undefined && e.wheelDeltaY !== 0 && e.wheelDeltaY % 120 === 0 && Math.abs(e.deltaY) >= 50);
@@ -158,8 +159,12 @@ window.addEventListener('wheel', function (e) {
   const d = e.deltaY * scale;
   if (!d || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // sideways swipes belong to pages.js
   if (!isNotch(e)) {
+    if (Math.abs(d) < 2.5) return;   // the last dribble of momentum: ignored, so it stops drifting
     car.target += d / PX_PER_PROJECT;
+    const near = Math.round(car.target);
+    car.target += (near - car.target) * 0.07;   // detent: a light pull toward the nearest project
     wheel.free = true;
+    wheel.sign = Math.sign(d);
     wheel.freeAt = performance.now();
     return;
   }
@@ -192,7 +197,7 @@ export function updatePortfolio(t, dt) {
   // Rides the sweep line the same way, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
   // Free trackpad scrolling has stopped: settle on the nearest project
-  if (wheel.free && performance.now() - wheel.freeAt > 140) { wheel.free = false; car.target = Math.round(car.target); }
+  if (wheel.free && performance.now() - wheel.freeAt > 90) { wheel.free = false; car.target = Math.round(car.target + 0.25 * wheel.sign); }
   // Carousel spring
   const h = dt / 2;
   for (let s2 = 0; s2 < 2; s2++) {
