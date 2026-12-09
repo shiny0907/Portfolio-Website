@@ -90,7 +90,7 @@
   /* Wide screens: the title centred over three columns: the intro, the photo in the middle, the résumé */
   .about.is-wide .about-inner {
     max-width: none;
-    grid-template-columns: 1fr minmax(200px, 0.72fr) 1fr;
+    grid-template-columns: 1fr minmax(220px, 0.9fr) 1fr;
     grid-template-areas: "head head head" "intro photo details";
     column-gap: clamp(32px, 3.5vw, 72px);
     row-gap: clamp(40px, 6vh, 72px);
@@ -100,12 +100,12 @@
   .about.is-wide .about-details > .about-section:first-child { margin-top: 0; }
   .about.is-wide .about-details .about-cols { grid-template-columns: 1fr; gap: 0; }
   .about.is-wide .about-details .about-cols > div + div { margin-top: 30px; }
-  .about.is-wide .about-photo canvas { aspect-ratio: 3 / 5.4; }
+
   .about.is-narrow .about-photo { max-width: 260px; }
   .about.is-narrow .about-head { text-align: left; }
   .about.is-narrow .about-head .about-title { margin-left: 0; }
   /* A pill: the top and bottom are full semicircles */
-  .about-photo canvas { display: block; width: 100%; aspect-ratio: 3 / 5; border-radius: 9999px; }
+  .about-photo canvas { display: block; width: 100%; aspect-ratio: 5 / 7; border-radius: 9999px; }
   .px-heading { display: block; }
   .about-title { margin-bottom: 0; }
   .about-lead {
