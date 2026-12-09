@@ -92,25 +92,32 @@
   .about-intro p:last-child { margin-bottom: 0; }
   .about-details { grid-area: details; }
   .about.is-narrow .about-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "photo" "intro" "details"; grid-template-rows: none; row-gap: 20px; }
-  /* Wide screens: three columns: ABOUT ME over the intro on the left, the photo in the middle, the résumé on the right */
+  /* Wide screens: three columns: ABOUT ME over the intro on the left, the photo in the middle, the résumé on the right.
+     about.js sizes it to the window (no scrolling): --photo-h / --photo-w give the photo one pill shape at every size
+     and set the content's height; --about-pad is the gap above and below; the page is scaled to suit the window (zoom).
+     The text columns stop growing at a comfortable width; on very wide screens the columns spread apart instead. */
   .about.is-wide .about-inner {
     max-width: none;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 0.72fr) minmax(0, 1fr);
+    min-height: 0;
+    /* The text columns start at their least comfortable widths (INTRO_MIN / RESUME_MIN in about.js), then grow alike
+       up to their caps */
+    grid-template-columns: minmax(300px, 34rem) var(--photo-w, 340px) minmax(400px, 38rem);
+    justify-content: space-between;
     grid-template-areas: "title photo details" "intro photo details";
     grid-template-rows: auto 1fr;
     column-gap: clamp(32px, 3.5vw, 72px);
     row-gap: clamp(40px, 6vh, 72px);
-    /* Gaps above and below, clear of the corner texts. about.js sets --about-pad so the page fits the window with
-       no scrolling (and scales it down if even the smallest gaps don't fit). The page fills the window exactly
-       (min-height: 100% and the 1fr row), so the content takes whatever height is left between them. */
     padding-top: var(--about-pad, calc(var(--edge) + 96px));
     padding-bottom: var(--about-pad, calc(var(--edge) + 96px));
+    /* Undoes the page's scale, so ABOUT ME still lines up under UI/UX DESIGNER */
+    padding-left: var(--about-side, var(--edge));
+    padding-right: var(--about-side, var(--edge));
   }
-  /* All three columns end on the same line. The photo has no height of its own: it fills the row, cropped to fit
-     (never shorter than 300px). The résumé stretches too, its three blocks (Experience, Education, Tools) spread
-     out so Tools ends at the bottom. The intro sits at the bottom of the left column. */
-  .about.is-wide .about-photo { align-self: stretch; position: relative; min-height: 300px; }
-  .about.is-wide .about-photo canvas { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  /* All three columns end on the same line: the photo sets the height, the résumé stretches to it (its blocks,
+     Experience, Education with Certificates, and Tools, spread out so Tools ends at the bottom), and the intro
+     sits at the bottom of the left column. */
+  .about.is-wide .about-photo { align-self: start; }
+  .about.is-wide .about-photo canvas { width: var(--photo-w, 340px); height: var(--photo-h, 600px); aspect-ratio: auto; }
   .about.is-wide .about-details {
     align-self: stretch;
     display: flex; flex-direction: column; justify-content: space-between; gap: 20px;   /* gap: RESUME_GAP in about.js */
@@ -150,11 +157,13 @@
     grid-column: 2; grid-row: 1 / span 2; align-self: center;
     color: var(--ink-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .about.is-narrow .about-cols { grid-template-columns: 1fr; }
+  /* Education with Certificates under it on the left, Tools on the right; one column on narrow screens */
+  .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 28px; }
+  .about-cols .about-tools { grid-column: 2; grid-row: 1 / span 2; }
+  .about.is-narrow .about-cols { grid-template-columns: 1fr; gap: 28px; }
+  .about.is-narrow .about-cols .about-tools { grid-column: auto; grid-row: auto; }
   .about-body .about-edu { margin: 12px 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink); }
   .about-body .about-edu strong { color: var(--name); font-weight: 500; }
-  .about-cert { margin-top: 30px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tags span { padding: 5px 9px; font-size: 0.8125rem; color: var(--ink); border: 1px solid rgba(255, 255, 255, 0.24); }
   /* ---------- Portfolio page (right of the hero) ---------- */

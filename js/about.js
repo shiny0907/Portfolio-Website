@@ -17,21 +17,32 @@ export function layoutAbout() {
   const narrow = right < w * 0.58;
   const aw = narrow ? w : Math.max(320, right);
   aboutEl.classList.toggle('is-narrow', narrow);
-  aboutEl.classList.toggle('is-wide', !narrow && aw >= 900);
+  wideRoom = !narrow;
   aboutEl.style.setProperty('--about-w', aw + 'px');
   fitAbout();
 }
 
-// ---------- Wide layout: fit the window, never scroll ----------
-// The gaps above and below shrink with the window's height, from edge + 96px down to edge + 56px (the least that
-// keeps text clear of the fade under the corner texts). If the content still doesn't fit, the page scales down.
+// ---------- Wide layout (three columns): fit the window, never scroll ----------
+// ABOUT ME over the intro on the left, the photo in the middle, the résumé on the right, all ending on one line.
+// The photo keeps one pill shape (PHOTO_RATIO) at every size: its height is the content's height, its width follows.
+// That height is what the text needs (the taller of the left column and the résumé), with a little slack so the
+// résumé's blocks breathe. The gaps above and below take the rest, at least edge + 56px (clear of the fade under
+// the corner texts).
+// The whole layout is then scaled (CSS zoom) to suit the window: the largest scale at which the text columns keep a
+// comfortable width and everything fits the height. Short or narrower windows scale it down a little rather than
+// squeezing the columns; big screens scale it up, until the content fills about FILL of the window's height. If even
+// ZOOM_MIN doesn't fit, the stacked layout is used instead, which may scroll.
 const aboutInner = aboutEl.querySelector('.about-inner');
 const fitParts = {
   title: aboutEl.querySelector('.about-title-wrap'),
   intro: aboutEl.querySelector('.about-intro'),
-  details: aboutEl.querySelector('.about-details')
+  details: aboutEl.querySelector('.about-details'),
+  photo: aboutEl.querySelector('.about-photo canvas')
 };
-const PAD_MIN = 56, PAD_MAX = 96, RESUME_GAP = 20, PHOTO_MIN = 300;
+const PHOTO_RATIO = 0.56, SLACK = 1.12, ZOOM_MIN = 0.8, ZOOM_MAX = 1.3, FILL = 0.62;
+const PAD_MIN = 56, PAD_MAX = 96, RESUME_GAP = 20, PHOTO_MIN = 300, INTRO_MIN = 300, RESUME_MIN = 400;
+let wideRoom = false;
+export let aboutZoom = 1;   // the canvases draw at this scale too, so they stay sharp
 // The résumé's blocks as they stack on wide screens (Education and Tools come out of their two-column row)
 function resumeBlocks() {
   const out = [];
@@ -41,26 +52,83 @@ function resumeBlocks() {
   });
   return out;
 }
-function fitAbout() {
-  if (!aboutInner) return;
-  if (!aboutEl.classList.contains('is-wide')) {
-    aboutInner.style.zoom = '';
-    aboutInner.style.removeProperty('--about-pad');
-    return;
-  }
-  aboutInner.style.zoom = '';   // measure at full size
-  const cs = getComputedStyle(aboutInner);
-  const edge = parseFloat(cs.paddingLeft) || 0, rowGap = parseFloat(cs.rowGap) || 0;
-  const left = fitParts.title.offsetHeight + rowGap + fitParts.intro.offsetHeight;
+function setPhotoHeight(h) {
+  aboutInner.style.setProperty('--photo-h', Math.round(h) + 'px');
+  aboutInner.style.setProperty('--photo-w', Math.round(h * PHOTO_RATIO) + 'px');
+}
+// Height the text needs at the current column widths (fractional, so rounding never leaves the text a pixel taller)
+const heightOf = function (el) { return el.getBoundingClientRect().height; };
+function textHeight(rowGap) {
+  const left = heightOf(fitParts.title) + rowGap + heightOf(fitParts.intro);
   const blocks = resumeBlocks();
   let right = RESUME_GAP * Math.max(0, blocks.length - 1);
-  blocks.forEach(function (b) { right += b.offsetHeight; });
-  const need = Math.max(left, right, PHOTO_MIN);
-  const avail = aboutEl.clientHeight;
-  const pad = Math.min(edge + PAD_MAX, Math.max(edge + PAD_MIN, (avail - need) / 2));
-  aboutInner.style.setProperty('--about-pad', pad.toFixed(1) + 'px');
-  const zoom = avail / (need + 2 * pad);
-  aboutInner.style.zoom = zoom < 1 ? zoom.toFixed(4) : '';
+  blocks.forEach(function (b) { right += heightOf(b); });
+  return Math.ceil(Math.max(left, right));
+}
+function clearFit() {
+  aboutInner.style.zoom = '';
+  aboutInner.style.width = '';
+  ['--about-pad', '--about-side', '--photo-h', '--photo-w'].forEach(function (p) { aboutInner.style.removeProperty(p); });
+  aboutZoom = 1;
+}
+// Lay the page out as it would be at scale z (measured unscaled, at the width it will have before scaling down or
+// up), and say whether it fits. Returns the content height in unscaled px.
+function layoutAt(z, m) {
+  aboutInner.style.width = (m.width / z).toFixed(2) + 'px';
+  aboutInner.style.setProperty('--about-side', (m.edge / z).toFixed(2) + 'px');
+  const roomMax = (m.avail - 2 * (m.edge + PAD_MAX)) / z;
+  // The photo's width changes the résumé's width and so its height: settle in a few rounds
+  let h = Math.max(PHOTO_MIN, roomMax);
+  for (let i = 0; i < 5; i++) {
+    setPhotoHeight(h);
+    const need = textHeight(m.rowGap);
+    const next = Math.max(PHOTO_MIN, need, Math.min(roomMax, need * SLACK));
+    if (Math.abs(next - h) < 1) break;
+    h = next;
+  }
+  h = Math.ceil(Math.max(h, textHeight(m.rowGap)));
+  setPhotoHeight(h);
+  // The columns fit across (nothing spills off the side) and the content fits the height
+  const ok = aboutInner.scrollWidth <= aboutInner.clientWidth + 1 &&
+    fitParts.intro.offsetWidth >= INTRO_MIN && fitParts.details.offsetWidth >= RESUME_MIN &&
+    h * z + 2 * (m.edge + PAD_MIN) <= m.avail - 2 && (z <= 1 || h * z <= m.avail * FILL);
+  return { h: h, ok: ok };
+}
+function fitAbout() {
+  if (!aboutInner) return;
+  clearFit();   // measure from scratch, unscaled
+  aboutEl.classList.toggle('is-wide', wideRoom);
+  if (!wideRoom) return;
+  const cs = getComputedStyle(aboutInner);
+  const m = { edge: parseFloat(cs.paddingLeft) || 0, rowGap: parseFloat(cs.rowGap) || 0,
+    width: aboutEl.clientWidth, avail: aboutEl.clientHeight };
+  // The largest scale that fits (fitting only gets harder as the scale grows)
+  let z, res, lo, hi;
+  if (layoutAt(1, m).ok) { lo = 1; hi = ZOOM_MAX; }
+  else if (layoutAt(ZOOM_MIN, m).ok) { lo = ZOOM_MIN; hi = 1; }
+  else { aboutEl.classList.remove('is-wide'); clearFit(); return; }
+  if (lo === 1 && layoutAt(ZOOM_MAX, m).ok) z = ZOOM_MAX;
+  else {
+    for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2; if (layoutAt(mid, m).ok) lo = mid; else hi = mid; }
+    z = Math.floor(lo * 1000) / 1000;
+  }
+  res = layoutAt(z, m);
+  aboutInner.style.zoom = z === 1 ? '' : String(z);
+  aboutZoom = z;
+  // Scaled text rounds a little differently from the unscaled measure: grow the photo until the columns end together
+  let h = res.h;
+  for (let i = 0; i < 3; i++) {
+    setPad(h, z, m);
+    const over = fitParts.details.getBoundingClientRect().bottom - fitParts.photo.getBoundingClientRect().bottom;
+    if (over < 0.5) break;
+    h += Math.ceil(over / z);
+    setPhotoHeight(h);
+  }
+}
+// Gaps above and below, centring the content; in unscaled px, so they come out right once scaled
+function setPad(h, z, m) {
+  const pad = Math.max((m.edge + PAD_MIN) / z, Math.floor((m.avail / z - h) / 2 - 1));
+  aboutInner.style.setProperty('--about-pad', pad.toFixed(2) + 'px');
 }
 // Refit whenever the window or any measured part changes size (fonts loading, headings drawn, text rewrapping)
 if (aboutInner && typeof ResizeObserver === 'function') {
@@ -80,9 +148,12 @@ const pxHeadings = Array.prototype.map.call(document.querySelectorAll('.px-headi
     big: big, opts: big ? NAME_OPTS : { weight: 500, track: 0.08 } };
 });
 function drawHeadings(t) {
-  const dpr = grid.dpr;
+  // Drawn at the page's scale too (aboutZoom), so they stay sharp when the wide layout is scaled
+  const dpr = grid.dpr * aboutZoom;
   pxHeadings.forEach(function (h) {
-    let pxD = Math.max(1, Math.round(h.px * dpr));
+    if (h.dpr !== dpr) { h.dpr = dpr; h.cv.width = 0; }   // force a resize and redraw at the new scale
+    // Whole canvas pixels at normal scale; exact when the page is scaled, so they shrink and grow with the text
+    let pxD = Math.max(1, aboutZoom === 1 ? Math.round(h.px * dpr) : h.px * dpr);
     // The title matches the hero name's size, shrinking only if it wouldn't fit across the page
     if (h.big) {
       const room = (h.cv.parentElement.clientWidth || 300) * dpr;
@@ -106,7 +177,7 @@ photoImg.src = 'assets/images/shining-yu.webp';
 // the frame without stretching; the stylesheet rounds its corners. Redrawn only when its size changes.
 function drawPhoto() {
   if (!photoReady) return;
-  const d = grid.dpr || 1;
+  const d = (grid.dpr || 1) * aboutZoom;
   const W = Math.round(photoCanvas.clientWidth * d), H = Math.round(photoCanvas.clientHeight * d);
   if (!W || !H || photoDrawn === W + 'x' + H) return;
   photoDrawn = W + 'x' + H;

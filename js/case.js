@@ -145,25 +145,19 @@ function drawPage(t) {
   });
 }
 
-// ---- The veil. Covering the screen it's solid black; it opens from the centre as a growing circle with a thin
-// orange ring on its edge, and the case study shows through. Coming out it closes back down the same way. ----
+// ---- The veil. Covering the screen it's solid black (the swollen blob hides behind it); it simply fades away
+// and the case study shows through. Coming out it fades back in the same way. ----
 const BG = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#000';
 function drawVeil(amount) {
   const W = grid.w, H = grid.h;
   if (veil.width !== W || veil.height !== H) { veil.width = W; veil.height = H; }
   veilCtx.clearRect(0, 0, W, H);
   if (amount <= 0) return;
-  const f = 1 - amount, open = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
-  const R = open * (Math.hypot(W, H) / 2 + 8 * grid.dpr);
+  const a = amount < 0.5 ? 4 * amount * amount * amount : 1 - Math.pow(-2 * amount + 2, 3) / 2;
+  veilCtx.globalAlpha = a;
   veilCtx.fillStyle = BG;
   veilCtx.fillRect(0, 0, W, H);
-  if (R <= 0.5) return;
-  veilCtx.globalCompositeOperation = 'destination-out';
-  veilCtx.beginPath(); veilCtx.arc(W / 2, H / 2, R, 0, Math.PI * 2); veilCtx.fill();
-  veilCtx.globalCompositeOperation = 'source-over';
-  veilCtx.strokeStyle = ACCENT;
-  veilCtx.lineWidth = Math.max(1, Math.round(1.5 * grid.dpr));
-  veilCtx.beginPath(); veilCtx.arc(W / 2, H / 2, R, 0, Math.PI * 2); veilCtx.stroke();
+  veilCtx.globalAlpha = 1;
 }
 
 // ---- Per frame ----
