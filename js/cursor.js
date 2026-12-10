@@ -1,6 +1,6 @@
 // Custom cursor (mouse and trackpad only): the usual arrow and pointing hand, hollowed out and drawn like the
 // centerpiece: thin white outlines with a dot on every corner. Over anything clickable the arrow turns into the
-// hand and thin brackets lock onto the target, with a readout of what clicking does. Touch keeps the normal behaviour.
+// hand and thin brackets lock onto the target. Touch keeps the normal behaviour.
 import { stage, reduceMotion, clamp, hint } from './core.js';
 import { makeReveal, drawText, textWidth, LABEL_COLOR, ACCENT } from './type.js';
 import { state } from './state.js';
@@ -21,7 +21,6 @@ const ctx = cv.getContext('2d');
 const cur = {
   touch: false, lastDraw: 0, lastT: 0, lastTg: null, lastTgAt: -1, frameMs: 16, slow: false, lastFrame: 0,
   key: '', from: null, to: null, flyStart: -1,   // bracket frame and its fly-out tween
-  label: '', labelScr: null, scrText: '',
   hand: 0, press: 0      // how far it has turned into the hand, and pressed down (0 to 1)
 };
 const FLY = 0.09;
@@ -61,12 +60,9 @@ function domRect(el) {
   const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), d = grid.dpr;
   return { x: (r.left - sr.left) * d, y: (r.top - sr.top) * d, w: r.width * d, h: r.height * d };
 }
-const two = function (n) { return (n < 10 ? '0' : '') + n; };
-
-// What the pointer is over right now: { key, rect, label } or null
+// What the pointer is over right now: { key, rect } or null
 function findTarget() {
-  // Text targets already say what they are, so the readout says what clicking does
-  if (hoveredLabel) return { key: 'lab:' + hoveredLabel.text, rect: labelBounds(hoveredLabel), side: true, label: hoveredLabel.text === 'BACK' ? 'EXIT' : 'OPEN' };
+  if (hoveredLabel) return { key: 'lab:' + hoveredLabel.text, rect: labelBounds(hoveredLabel), side: true };
   const el = document.elementFromPoint(state.clientX, state.clientY);
   const hit = el && el.closest ? el.closest('[data-click], [data-cursor]') : null;
   if (!hit) return null;
@@ -75,10 +71,10 @@ function findTarget() {
     const row = trackRowAt(state.clientY);
     if (!row) return null;
     const sr = stage.getBoundingClientRect(), d = grid.dpr;
-    return { key: 'track' + row.k, rect: { x: (row.x - sr.left) * d, y: (row.y - sr.top) * d, w: row.w * d, h: row.h * d }, label: 'TRACK ' + two(row.k + 1) };
+    return { key: 'track' + row.k, rect: { x: (row.x - sr.left) * d, y: (row.y - sr.top) * d, w: row.w * d, h: row.h * d } };
   }
-  if (hit.dataset.click === 'card') return { key: 'card' + hit.dataset.k, rect: domRect(hit), label: 'CARD ' + two(+hit.dataset.k + 1) };
-  return { key: 'el:' + (hit.id || hit.dataset.click || hit.dataset.cursor), rect: domRect(hit), label: hit.dataset.cursor || '' };
+  if (hit.dataset.click === 'card') return { key: 'card' + hit.dataset.k, rect: domRect(hit) };
+  return { key: 'el:' + (hit.id || hit.dataset.click || hit.dataset.cursor), rect: domRect(hit) };
 }
 
 // Frame a target, centred on it, with the same gap on every side (rounding frames up to whole grid squares
@@ -115,13 +111,12 @@ function drawCoords(seen, t) {
   }, coordScr, t, CO);
 }
 
-const READ = { weight: 500, track: 0.08 };
 export function drawCursor(t) {
   if (cv.width !== grid.w || cv.height !== grid.h) { cv.width = grid.w; cv.height = grid.h; }
   ctx.clearRect(0, 0, cv.width, cv.height);
   trackFrameRate();
   // The scene clock restarts when the scene starts; drop anything timed on the old clock
-  if (t < cur.lastT - 0.05) { cur.flyStart = -1; cur.scrText = ''; cur.labelScr = null; coordScr = null; }
+  if (t < cur.lastT - 0.05) { cur.flyStart = -1; coordScr = null; }
   cur.lastT = t;
   cur.lastDraw = performance.now();   // the loop is alive
   if (!mouseDevice()) { root.classList.remove('cursor-on'); return; }
@@ -149,7 +144,6 @@ export function drawCursor(t) {
     cur.from = cur.to ? cur.to : goal;
     cur.flyStart = (reduceMotion || (key === 'cell' && cur.key === 'cell')) ? -1 : t;
     cur.key = key;
-    cur.label = tg && tg.rect ? tg.label : '';
   }
   cur.to = goal;
   let fr = goal;
@@ -163,28 +157,6 @@ export function drawCursor(t) {
   if (cur.key !== 'cell') {
     const L = Math.max(3 * u, Math.round(Math.min(fr.w, fr.h) * 0.3));
     drawBrackets(ctx, fr.x, fr.y, fr.w, fr.h, Math.min(L, 8 * u), Math.max(1, Math.round(d)), ACCENT);
-  }
-
-  // Readout beside a locked target, coming in letter by letter (again whenever the text changes)
-  const readout = cur.key !== 'cell' ? cur.label : '';
-  if (readout !== cur.scrText) { cur.scrText = readout; cur.labelScr = readout ? makeReveal(readout.length, t) : null; }
-  if (readout) {
-    const px = u;
-    const w = textWidth(readout, px, READ);
-    // Right of the frame if it fits, else left of it; when the frame fills the width (the Contact email on a
-    // narrow screen), above it, kept on screen
-    const edge = 4 * u;
-    let lx = Math.round(fr.x + fr.w + 3 * u), ly = Math.round(fr.y);
-    if (lx + w > grid.w - edge) {
-      lx = Math.round(fr.x - 3 * u - w);
-      if (lx < edge) {
-        lx = Math.round(clamp(fr.x + fr.w - w, edge, grid.w - edge - w));
-        ly = Math.round(fr.y - 3 * u - 7 * px);
-        if (ly < 2 * u) ly = Math.round(fr.y + fr.h + 3 * u);
-      }
-    }
-    if (ly < 2 * u) ly = Math.round(fr.y + fr.h - 7 * px);
-    drawText(ctx, readout, lx, ly, px, function () { return ACCENT; }, cur.labelScr, t, READ);
   }
 
   drawCoords(true, t);
