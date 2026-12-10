@@ -17,7 +17,7 @@ gridCanvas.setAttribute('aria-hidden', 'true');
 stage.insertBefore(gridCanvas, stage.firstChild);
 gridCanvas.style.zIndex = '0';
 // Exported for the About page's orange line to the cursor, drawn under the page's text
-export const gctx = gridCanvas.getContext('2d');
+const gctx = gridCanvas.getContext('2d');
 export const grid = { dpr: 1, w: 0, h: 0, cell: 24, ox: 0, oy: 0, dirty: true, nameShift: 0, nameShiftY: 0 };
 export function resizeGrid(w, h) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);

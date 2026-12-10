@@ -3,7 +3,7 @@ import { stage, camBase, reduceMotion, clamp, smoothstep } from './core.js';
 import { drawText, fitTextCanvas, textWidth, LABEL_COLOR, ACCENT } from './type.js';
 import { namePx, NAME_OPTS } from './grid/name.js';
 import { page } from './pages.js';
-import { grid, gctx } from './grid/grid.js';
+import { grid } from './grid/grid.js';
 import { labelGeo, LABEL_Z } from './grid/labels.js';
 import { PARK_X } from './layout.js';
 import { state } from './state.js';
@@ -204,15 +204,14 @@ export function updateAbout(t) {
   drawPull();
 }
 
-// ---------- The ring round the photo: it leans toward a nearby cursor, tied to it by a thin orange line ----------
+// ---------- The ring round the photo: it leans toward a nearby cursor ----------
 // The ring is a pill (a stadium: a rectangle with round ends) just outside the photo. Within PULL_RANGE px of it,
-// the ring drifts up to PULL_MAX px toward the cursor, and an orange line runs from the ring's nearest point to the
-// cursor, fading in as you come closer and out again as you reach the ring. Mouse and trackpad only (no hover on
-// touch screens), and still with reduced motion.
+// the ring drifts up to PULL_MAX px toward the cursor. Mouse and trackpad only (no hover on touch screens), and
+// still with reduced motion.
 const ring = document.getElementById('aboutRing');
 const PULL_RANGE = 150, PULL_MAX = 3.5, RING_OUT = 5.5;   // RING_OUT: the ring line's distance outside the photo
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-const pull = { x: 0, y: 0, a: 0 };
+const pull = { x: 0, y: 0 };
 function drawPull() {
   if (!ring) return;
   const r = photoCanvas.getBoundingClientRect();
@@ -228,32 +227,10 @@ function drawPull() {
   // Pull: strongest at the ring, nothing past PULL_RANGE; inside, it leans toward the cursor's side
   const amt = !on ? 0 : d > 0 ? 1 - smoothstep(0, PULL_RANGE, d) : clamp(len / rad, 0, 1);
   const tx = dx / len * PULL_MAX * amt, ty = dy / len * PULL_MAX * amt;
-  // The line: only outside the ring, fading in from the edge of the range and out as the cursor reaches the ring
-  const ta = !on || d <= 0 ? 0 : smoothstep(0, 14, d) * (1 - smoothstep(PULL_RANGE * 0.55, PULL_RANGE, d));
-  pull.x += (tx - pull.x) * 0.14; pull.y += (ty - pull.y) * 0.14; pull.a += (ta - pull.a) * 0.14;
+  pull.x += (tx - pull.x) * 0.14; pull.y += (ty - pull.y) * 0.14;
   if (!on && Math.abs(pull.x) < 0.01 && Math.abs(pull.y) < 0.01) pull.x = pull.y = 0;
   const z = aboutZoom || 1;   // the ring lives inside the scaled page, so its own px are scaled by the page zoom
   ring.style.transform = 'translate(' + (pull.x / z).toFixed(2) + 'px,' + (pull.y / z).toFixed(2) + 'px)';
-  if (pull.a < 0.01) return;
-  // On the grid's canvas, under the page (so text stays on top of it); it's cleared at the start of every frame
-  // and this runs after the grid has drawn. From the ring's nearest point (where the ring is now) to the cursor.
-  const ctx = gctx;
-  const sr = stage.getBoundingClientRect(), dpr = grid.dpr;
-  const ax = (cx + pull.x + dx / len * rad - sr.left) * dpr, ay = (cy + pull.y + dy / len * rad - sr.top) * dpr;
-  const bx = (px - sr.left) * dpr, by = (py - sr.top) * dpr;
-  // Drawn like the blob's lines to a hovered nav label: thin dashed orange, from an orange dot, ending just short
-  const lx = bx - ax, ly = by - ay, l = Math.hypot(lx, ly);
-  if (l < 8 * dpr) return;
-  const end = 1 - 6 * dpr / l;
-  ctx.save();
-  ctx.globalAlpha = pull.a;
-  ctx.strokeStyle = ACCENT; ctx.fillStyle = ACCENT;
-  ctx.lineWidth = dpr;
-  ctx.setLineDash([2 * dpr, 4 * dpr]);
-  ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + lx * end, ay + ly * end); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.beginPath(); ctx.arc(ax, ay, 2.5 * dpr, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
 }
 
 // The About page is opening: scroll back to the top
