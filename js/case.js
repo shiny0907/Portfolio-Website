@@ -60,15 +60,16 @@ export function closeCase() {
   try { history.replaceState(null, '', '#portfolio'); } catch (err) { /* optional */ }
   startOut();
 }
-// From the address bar or back/forward: #case/<slug> opens (once Portfolio is up); anything else closes
-export function routeCase(hash) {
+// From the address bar or back/forward: #case/<slug> opens (once Portfolio is up); anything else closes.
+// instant (loading the site on a case study's link): open already inside, without the flight in.
+export function routeCase(hash, instant) {
   dive.pushed = false;
   const m = /^case\/(.+)$/.exec(hash);
   if (m) {
     const k = caseIndexOf(m[1]);
     if (k < 0) return false;
     if (dive.open && dive.dir === 0 && k !== dive.idx) swapTo(k);
-    else if (!dive.open) dive.pending = k;
+    else if (!dive.open) { dive.pending = k; dive.instant = !!instant; }
     return true;
   }
   if (dive.open && dive.dir === 0) startOut();
@@ -133,7 +134,7 @@ function lapHTML(k, copy) {
     (copy ? '' : '<h2 class="sr-only">' + esc(p.title) + ' case study</h2>') +
     '<dl class="case-meta">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>' +
     '</div>';
-  html += '<figure class="cs-item cs-img" data-kind="cover" data-ratio="' + (4 / 3) + '">' +
+  html += '<figure class="cs-item cs-img" data-kind="cover" data-ratio="' + (p.caseCoverRatio || 4 / 3) + '"' + (p.caseCoverRatio ? ' data-fixed' : '') + '>' +
     '<img src="' + esc(p.cover) + '" alt="' + (copy ? '' : esc(p.title) + ' design, top of the page') + '" draggable="false"></figure>';
   CASE_SECTIONS.forEach(function (s, si) {
     const sec = sectionOf(p, s[0]);
@@ -258,21 +259,29 @@ function layout() {
       sideRight[0] = sideRight[1] = x + w;
     } else {
       const r = +el.dataset.ratio || 4 / 3;
-      h = kind === 'cover' ? H * (narrow ? 0.6 : 0.74) : imgH;
+      // A tall picture (a full-page design, say) gets the strip's whole height, as half would make it tiny
+      const tall = kind === 'img' && r < 0.7;
+      h = kind === 'cover' ? H * (narrow ? 0.6 : 0.74) : tall ? H : imgH;
       w = h * r;
       if (w > maxW) { w = maxW; h = w / r; }
       w = Math.round(w); h = Math.round(h);
-      if (kind === 'cover') {
+      if (kind === 'cover' || tall) {
         x = right + gap;
         y = Math.round((H - h) / 2);
         sideRight[0] = sideRight[1] = x + w;
+        if (tall) {
+          out.push({ el: el, kind: kind, x: x, y: y, w: w, h: h, side: -1 });
+          prev = out[out.length - 1];
+          right = Math.max(right, x + w);
+          return;
+        }
       } else {
         const s = side;
         side ^= 1;
         y = s === 0 ? 0 : H - h;
         x = right + gap;
         // Right after a picture on the other side: tuck in under (or over) it
-        if (prev && prev.kind === 'img' && prev.side !== s) x = Math.max(Math.round(prev.x + prev.w * 0.55), sideRight[s] + gap);
+        if (prev && prev.kind === 'img' && prev.side >= 0 && prev.side !== s) x = Math.max(Math.round(prev.x + prev.w * 0.55), sideRight[s] + gap);
         sideRight[s] = x + w;
         out.push({ el: el, kind: kind, x: x, y: y, w: w, h: h, side: s });
         prev = out[out.length - 1];
@@ -433,12 +442,12 @@ const easeInOut = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-
 let show = 0;   // how visible the strip and its controls are
 export function updateCase(t) {
   // A #case/ link (or back/forward to one) opens once Portfolio has arrived, with that project centred
-  if (dive.pending >= 0 && page.target === 'portfolio' && !page.moving && dive.dir === 0 && !dive.open && state.booted) {
+  if (dive.pending >= 0 && page.target === 'portfolio' && !page.moving && dive.dir === 0 && !dive.open && (state.booted || dive.instant)) {
     showProject(dive.pending);
     startIn(dive.pending);
     dive.pending = -1;
   }
-  const e = t - dive.start, rm = reduceMotion;
+  const e = t - dive.start, rm = reduceMotion || dive.instant;
   if (dive.dir === 1) {
     // In: to the middle, then the camera flies into the shape; the strip slides in once you're inside
     if (built !== dive.idx) build(dive.idx);
@@ -454,7 +463,7 @@ export function updateCase(t) {
       const back = bar.querySelector('.case-back');
       if (back) try { back.focus({ preventScroll: true }); } catch (err) { /* focus is a nicety */ }
     }
-    if (e >= (rm ? 0 : IN.done)) { dive.dir = 0; show = 1; }
+    if (e >= (rm ? 0 : IN.done)) { dive.dir = 0; show = 1; dive.instant = false; }
   } else if (dive.dir === -1) {
     // Out: the strip fades, the camera pulls back out of the shape, and it returns to its spot
     show = rm ? 0 : 1 - smoothstep(0, OUT.hide, e);

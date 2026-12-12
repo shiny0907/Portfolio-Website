@@ -11,6 +11,6 @@ export const state = {
 // the case study); the travel reads center.
 export const dive = {
   dir: 0, start: -10, open: false, idx: -1, pushed: false, pending: -1, returnFocus: null, swapTo: -1,
-  center: 0, z: 0, fade: 0, turn: 0
+  center: 0, z: 0, fade: 0, turn: 0, instant: false
 };
 state.dive = dive;

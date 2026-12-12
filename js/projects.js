@@ -1,15 +1,17 @@
 // Newest work first. Covers are the top of each design at full width (WebP, 1024x768).
 // url (optional): the live site, shown as a VISIT SITE button next to VIEW CASE STUDY.
+// caseCoverRatio (optional): the case study shows the cover cut down to this shape (width / height), keeping its top.
 // caseStudy: the case study, one entry per section (the keys match CASE_SECTIONS in case.js):
 //   text:   the paragraphs, in order: ["First paragraph.", "Second paragraph."]. Empty: a COMING SOON placeholder
 //           (OVERVIEW shows the description above instead).
 //   images: one entry per picture, in order. '' is an empty frame waiting for a picture. Fill one in with its path,
 //           'assets/images/mindset2learn-wireframes.webp', or with { src, alt } to describe it for screen readers:
 //           { src: 'assets/images/mindset2learn-wireframes.webp', alt: 'Early wireframes of the home page' }.
-//           A picture keeps its own shape; add ratio (width / height, e.g. 16 / 9) to force one.
+//           A picture keeps its own shape; add ratio (width / height, e.g. 16 / 9) to force one (it's cut down
+//           from the bottom and sides, keeping its top).
 //           Add or remove entries to change how many pictures a section has.
 export const PROJECTS = [
-  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp',
+  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', caseCoverRatio: 1024 / 612,
     caseStudy: {
       overview: {
         text: [
@@ -17,7 +19,7 @@ export const PROJECTS = [
           "I was the only designer and developer: I designed it in Figma, coded it, hosted it on GitHub Pages, and moved the domain over through Cloudflare. I started in October 2026 and the new site went live on mindset2learn.com on November 11, 2026."
         ],
         images: [
-          { src: '', alt: "Homepage hero on desktop" }
+          { src: 'assets/images/m2l-home-hero.webp', ratio: 1440 / 851, alt: "The Mindset2Learn homepage on desktop: the headline Tutoring that builds confidence, not just grades, beside a photo of a tutor working with a student" }
         ]
       },
       problem: {
@@ -26,8 +28,8 @@ export const PROJECTS = [
           "The branding was also out of date. The company had moved to a new orange bulb logo, but the site still felt like the old navy-and-yellow look. Parents looking for a tutor had no clear path to find the right help for their child's age or to book a first session."
         ],
         images: [
-          { src: '', alt: "The old logo next to the new logo" },
-          { src: '', alt: "The old navy-and-yellow \"Meet Mr. Robinson\" flyer" }
+          { src: 'assets/images/m2l-logo-old-new.webp', alt: "The old Mindset2Learn logo, a thin orange and yellow outline of a bulb holding an open book, next to the new one, a solid orange bulb with an M inside and the name in bold black" },
+          { src: 'assets/images/m2l-logo-system.webp', alt: "The new logo system: the full logo, a version with an In-Home Tutoring tag, the bulb on its own, and the wordmark, each in color, black, and white on light and dark backgrounds" }
         ]
       },
       process: {
@@ -36,9 +38,11 @@ export const PROJECTS = [
           "To launch, I got admin access to the company's Cloudflare account and pointed the domain to GitHub Pages, leaving the email records untouched so nobody's email broke. After launch I set up Google Search Console, submitted a sitemap, and updated the Google Business Profile so search results pointed to the new site."
         ],
         images: [
-          { src: '', alt: "Figma frames or wireframes" },
-          { src: '', alt: "The Cloudflare DNS setup" },
-          { src: '', alt: "Google Search Console" }
+          { src: 'assets/images/m2l-figma-home.webp', alt: "The full homepage design in Figma" },
+          { src: 'assets/images/m2l-figma-how-it-works.webp', alt: "The How It Works page in Figma, with a dashed path linking the three steps" },
+          { src: 'assets/images/m2l-figma-tutoring.webp', alt: "The Tutoring page and the Building strong foundations page for grades Pre-K to 5 in Figma" },
+          { src: 'assets/images/m2l-figma-careers.webp', alt: "The Careers page and the Part-Time Tutor application in Figma" },
+          { src: 'assets/images/m2l-figma-about.webp', alt: "The About Us page in Figma" }
         ]
       },
       decisions: {
@@ -48,8 +52,8 @@ export const PROJECTS = [
           "A free assessment form as the main action. Every page leads to one clear next step, which turns visitors into booked families."
         ],
         images: [
-          { src: '', alt: "The \"Support for every stage of school\" section" },
-          { src: '', alt: "The free assessment form" }
+          { src: 'assets/images/m2l-stages.webp', alt: "The Support for every stage of school section: cards for grades Pre-K to 5, 6 to 8, 9 to 12, and college" },
+          { src: 'assets/images/m2l-assessment-form.webp', alt: "The free assessment form, headed Ready to see what your child can do?, with a Get Started button" }
         ]
       },
       design: {
@@ -58,19 +62,19 @@ export const PROJECTS = [
           "The company now owns and controls its own site, and I can update it any time."
         ],
         images: [
-          { src: '', alt: "Desktop pages" },
-          { src: '', alt: "Mobile view" },
-          { src: '', alt: "The About Us page" }
+          { src: 'assets/images/m2l-tutoring-page.webp', alt: "The Tutoring page on desktop, listing math, reading, writing, test prep, and learning support" },
+          { src: 'assets/images/m2l-mobile-home.webp', alt: "The homepage on a phone" },
+          { src: 'assets/images/m2l-about-page.webp', alt: "The About Us page: Our team of dedicated educators is committed to helping every student become a confident, independent learner" }
         ]
       },
       learned: {
         text: [
-          "The site is live and Google now shows it with sitelinks for Tutoring, About Us, Book a Free Assessment, and College Tutoring.",
-          "The biggest lesson: I should have saved a full backup of the old site before switching the domain. Once it was disconnected, I had nothing to show what it looked like.",
-          "I also learned that a launch isn't finished when the site goes live. Getting Google to index the new pages and drop the old ones took its own work."
+          "The new site is live, and Google now shows it with sitelinks for Tutoring, About Us, Book a Free Assessment, College Tutoring, and Learning Support, so parents searching for the company land on the right page.",
+          "Owning the launch end to end taught me that going live is only half the job. Getting Google to index the new pages and drop the old ones was its own project: Search Console, a sitemap, and an updated Business Profile.",
+          "Next time, I'll archive the old site before switching the domain. A full backup keeps a record of where the project started and makes the before and after easy to show."
         ],
         images: [
-          { src: '', alt: "The Google search result with the new sitelinks" }
+          { src: 'assets/images/m2l-google-sitelinks.webp', alt: "Google's result for Mindset2Learn Tutoring, with sitelinks for Tutoring, About Us, Book a Free Assessment, College Tutoring, and Learning Support" }
         ]
       }
     }

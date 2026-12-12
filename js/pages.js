@@ -64,19 +64,21 @@ export const page = {
 };
 const PAGE_DUR = 1.15;
 const PAGE_POS = { hero: [0, 0], about: [1, 0], portfolio: [-1, 0], contact: [0, 1] };
-function goPage(name) {
-  if (!state.booted || page.target === name || !PAGE_POS[name]) return;
+// instant: be there straight away, without the trip (loading or reloading the site on a page's link)
+function goPage(name, instant) {
+  if ((!state.booted && !instant) || page.target === name || !PAGE_POS[name]) return;
   const t = nowSec();
   page.target = name;
   page.from = page.p; page.to = PAGE_POS[name][0];
   page.fromQ = page.q; page.toQ = PAGE_POS[name][1];
   page.vertical = page.toQ !== page.fromQ;
   page.start = t;
-  page.moving = true;
+  page.moving = !instant;
+  if (instant) { page.p = page.to; page.q = page.toQ; page.endAt = t; }
   // The word on the visible arc changes to its new meaning mid-flight
   SIDE_LABELS.forEach(function (lab, i) {
     const want = LABEL_PAGE[i] === name ? 'BACK' : LABEL_TEXT[i];
-    if (lab.text !== want) setLabelText(lab, want, t + 0.3);
+    if (lab.text !== want) setLabelText(lab, want, instant ? t : t + 0.3);
   });
   // Off-screen pages are inert as well as hidden, so Tab never wanders into content you can't see
   [[aboutEl, 'about'], [pfEl, 'portfolio'], [contactEl, 'contact']].forEach(function (pair) {
@@ -168,11 +170,11 @@ window.addEventListener('wheel', function (e) {
 
 // Page transition progress, and the centerpiece travelling to (or from) its parking spot
 export function updatePage(t) {
-  // Every screen has its own URL: a link straight to #about, #portfolio or #contact (or a reload on one)
-  // opens that page as soon as the intro has finished
-  if (!page.routed && state.booted) {
+  // Every screen has its own URL: a link straight to #about, #portfolio, #contact or a case study (or a reload
+  // on one) starts right there, with no trip over from the hero
+  if (!page.routed) {
     page.routed = true;
-    if (pageFromHash() !== 'hero') { goPage(pageFromHash()); routeCase(location.hash.slice(1)); }
+    if (pageFromHash() !== 'hero') { goPage(pageFromHash(), true); routeCase(location.hash.slice(1), true); }
   }
   if (page.moving) {
     const k01 = clamp((t - page.start) / PAGE_DUR, 0, 1);
