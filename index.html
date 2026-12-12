@@ -359,7 +359,15 @@
 </section>
 
 <section class="case" id="case" aria-label="Case study" aria-hidden="true">
-  <div class="case-inner" id="caseInner"></div>
+  <header class="case-bar" id="caseBar">
+    <button class="pf-case case-back" type="button" data-nofire data-cursor="EXIT">BACK TO PORTFOLIO</button>
+    <div class="case-bar-right">
+      <a class="pf-case" id="caseVisit" href="#" target="_blank" rel="noopener noreferrer" data-nofire data-cursor="VISIT" hidden>VISIT SITE</a>
+      <button class="pf-case" id="caseNext" type="button" data-nofire data-cursor="NEXT">NEXT PROJECT</button>
+    </div>
+  </header>
+  <div class="case-view" id="caseView"><div class="case-track" id="caseTrack"></div></div>
+  <nav class="case-steps" id="caseSteps" aria-label="Case study sections"></nav>
 </section>
 <canvas class="case-veil" id="caseVeil" aria-hidden="true"></canvas>
 

@@ -6,7 +6,8 @@
 // state.rigX / rigY), and keeps the same shape and behaviour there as on the hero. A click ripples it
 // and spins it; dragging spins it the way you drag, and it keeps turning when you let go. On every page it turns into a different shape, picked at random, every 5 seconds or when you
 // click it (the five Platonic solids, prisms, a pyramid, an antiprism, a bipyramid, a cuboctahedron, a truncated
-// tetrahedron, a rhombic dodecahedron). It swells to fill the screen on a case study dive (case.js drives dive).
+// tetrahedron, a rhombic dodecahedron). On a case study the camera flies inside it and stays at its centre, with
+// the shape turning slowly round you (case.js drives dive).
 import { stage, reduceMotion, clamp, lerp, smoothstep } from './core.js';
 import { state, dive } from './state.js';
 import { grid, projectToGrid } from './grid/grid.js';
@@ -178,7 +179,7 @@ function nextShape() {
 // A click sends a wave through the vertices from the point nearest the click and gives the spin a kick.
 // A click on the blob itself also turns it into the next shape.
 const ripples = [];
-let spinV = 0, spin = 0, lastT = 0;
+let spinV = 0, spin = 0, lastT = 0, autoTurn = 0;
 let tiltV = 0, tilt = 0;   // the same, around the horizontal axis (only a drag turns it that way)
 // Whether a press at this point can reach the blob: anywhere on the hero, near the parked shape on the side pages
 function reachable(x, y) {
@@ -232,7 +233,9 @@ export function dragEnd(t) {
 }
 export function dragging() { return drag.on && drag.moved > 4; }
 // ---------- Motion state ----------
-const blob = { offX: 0, offY: 0, ease: 0, dirX: 1, dirY: 0, R: 120, r0: 0, alpha: 0, cx: 0, cy: 0, build: 0 };
+const blob = { offX: 0, offY: 0, ease: 0, dirX: 1, dirY: 0, R: 120, r0: 0, alpha: 0, cx: 0, cy: 0, build: 0,
+  inside: 0, F: PERSPECTIVE, ocx: 0, ocy: 0, grow: 1, lookX: 0, lookY: 0 };
+const NEAR = 0.06;   // the closest the camera sees, in units of the shape's radius
 const hover = SIDE_LABELS.map(function () { return { amt: 0, cx: 0, cy: 0 }; });
 
 // R is the invisible wall the blob moves inside, r0 its body radius. It's as big as the screen allows, but the
@@ -257,11 +260,16 @@ export function updateBlob(t) {
   const cx = c[0] / d, cy = c[1] / d;
   blob.cx = cx; blob.cy = cy;
   const sz = sizes();
-  // Case study dive: the blob swells until it covers the screen, then hides behind the veil
-  const vw = stage.clientWidth || window.innerWidth, vh = stage.clientHeight || window.innerHeight;
-  const zoom = 1 + dive.z * (Math.hypot(vw, vh) / sz.r0);
-  const R = sz.R * zoom, r0 = sz.r0 * zoom;
+  const R = sz.R, r0 = sz.r0;
   blob.R = R; blob.r0 = r0;
+  // The camera, in units of the shape's radius: its distance from the centre (D) and its focal length in px (F).
+  // Resting, it's far off (D = PERSPECTIVE / r0, F = PERSPECTIVE). On a case study it flies in to the centre
+  // (D = 0), with a wide view there; anything behind or right beside the camera is cut off (see line()).
+  const vw = stage.clientWidth || window.innerWidth, vh = stage.clientHeight || window.innerHeight;
+  const inside = dive.z;
+  const D = (PERSPECTIVE / r0) * (1 - inside);
+  const F = lerp(PERSPECTIVE, Math.hypot(vw, vh) / 2 / Math.tan(1.12), inside);
+  blob.inside = inside; blob.F = F;
 
   // Follow the cursor as a whole: a nudge near the middle, the edge of the wall only when the cursor is far away.
   // Idle (no move for 4 s), pointer gone, or mid-dive: glide back to the centre.
@@ -288,7 +296,7 @@ export function updateBlob(t) {
   blob.build = reduceMotion ? 1 : clamp((t - 0.1) / (state.introQuick ? 0.7 : 1.3), 0, 1);
   const grow = lerp(0.86, 1, 1 - Math.pow(1 - blob.build, 3));
   blob.alpha = reduceMotion ? 1 : smoothstep(0.02, 0.15, t);
-  if (dive.hidden || blob.alpha <= 0) return;
+  if (blob.alpha <= 0) return;
 
   // Rotation: a slow turn, tilting toward the cursor, plus any spin a click gave it (eases off)
   const dt = clamp(t - lastT, 0, 0.1);
@@ -297,8 +305,13 @@ export function updateBlob(t) {
     spin += spinV * dt; tilt += tiltV * dt;
     spinV *= Math.pow(0.12, dt); tiltV *= Math.pow(0.12, dt);
   }
-  const rotY = (reduceMotion ? 0 : t * 0.16) + spin + blob.offX / sz.R * 0.7;
-  const rotX = 0.3 + tilt - blob.offY / sz.R * 0.7;
+  // Inside a case study it turns slower, and looks a little toward the cursor
+  if (!reduceMotion) autoTurn += dt * lerp(0.16, 0.05, inside);
+  const look = inside > 0 && state.hasPointer && !reduceMotion;
+  blob.lookX += ((look ? (mx / vw - 0.5) * 0.35 * inside : 0) - blob.lookX) * 0.05;
+  blob.lookY += ((look ? (my / vh - 0.5) * 0.25 * inside : 0) - blob.lookY) * 0.05;
+  const rotY = autoTurn + spin + dive.turn + blob.offX / sz.R * 0.7 + blob.lookX;
+  const rotX = 0.3 + tilt - blob.offY / sz.R * 0.7 + blob.lookY;
   const cY = Math.cos(rotY), sY = Math.sin(rotY), cX = Math.cos(rotX), sX = Math.sin(rotX);
 
   // Nav labels: hovering (or keyboard-focusing) one makes the blob reach toward it
@@ -327,7 +340,9 @@ export function updateBlob(t) {
   while (ripples.length && t - ripples[0].t0 > 2) ripples.shift();
 
   const ocx = cx + blob.offX, ocy = cy + blob.offY;
-  const wall = R - 6;
+  blob.ocx = ocx; blob.ocy = ocy; blob.grow = grow;
+  const wall = inside > 0 ? Infinity : R - 6;   // no wall once the camera is on its way in
+  const rippleK = 1 - inside;
   for (let i = 0; i < verts.length; i++) {
     const v = verts[i];
     // Its point in the blob's own space: a blend of the shapes it's currently made of
@@ -348,15 +363,15 @@ export function updateBlob(t) {
     const x1 = x * cY + z * sY, z1 = -x * sY + z * cY;
     const y2 = y * cX - z1 * sX, z2 = y * sX + z1 * cX;
     v.x = x1 / len; v.y = y2 / len; v.z = z2 / len;
-    // Perspective projection (screen y runs down)
-    const zp = z2 * r0;
-    const s = PERSPECTIVE / (PERSPECTIVE - zp);
-    let px = x1 * r0 * s * grow, py = -y2 * r0 * s * grow;
+    // Perspective projection (screen y runs down). X, Y and w are kept for cutting lines off near the camera.
+    v.X = x1; v.Y = y2; v.w = D - z2;
+    const s = F / Math.max(NEAR, v.w);
+    let px = x1 * s * grow, py = -y2 * s * grow;
     // Click ripple: a decaying wave that reaches each vertex a little later the further it is from the click
     for (let j = 0; j < ripples.length; j++) {
       const rp = ripples[j];
       const sOff = t - rp.t0 - Math.hypot(v.sx - rp.x, v.sy - rp.y) / Math.max(1, r0) * 0.12;
-      if (sOff > 0) { const b = 1 + 0.3 * rp.k * Math.exp(-sOff * 4.5) * Math.sin(sOff * 16); px *= b; py *= b; }
+      if (sOff > 0) { const b = 1 + 0.3 * rp.k * rippleK * Math.exp(-sOff * 4.5) * Math.sin(sOff * 16); px *= b; py *= b; }
     }
     // Lean: the side facing the cursor pushes out a little, and toward a hovered label
     const planar = Math.hypot(v.x, v.y);
@@ -378,7 +393,8 @@ export function updateBlob(t) {
     const wl = Math.hypot(wx, wy);
     if (wl > wall) { wx *= wall / wl; wy *= wall / wl; }
     v.tx = cx + wx; v.ty = cy + wy;
-    if (!v.placed) { v.sx = v.tx; v.sy = v.ty; v.placed = true; }
+    // Points ease after their targets (smooth following); on the flight in and inside they go straight there
+    if (!v.placed || inside > 0) { v.sx = v.tx; v.sy = v.ty; v.placed = true; }
     v.sx += (v.tx - v.sx) * 0.22;
     v.sy += (v.ty - v.sy) * 0.22;
   }
@@ -396,6 +412,15 @@ function line(ia, ib) {
   const p = blob.build >= 1 ? 1 : clamp((blob.build - ORDER[ia] * START) / LEN, 0, 1);
   if (p <= 0) return;
   const a = verts[ia], b = verts[ib];
+  if (a.w < NEAR || b.w < NEAR) {
+    // Part of it is behind the camera (only ever inside the shape): draw the part in front, up to where it crosses
+    if (a.w < NEAR && b.w < NEAR) return;
+    const A = a.w >= NEAR ? a : b, B = A === a ? b : a;
+    const u = (A.w - NEAR) / (A.w - B.w), s = blob.F / NEAR * blob.grow;
+    ctx.beginPath(); ctx.moveTo(A.sx, A.sy);
+    ctx.lineTo(blob.ocx + (A.X + (B.X - A.X) * u) * s, blob.ocy - (A.Y + (B.Y - A.Y) * u) * s); ctx.stroke();
+    return;
+  }
   ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(a.sx + (b.sx - a.sx) * p, a.sy + (b.sy - a.sy) * p); ctx.stroke();
 }
 // A dot's size during the intro: 0 until its first line starts, then up past full size and back
@@ -426,6 +451,9 @@ function draw(d) {
 
   // The inner mesh stays faint; the frame (the icosahedron's edges, or the page shape's) carries the form
   const meshDim = 0.5;
+  // Inside, everything is dimmer (the case study reads over it), and fades out as it comes close to the camera
+  const kin = blob.inside, near = function (w) { return smoothstep(NEAR, 0.5, w); };
+  const dim = lerp(1, 0.7, kin);
   ctx.save();
   ctx.scale(d, d);
   ctx.lineWidth = 1;
@@ -433,21 +461,22 @@ function draw(d) {
   for (let k = 0; k < items.length; k++) {
     const it = items[k];
     if (it.kind === 0) {
-      ctx.globalAlpha = (it.z < 0 ? 0.13 : 0.5) * meshDim * blob.alpha;
+      const ea = verts[edges[it.i][0]], eb = verts[edges[it.i][1]];
+      ctx.globalAlpha = lerp(it.z < 0 ? 0.13 : 0.5, 0.3 * near((ea.w + eb.w) / 2), kin) * meshDim * blob.alpha * dim;
       ctx.strokeStyle = ink;
       line(edges[it.i][0], edges[it.i][1]);
     } else {
       const v = verts[it.i], depth = clamp((v.z + 1) / 2, 0, 1);
       // During the intro each dot pops on (with a little overshoot) as the lines reach it
       const pop = dotPop(it.i);
-      if (pop <= 0) continue;
-      const r = lerp(1.5, 4.5, depth) * pop;
-      ctx.globalAlpha = lerp(0.3, 1.0, depth) * blob.alpha * Math.min(1, pop);
+      if (pop <= 0 || v.w < NEAR * 2) continue;
+      const r = lerp(lerp(1.5, 4.5, depth), clamp(2.2 / v.w, 1, 4), kin) * pop;
+      ctx.globalAlpha = lerp(lerp(0.3, 1.0, depth), 0.8 * near(v.w), kin) * blob.alpha * Math.min(1, pop) * dim;
       ctx.fillStyle = ink;
       ctx.beginPath(); ctx.arc(v.sx, v.sy, r, 0, Math.PI * 2); ctx.fill();
       if (hot[it.i] > 0) {
         // Fade the accent in over the ink dot
-        ctx.globalAlpha = lerp(0.3, 1.0, depth) * blob.alpha * hot[it.i];
+        ctx.globalAlpha = lerp(0.3, 1.0, depth) * blob.alpha * hot[it.i] * (1 - kin);
         ctx.fillStyle = ACCENT;
         ctx.beginPath(); ctx.arc(v.sx, v.sy, r, 0, Math.PI * 2); ctx.fill();
       }
@@ -460,7 +489,7 @@ function draw(d) {
     if (w <= 0.01) return;
     list.forEach(function (e) {
       const a = verts[e[0]], b = verts[e[1]];
-      ctx.globalAlpha = w * ((a.z + b.z) / 2 < 0 ? 0.25 : 0.95) * blob.alpha;
+      ctx.globalAlpha = w * lerp((a.z + b.z) / 2 < 0 ? 0.25 : 0.95, 0.75 * near((a.w + b.w) / 2), kin) * blob.alpha * dim;
       line(e[0], e[1]);
     });
   };

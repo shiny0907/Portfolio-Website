@@ -1,32 +1,48 @@
-// Case studies. VIEW CASE STUDY dives into the centerpiece: it moves to the middle and swells until it fills the
-// screen, a black veil closes over it, and the veil fades away onto the case study. BACK reverses it.
-// Each project's sections come from its `caseStudy` object in projects.js (keys match CASE_SECTIONS below);
-// OVERVIEW falls back to the project's description, and any other missing section shows COMING SOON.
+// Case studies. VIEW CASE STUDY flies into the centerpiece: it moves to the middle of the screen and the camera
+// travels inside it, to its centre, and stays there. The shape keeps turning slowly around you while the case
+// study runs past on a horizontal strip: scrolling (wheel, trackpad, drag, arrow keys) moves it left, and it
+// loops back to its own start after the last section. BACK flies back out.
+// Each project's sections come from its `caseStudy` object in projects.js (keys match CASE_SECTIONS below):
+// paragraphs in `text`, picture slots in `images`. An empty slot shows an empty frame (with its alt text, as a note of
+// what goes there), empty text a placeholder;
+// OVERVIEW falls back to the project's description.
 import { reduceMotion, nowSec, clamp, smoothstep } from './core.js';
 import { makeReveal, drawText, textWidth, fitTextCanvas, LABEL_COLOR, ACCENT } from './type.js';
 import { state, dive } from './state.js';
 import { page } from './pages.js';
 import { grid } from './grid/grid.js';
+import { cornerBand } from './grid/corners.js';
 import { PROJECTS } from './projects.js';
 import { pfEl, showProject } from './portfolio.js';
 
 const caseEl = document.getElementById('case');
-const inner = document.getElementById('caseInner');
+const bar = document.getElementById('caseBar');
+const view = document.getElementById('caseView');
+const track = document.getElementById('caseTrack');
+const stepsEl = document.getElementById('caseSteps');
+const visitEl = document.getElementById('caseVisit');
+const nextEl = document.getElementById('caseNext');
 const veil = document.getElementById('caseVeil'), veilCtx = veil.getContext('2d');
 
 const CASE_SECTIONS = [
   ['overview', 'OVERVIEW'], ['problem', 'PROBLEM'], ['process', 'PROCESS'],
   ['decisions', 'KEY DECISIONS'], ['design', 'FINAL DESIGN'], ['learned', 'WHAT I LEARNED']
 ];
+// Picture slots a section gets when projects.js doesn't list any, and the shapes empty slots take in turn
+const DEFAULT_SLOTS = { overview: 1, problem: 2, process: 3, decisions: 2, design: 3, learned: 1 };
+const RATIOS = [16 / 10, 4 / 5, 1, 3 / 2, 4 / 3, 3 / 4];
 const slugOf = function (p) { return p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+const two = function (n) { return (n < 10 ? '0' : '') + n; };
 function caseIndexOf(slug) {
   for (let k = 0; k < PROJECTS.length; k++) if (slugOf(PROJECTS[k]) === slug) return k;
   return -1;
 }
 
-// The dive's shared values live in state.js (dive), so the blob and the page travel can read them without importing this module
-const IN = { zoom0: 0.35, zoom1: 1.15, cover: 1.15, done: 1.65 };
-const OUT = { cover: 0.35, zoom1: 1.1, face0: 0.8, done: 1.3 };
+// The dive's shared values live in state.js (dive), so the blob and the page travel can read them without importing
+// this module. dive.z is how far the camera has flown into the shape (1: at its centre).
+const IN = { z0: 0.15, z1: 1.35, show: 1.05, done: 1.6 };
+const OUT = { hide: 0.3, z0: 0.15, z1: 1.15, center0: 0.7, done: 1.35 };
+const SWAP = { out: 0.3, done: 0.8, turn: 1.4 };
 export function caseActive() { return dive.open || dive.dir !== 0; }
 // Inside a case study, or while the About page is showing, the corner texts are drawn on the veil's canvas
 // (above the page) instead of the grid, so the page's text never covers them. The veil is cleared every frame.
@@ -70,100 +86,351 @@ function startOut() {
   dive.start = nowSec();
 }
 function swapTo(k) {
+  if (!dive.open || dive.dir !== 0) return;
   dive.dir = 2;
   dive.start = nowSec();
   dive.swapTo = k;
+  swapTurn = 0;
   try { history.replaceState({ page: 'case' }, '', '#case/' + slugOf(PROJECTS[k])); } catch (err) { /* optional */ }
 }
+let swapTurn = 0;
 
-// ---- The page ----
+// ---- The fixed controls: back, visit, next, and the section steps along the bottom ----
+bar.querySelector('.case-back').addEventListener('click', closeCase);
+nextEl.addEventListener('click', function () { swapTo((dive.idx + 1) % PROJECTS.length); });
+stepsEl.innerHTML = CASE_SECTIONS.map(function (s, i) {
+  return '<button type="button" data-nofire data-cursor="STEP" data-step="' + i + '"><span>' + s[1] + '</span></button>';
+}).join('');
+const stepBtns = Array.prototype.slice.call(stepsEl.querySelectorAll('button'));
+stepBtns.forEach(function (b, i) { b.addEventListener('click', function () { jumpTo(i); }); });
+
+// ---- A project's content ----
 const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-let titleCv = null, heads = [], titleScr = null, built = -1;
-function build(k, t) {
-  const p = PROJECTS[k], cs = p.caseStudy || {};
-  const next = PROJECTS[(k + 1) % PROJECTS.length];
-  const two = function (n) { return (n < 10 ? '0' : '') + n; };
-  const meta = [['ROLE', p.role], p.year ? ['WHEN', p.year] : null, ['FOCUS', p.tags.join(' / ')]].filter(Boolean);
-  const body = function (key) {
-    const v = key === 'overview' ? (cs.overview || p.desc) : cs[key];
-    if (!v) return '<div class="case-soon"><span>COMING SOON</span><i></i><i></i><i></i></div>';
-    return (Array.isArray(v) ? v : [v]).map(function (para) { return '<p>' + esc(para) + '</p>'; }).join('');
+function sectionOf(p, key) {
+  const raw = (p.caseStudy || {})[key];
+  let text = [], images = null;
+  if (typeof raw === 'string' || Array.isArray(raw)) text = [].concat(raw);
+  else if (raw) { text = [].concat(raw.text || []); images = raw.images || []; }
+  text = text.filter(function (s) { return typeof s === 'string' && s.trim(); });
+  if (key === 'overview' && !text.length) text = [p.desc];
+  if (!images) images = new Array(DEFAULT_SLOTS[key]).fill('');
+  return {
+    text: text,
+    images: images.map(function (im) {
+      return typeof im === 'string' ? { src: im, alt: '', ratio: 0 } : { src: im.src || '', alt: im.alt || '', ratio: +im.ratio || 0 };
+    })
   };
-  inner.innerHTML =
-    '<header class="case-head">' +
-      '<button class="pf-case case-back" type="button" data-nofire data-cursor="EXIT">BACK TO PORTFOLIO</button>' +
-      '<p class="case-count">CASE STUDY ' + two(k + 1) + ' / ' + two(PROJECTS.length) + '</p>' +
-      '<canvas class="case-title" aria-hidden="true"></canvas>' +
-      '<h2 class="sr-only">' + esc(p.title) + ' case study</h2>' +
-      '<dl class="case-meta">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>' +
-    '</header>' +
-    '<figure class="case-cover"><img src="' + p.cover + '" alt="' + esc(p.title) + ' design, top of the page"></figure>' +
-    CASE_SECTIONS.map(function (s) {
-      return '<section class="case-section"><canvas class="case-h" data-text="' + s[1] + '" aria-hidden="true"></canvas>' +
-        '<h3 class="sr-only">' + s[1].toLowerCase() + '</h3>' + body(s[0]) + '</section>';
-    }).join('') +
-    '<footer class="case-foot">' +
-      '<button class="pf-case case-back" type="button" data-nofire data-cursor="EXIT">BACK TO PORTFOLIO</button>' +
-      '<button class="pf-case case-next" type="button" data-nofire data-cursor="NEXT">NEXT: ' + esc(next.title) + '</button>' +
-    '</footer>';
-  inner.querySelectorAll('.case-back').forEach(function (b) { b.addEventListener('click', closeCase); });
-  inner.querySelector('.case-next').addEventListener('click', function () {
-    if (dive.open && dive.dir === 0) {
-      const nk = (dive.idx + 1) % PROJECTS.length;
-      try { history.replaceState({ page: 'case' }, '', '#case/' + slugOf(PROJECTS[nk])); } catch (err) { /* optional */ }
-      dive.dir = 2; dive.start = nowSec(); dive.swapTo = nk;
-    }
-  });
-  titleCv = inner.querySelector('.case-title');
-  heads = Array.prototype.map.call(inner.querySelectorAll('.case-h'), function (cv) {
-    return { cv: cv, text: cv.dataset.text, scr: makeReveal(cv.dataset.text.length, t + 0.3), drawn: false };
-  });
-  titleScr = makeReveal(p.title.length, t);
-  built = k;
-  caseEl.scrollTop = 0;
 }
+// One lap of the strip: the title, the cover, then each section's words and its pictures. The first lap is the
+// real one; the others are copies shown on either side of it for the loop, hidden from screen readers.
+function lapHTML(k, copy) {
+  const p = PROJECTS[k];
+  const meta = [['ROLE', p.role], p.year ? ['WHEN', p.year] : null, ['FOCUS', p.tags.join(' / ')]].filter(Boolean);
+  let n = 0, html = '';
+  html += '<div class="cs-item cs-title" data-kind="title">' +
+    '<p class="cs-kicker">CASE STUDY ' + two(k + 1) + ' / ' + two(PROJECTS.length) + '</p>' +
+    '<canvas class="cs-name" aria-hidden="true"></canvas>' +
+    (copy ? '' : '<h2 class="sr-only">' + esc(p.title) + ' case study</h2>') +
+    '<dl class="case-meta">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>' +
+    '</div>';
+  html += '<figure class="cs-item cs-img" data-kind="cover" data-ratio="' + (4 / 3) + '">' +
+    '<img src="' + esc(p.cover) + '" alt="' + (copy ? '' : esc(p.title) + ' design, top of the page') + '" draggable="false"></figure>';
+  CASE_SECTIONS.forEach(function (s, si) {
+    const sec = sectionOf(p, s[0]);
+    html += '<section class="cs-item cs-text" data-kind="text" data-sec="' + si + '">' +
+      '<canvas class="cs-h" data-text="' + s[1] + '" aria-hidden="true"></canvas>' +
+      (copy ? '' : '<h3 class="sr-only">' + s[1].toLowerCase() + '</h3>') +
+      (sec.text.length
+        ? sec.text.map(function (para) { return '<p>' + esc(para) + '</p>'; }).join('')
+        : '<div class="case-soon"><span>COMING SOON</span><i></i><i></i><i></i></div>') +
+      '</section>';
+    sec.images.forEach(function (im) {
+      const r = im.ratio || RATIOS[n % RATIOS.length];
+      n++;
+      html += '<figure class="cs-item cs-img" data-kind="img" data-ratio="' + r + '"' + (im.ratio ? ' data-fixed' : '') + '>' +
+        (im.src
+          ? '<img src="' + esc(im.src) + '" alt="' + (copy ? '' : esc(im.alt)) + '" draggable="false" loading="lazy">'
+          : '<span class="cs-ph">IMAGE ' + two(n) + (im.alt ? '<em>' + esc(im.alt) + '</em>' : '') + '</span>') +
+        '</figure>';
+    });
+  });
+  return html;
+}
+
+// ---- The strip ----
+let built = -1;
+const lay = { L: 0, vw: 0, laps: [], secX: [], titlePx: 0, band: '' };
+const strip = { pos: 0, target: 0, last: 0, drag: null, cur: -2 };
+let heads = [];   // every pixel-type canvas on the strip (titles and section headings, in every lap)
+
+function renderLaps(n) {
+  let html = '';
+  for (let c = 0; c < n; c++) html += '<div class="cs-lap"' + (c ? ' aria-hidden="true" inert' : '') + '>' + lapHTML(built, c) + '</div>';
+  track.innerHTML = html;
+  lay.laps = Array.prototype.slice.call(track.children);
+  heads = [];
+  lay.laps.forEach(function (lap, c) {
+    lap.querySelectorAll('canvas').forEach(function (cv) {
+      const title = cv.classList.contains('cs-name');
+      heads.push({ cv: cv, lap: c, item: cv.closest('.cs-item'), text: title ? PROJECTS[built].title : cv.dataset.text, title: title, scr: null, drawn: false });
+    });
+    // A picture's own shape, once it has loaded (unless projects.js fixed one)
+    lap.querySelectorAll('img').forEach(function (img) {
+      img.addEventListener('load', function () {
+        const fig = img.closest('.cs-item');
+        if (!img.naturalWidth || fig.hasAttribute('data-fixed')) return;
+        const r = img.naturalWidth / img.naturalHeight;
+        if (Math.abs(r - +fig.dataset.ratio) < 0.01) return;
+        const i = Array.prototype.indexOf.call(fig.parentNode.children, fig);
+        lay.laps.forEach(function (l) { const f = l.children[i]; if (f) f.dataset.ratio = r; });
+        layout();
+      });
+    });
+  });
+}
+
+function build(k) {
+  built = k;
+  const p = PROJECTS[k];
+  visitEl.hidden = !p.url;
+  if (p.url) visitEl.href = p.url;
+  nextEl.setAttribute('aria-label', 'Next project: ' + PROJECTS[(k + 1) % PROJECTS.length].title);
+  strip.pos = strip.target = strip.last = 0;
+  strip.cur = -2;
+  renderLaps(2);
+  layout();
+}
+
 const TITLE = { display: true }, HEAD = { weight: 500, track: 0.08 };
-function drawPage(t) {
+// Lays out one lap (all laps share it): pictures alternate between the top and the bottom of the strip, tucked
+// in beside each other, and each section's words sit in the middle, clear of everything else.
+function layout() {
   if (built < 0) return;
-  const d = grid.dpr || 1, p = PROJECTS[built];
-  // The title as big as fits, up to 7 px per pixel
-  const avail = Math.max(100, inner.clientWidth - 2) * d;
-  const px = clamp(Math.floor(avail / textWidth(p.title, 1, TITLE)), Math.round(2 * d), Math.round(7 * d));
-  const tf = fitTextCanvas(titleCv, p.title, px, TITLE, d);
-  const g = titleCv.getContext('2d');
-  g.clearRect(0, 0, titleCv.width, titleCv.height);
-  drawText(g, p.title, 0, tf.ext.up, px, function () { return LABEL_COLOR; }, titleScr, t, TITLE);
+  const vw = caseEl.clientWidth, vh = caseEl.clientHeight;
+  if (!vw || !vh) return;
+  const d = grid.dpr || 1, narrow = vw < 700;
+  placeControls(vw, vh);
+  const pad = clamp(vh * 0.04, 14, 40);
+  const top = Math.round(bar.getBoundingClientRect().bottom + pad);
+  const bottom = Math.round(stepsEl.getBoundingClientRect().top - pad);
+  const H = Math.max(220, bottom - top);
+  view.style.top = top + 'px';
+  view.style.height = H + 'px';
+  const gap = Math.round(clamp(vw * 0.035, 24, 64));
+  const maxW = vw * (narrow ? 0.84 : 0.62);
+  const imgH = H * (narrow ? 0.42 : 0.45);
+  const textW0 = Math.round(narrow ? Math.min(vw * 0.8, 360) : clamp(vw * 0.24, 300, 420));
+
+  // The title's pixel type: as big as fits, within reason
+  const title = PROJECTS[built].title;
+  const tAvail = Math.min(vw * (narrow ? 0.8 : 0.5), 900);
+  const tpx = clamp(Math.floor(tAvail / textWidth(title, 1, TITLE)), 3, Math.max(3, Math.min(8, Math.floor(H * 0.16 / 7))));
+  lay.titlePx = Math.max(1, Math.round(tpx * d));
   heads.forEach(function (h) {
-    const hp = Math.max(1, Math.round(2 * d));
-    const hf = fitTextCanvas(h.cv, h.text, hp, HEAD, d);
+    const r = h.title ? fitTextCanvas(h.cv, h.text, lay.titlePx, TITLE, d) : fitTextCanvas(h.cv, h.text, Math.max(1, Math.round(2 * d)), HEAD, d);
+    if (r.resized) h.drawn = false;
+  });
+
+  const items = Array.prototype.slice.call(lay.laps[0].children);
+  const startX = Math.round(narrow ? vw * 0.08 : Math.max(gap, vw * 0.07));
+  const out = [], secX = [];
+  let right = 0, side = 0, prev = null;
+  const sideRight = [0, 0];
+  items.forEach(function (el) {
+    const kind = el.dataset.kind;
+    let x, y, w, h;
+    if (kind === 'title' || kind === 'text') {
+      if (kind === 'title') {
+        const cw = parseFloat(heads.length ? heads[0].cv.style.width : '0') || 0;
+        w = Math.ceil(Math.max(cw, Math.min(textW0, vw * 0.8)));
+      } else w = textW0;
+      el.style.width = w + 'px';
+      h = el.offsetHeight;
+      // Long text: widen the column rather than run off the strip
+      for (let k = 0; k < 4 && kind === 'text' && h > H * 0.94 && w < maxW; k++) {
+        w = Math.round(Math.min(maxW, w * 1.35));
+        el.style.width = w + 'px';
+        h = el.offsetHeight;
+      }
+      x = prev ? right + Math.round(gap * 1.6) : startX;
+      y = Math.max(0, Math.round((H - h) / 2));
+      if (kind === 'text') secX[+el.dataset.sec] = x;
+      sideRight[0] = sideRight[1] = x + w;
+    } else {
+      const r = +el.dataset.ratio || 4 / 3;
+      h = kind === 'cover' ? H * (narrow ? 0.6 : 0.74) : imgH;
+      w = h * r;
+      if (w > maxW) { w = maxW; h = w / r; }
+      w = Math.round(w); h = Math.round(h);
+      if (kind === 'cover') {
+        x = right + gap;
+        y = Math.round((H - h) / 2);
+        sideRight[0] = sideRight[1] = x + w;
+      } else {
+        const s = side;
+        side ^= 1;
+        y = s === 0 ? 0 : H - h;
+        x = right + gap;
+        // Right after a picture on the other side: tuck in under (or over) it
+        if (prev && prev.kind === 'img' && prev.side !== s) x = Math.max(Math.round(prev.x + prev.w * 0.55), sideRight[s] + gap);
+        sideRight[s] = x + w;
+        out.push({ el: el, kind: kind, x: x, y: y, w: w, h: h, side: s });
+        prev = out[out.length - 1];
+        right = Math.max(right, x + w);
+        return;
+      }
+    }
+    out.push({ el: el, kind: kind, x: x, y: y, w: w, h: h });
+    prev = out[out.length - 1];
+    right = Math.max(right, x + w);
+  });
+  const L = right + gap * 2;
+
+  // Enough laps to always fill the screen
+  const need = Math.ceil(vw / L) + 1;
+  if (need !== lay.laps.length) { renderLaps(need); layout(); return; }
+  lay.laps.forEach(function (lap, c) {
+    lap.style.left = (c * L) + 'px';
+    lap.style.width = L + 'px';
+    const kids = lap.children;
+    out.forEach(function (o, i) {
+      const s = kids[i].style;
+      s.left = o.x + 'px'; s.top = o.y + 'px'; s.width = o.w + 'px';
+      if (o.kind !== 'title' && o.kind !== 'text') s.height = o.h + 'px';
+    });
+  });
+  // Keep the same spot in the lap if its length changed
+  if (lay.L && L !== lay.L) { const f = L / lay.L; strip.pos *= f; strip.target *= f; strip.last *= f; }
+  lay.L = L; lay.vw = vw; lay.secX = secX; lay.items = out;
+}
+// The controls go round the corner texts: the bar just under the top row, the section steps level with the bottom
+// row when they fit between its two ends, otherwise just above it
+function placeControls(vw, vh) {
+  const cb = cornerBand;
+  lay.band = cb.top + ',' + cb.bottom + ',' + cb.statusRight;
+  if (!cb.top) return;
+  bar.style.top = Math.round(cb.top + clamp(vh * 0.03, 14, 28)) + 'px';
+  // (Below 900px only the current step is named, so the width changes as you scroll: always above the row there)
+  const sw = stepsEl.offsetWidth, sh = stepsEl.offsetHeight;
+  const beside = vw >= 900 && (vw - sw) / 2 > cb.statusRight + 40;
+  stepsEl.style.bottom = Math.round(beside ? vh - cb.bottomMid - sh / 2 : vh - cb.bottom + 14) + 'px';
+}
+new ResizeObserver(function () { if (built >= 0) layout(); }).observe(caseEl);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (built >= 0) layout(); });
+
+// Scrolls so section i's words come in near the left, whichever way round the loop is shorter
+function jumpTo(i) {
+  if (!lay.L || lay.secX[i] == null) return;
+  const L = lay.L, shift = ((strip.target % L) + L) % L;
+  let delta = lay.secX[i] - lay.vw * 0.1 - shift;
+  delta -= Math.round(delta / L) * L;
+  strip.target += delta;
+}
+function canScroll() { return dive.open && dive.dir === 0 && lay.L > 0; }
+
+// Wheel and trackpad: either direction moves the strip (scrolling down or swiping left both go forward)
+caseEl.addEventListener('wheel', function (e) {
+  e.preventDefault();
+  if (!canScroll()) return;
+  const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+  const dx = e.deltaX * scale, dy = e.deltaY * scale;
+  strip.target += Math.abs(dx) > Math.abs(dy) ? dx : dy;
+}, { passive: false });
+// Dragging, with a little throw when you let go. Touch drags either way; a mouse drags anywhere but the words
+// (so text can still be selected).
+view.addEventListener('pointerdown', function (e) {
+  if (!canScroll() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  if (e.pointerType === 'mouse' && e.target.closest && e.target.closest('.cs-text p')) return;
+  strip.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pos0: strip.pos, v: 0, at: performance.now(), lastPos: strip.pos, touch: e.pointerType !== 'mouse' };
+  try { view.setPointerCapture(e.pointerId); } catch (err) { /* nicety */ }
+});
+view.addEventListener('pointermove', function (e) {
+  const g = strip.drag;
+  if (!g || e.pointerId !== g.id) return;
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  const pos = g.pos0 - (g.touch && Math.abs(dy) > Math.abs(dx) ? dy : dx);
+  const now = performance.now(), dt = Math.max(1, now - g.at);
+  g.v += ((pos - g.lastPos) / dt - g.v) * 0.4;
+  g.at = now; g.lastPos = pos;
+  strip.pos = strip.target = pos;
+});
+function endDrag(e) {
+  const g = strip.drag;
+  if (!g || (e && e.pointerId !== g.id)) return;
+  strip.drag = null;
+  if (performance.now() - g.at < 80) strip.target = strip.pos + clamp(g.v, -6, 6) * 280;
+}
+view.addEventListener('pointerup', endDrag);
+view.addEventListener('pointercancel', endDrag);
+window.addEventListener('keydown', function (e) {
+  if (!canScroll() || e.altKey || e.ctrlKey || e.metaKey) return;
+  const onControl = e.target && e.target.closest && e.target.closest('button, a, input, textarea');
+  const big = lay.vw * 0.6;
+  let d = 0;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') d = 160;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') d = -160;
+  else if (e.key === 'PageDown' || (e.key === ' ' && !onControl && !e.shiftKey)) d = big;
+  else if (e.key === 'PageUp' || (e.key === ' ' && !onControl && e.shiftKey)) d = -big;
+  if (!d) return;
+  e.preventDefault();
+  strip.target += d;
+});
+
+const TURN = 0.0005;   // how far the shape around you turns per pixel scrolled (radians)
+function updateStrip(t) {
+  if (built < 0 || !lay.L) return;
+  if (!strip.drag) strip.pos += (strip.target - strip.pos) * (reduceMotion ? 1 : 0.12);
+  if (Math.abs(strip.target - strip.pos) < 0.05) strip.pos = strip.target;
+  const L = lay.L, vw = lay.vw, shift = ((strip.pos % L) + L) % L;
+  track.style.transform = 'translate3d(' + (-shift).toFixed(2) + 'px, 0, 0)';
+  // Scrolling turns the shape round you a little, as if you were moving through it
+  if (!reduceMotion) dive.turn += (strip.pos - strip.last) * TURN;
+  strip.last = strip.pos;
+
+  // The section you're reading: the last one whose words have reached the left 45% of the screen
+  // (before OVERVIEW, on the title and cover, none is)
+  const probe = (shift + vw * 0.45) % L;
+  let cur = -1;
+  for (let i = 0; i < lay.secX.length; i++) if (lay.secX[i] <= probe) cur = i;
+  if (cur !== strip.cur) {
+    strip.cur = cur;
+    stepBtns.forEach(function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+
+  // Pixel type comes in letter by letter as it scrolls into view, and again on the next time round
+  const d = grid.dpr || 1, hp = Math.max(1, Math.round(2 * d));
+  heads.forEach(function (h) {
+    const it = h.item;
+    const x0 = h.lap * L + (parseFloat(it.style.left) || 0) - shift, x1 = x0 + (parseFloat(it.style.width) || 0);
+    if (x0 < vw && x1 > 0) {
+      if (!h.scr) { h.scr = makeReveal(h.text.length, t + (h.title ? 0 : 0.1)); h.drawn = false; }
+    } else if (h.scr && (x0 > vw * 1.5 || x1 < -vw * 0.5)) {
+      h.scr = null; h.drawn = false;
+      h.cv.getContext('2d').clearRect(0, 0, h.cv.width, h.cv.height);
+    }
+    if (!h.scr) return;
+    const px = h.title ? lay.titlePx : hp, opts = h.title ? TITLE : HEAD;
     const busy = h.scr.some(function (c) { return t < c.end; });
-    if (h.drawn && !busy && !hf.resized) return;
-    const hg = h.cv.getContext('2d');
-    hg.clearRect(0, 0, h.cv.width, h.cv.height);
-    drawText(hg, h.text, 0, hf.ext.up, hp, function () { return ACCENT; }, h.scr, t, HEAD);
+    if (h.drawn && !busy) return;
+    const f = fitTextCanvas(h.cv, h.text, px, opts, d);
+    const g = h.cv.getContext('2d');
+    g.clearRect(0, 0, h.cv.width, h.cv.height);
+    drawText(g, h.text, 0, f.ext.up, px, function () { return h.title ? LABEL_COLOR : ACCENT; }, h.scr, t, opts);
     h.drawn = !busy;
   });
 }
 
-// ---- The veil. Covering the screen it's solid black (the swollen blob hides behind it); it simply fades away
-// and the case study shows through. Coming out it fades back in the same way. ----
-const BG = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#000';
-function drawVeil(amount) {
+// ---- The veil: only the corner texts use it now (drawn on it by the grid each frame); it starts each frame clear ----
+function clearVeil() {
   const W = grid.w, H = grid.h;
   if (veil.width !== W || veil.height !== H) { veil.width = W; veil.height = H; }
   veilCtx.clearRect(0, 0, W, H);
-  if (amount <= 0) return;
-  const a = amount < 0.5 ? 4 * amount * amount * amount : 1 - Math.pow(-2 * amount + 2, 3) / 2;
-  veilCtx.globalAlpha = a;
-  veilCtx.fillStyle = BG;
-  veilCtx.fillRect(0, 0, W, H);
-  veilCtx.globalAlpha = 1;
 }
 
 // ---- Per frame ----
-const easeIn = function (x) { return x * x * x; };
 const easeOut = function (x) { return 1 - Math.pow(1 - x, 3); };
 const easeInOut = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+let show = 0;   // how visible the strip and its controls are
 export function updateCase(t) {
   // A #case/ link (or back/forward to one) opens once Portfolio has arrived, with that project centred
   if (dive.pending >= 0 && page.target === 'portfolio' && !page.moving && dive.dir === 0 && !dive.open && state.booted) {
@@ -171,58 +438,53 @@ export function updateCase(t) {
     startIn(dive.pending);
     dive.pending = -1;
   }
-  const e = t - dive.start;
-  let veilAmt = 0;
+  const e = t - dive.start, rm = reduceMotion;
   if (dive.dir === 1) {
-    if (built !== dive.idx) build(dive.idx, t);
-    const rm = reduceMotion;
-    dive.face = rm ? 1 : smoothstep(0, 0.5, e);
+    // In: to the middle, then the camera flies into the shape; the strip slides in once you're inside
+    if (built !== dive.idx) build(dive.idx);
     dive.center = rm ? 1 : easeOut(clamp(e / 0.6, 0, 1));
-    dive.wide = dive.face;
-    dive.z = rm ? 0 : easeIn(clamp((e - IN.zoom0) / (IN.zoom1 - IN.zoom0), 0, 1));
-    const cover = rm ? 0 : IN.cover;
-    dive.hidden = e >= cover;
-    dive.fade = dive.face;
-    veilAmt = e < cover ? 0 : 1 - clamp((e - cover) / (IN.done - IN.cover), 0, 1);
-    if (e >= cover && !dive.open) {
+    dive.fade = rm ? 1 : smoothstep(0, 0.45, e);
+    dive.z = rm ? 1 : easeInOut(clamp((e - IN.z0) / (IN.z1 - IN.z0), 0, 1));
+    show = rm ? 1 : smoothstep(IN.show, IN.done, e);
+    if ((rm || e >= IN.show) && !dive.open) {
       dive.open = true;
-      dive.titleAt = t;
-      titleScr = makeReveal(PROJECTS[dive.idx].title.length, t);
-      heads.forEach(function (h) { h.scr = makeReveal(h.text.length, t + 0.3); h.drawn = false; });
-      const back = inner.querySelector('.case-back');
+      strip.pos = strip.last = rm ? 0 : -lay.vw * 0.2;   // glides in from the right
+      strip.target = 0;
+      heads.forEach(function (h) { h.scr = null; h.drawn = false; });
+      const back = bar.querySelector('.case-back');
       if (back) try { back.focus({ preventScroll: true }); } catch (err) { /* focus is a nicety */ }
     }
-    if (e >= (rm ? 0.3 : IN.done)) { dive.dir = 0; veilAmt = 0; }
+    if (e >= (rm ? 0 : IN.done)) { dive.dir = 0; show = 1; }
   } else if (dive.dir === -1) {
-    const rm = reduceMotion;
-    const cover = rm ? 0.15 : OUT.cover;
-    veilAmt = e < cover ? clamp(e / cover, 0, 1) : 1 - clamp((e - cover) / 0.25, 0, 1);
-    if (e >= cover && dive.open) dive.open = false;
-    dive.hidden = e < cover;
-    // Pulls back slowly at first, so the blob still fills the screen as the veil lets go, then speeds away
-    dive.z = rm ? 0 : e < cover ? 1 : 1 - easeInOut(clamp((e - cover) / (OUT.zoom1 - cover), 0, 1));
-    dive.face = rm ? 0 : 1 - smoothstep(OUT.face0, OUT.done, e);
-    dive.center = dive.face;
-    dive.wide = rm ? 0 : 1 - smoothstep(cover, OUT.zoom1, e);
-    dive.fade = rm ? 0 : 1 - smoothstep(OUT.zoom1 - 0.2, OUT.done, e);
-    if (e >= (rm ? 0.4 : OUT.done)) {
-      dive.dir = 0; dive.face = dive.center = dive.wide = dive.z = dive.fade = 0; veilAmt = 0;
+    // Out: the strip fades, the camera pulls back out of the shape, and it returns to its spot
+    show = rm ? 0 : 1 - smoothstep(0, OUT.hide, e);
+    if ((rm || e >= OUT.hide) && dive.open) dive.open = false;
+    dive.z = rm ? 0 : 1 - easeInOut(clamp((e - OUT.z0) / (OUT.z1 - OUT.z0), 0, 1));
+    dive.center = rm ? 0 : 1 - smoothstep(OUT.center0, OUT.done, e);
+    dive.fade = rm ? 0 : 1 - smoothstep(OUT.z1 - 0.3, OUT.done, e);
+    if (e >= (rm ? 0 : OUT.done)) {
+      dive.dir = 0; dive.center = dive.z = dive.fade = 0; show = 0;
       const f = dive.returnFocus || pfEl.querySelector('.pf-case');
       if (f && f.focus) try { f.focus({ preventScroll: true }); } catch (err) { /* nicety */ }
     }
   } else if (dive.dir === 2) {
-    // Next project: the veil closes, the page swaps, the veil opens
-    veilAmt = e < 0.25 ? e / 0.25 : 1 - clamp((e - 0.25) / 0.4, 0, 1);
-    if (e >= 0.25 && built !== dive.swapTo) { dive.idx = dive.swapTo; build(dive.idx, t); showProject(dive.idx); }
-    if (e >= 0.65) { dive.dir = 0; veilAmt = 0; }
+    // Another project: the strip fades out while the shape swings round, and the new one fades in
+    show = rm ? 1 : e < SWAP.out ? 1 - e / SWAP.out : smoothstep(SWAP.out, SWAP.done, e);
+    if (!rm) { const k = easeInOut(clamp(e / SWAP.done, 0, 1)) * SWAP.turn; dive.turn += k - swapTurn; swapTurn = k; }
+    if ((rm || e >= SWAP.out) && built !== dive.swapTo) { dive.idx = dive.swapTo; build(dive.idx); showProject(dive.idx); }
+    if (e >= (rm ? 0 : SWAP.done)) { dive.dir = 0; show = 1; }
   }
-  if (dive.dir === 0 && !dive.open) dive.hidden = false;
 
   // Apply: the case page and the portfolio behind it (the blob reads dive itself)
   caseEl.style.visibility = dive.open ? 'visible' : 'hidden';
+  caseEl.style.opacity = show.toFixed(3);
   caseEl.setAttribute('aria-hidden', dive.open ? 'false' : 'true');
   pfEl.style.opacity = (1 - dive.fade).toFixed(3);
   pfEl.style.pointerEvents = dive.fade > 0.5 ? 'none' : '';
-  if (dive.open) drawPage(t);
-  drawVeil(reduceMotion ? 0 : veilAmt);
+  if (dive.open) {
+    const c = cornerBand;
+    if (lay.band !== c.top + ',' + c.bottom + ',' + c.statusRight) layout();   // the corner texts moved (or first drew)
+    updateStrip(t);
+  }
+  clearVeil();
 }

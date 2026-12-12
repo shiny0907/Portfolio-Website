@@ -1,6 +1,6 @@
 // Navigation between the hero, About (left), Portfolio (right) and Contact (above), and the centerpiece travelling with the page
 import { stage, nowSec, clamp } from './core.js';
-import { state, dive } from './state.js';
+import { state } from './state.js';
 import { SIDE_LABELS, setLabelText, setLabelShown, labelBounds } from './grid/labels.js';
 import { grid } from './grid/grid.js';
 import { aboutEl, aboutEnter } from './about.js';
@@ -129,9 +129,9 @@ window.addEventListener('wheel', function (e) {
   if (horizontal) {
     e.preventDefault();                          // no browser back/forward swipe (the site does its own)
     if (page.target === 'contact') return;
-    if (caseActive() && !(dive.open && dive.dir === 0)) return;   // a case study still opening or closing
+    if (caseActive()) return;                    // a case study scrolls its strip sideways (case.js)
   } else {
-    if (caseActive()) return;                    // a case study scrolls like a normal page
+    if (caseActive()) return;                    // a case study scrolls its strip (case.js)
     // Vertical only navigates on the hero and Contact (About scrolls its text, Portfolio steps its carousel)
     if (page.target !== 'hero' && page.target !== 'contact') return;
     e.preventDefault();
@@ -156,8 +156,7 @@ window.addEventListener('wheel', function (e) {
   // With natural trackpad scrolling, fingers moving right (or down) give a negative delta
   if (horizontal) {
     const right = dx < 0;
-    if (caseActive()) { if (right) closeCase(); }   // inside a case study, swiping right goes back
-    else if (page.target === 'hero') openPage(right ? 'about' : 'portfolio');
+    if (page.target === 'hero') openPage(right ? 'about' : 'portfolio');
     else if (page.target === 'about' && !right) closePage();
     else if (page.target === 'portfolio' && right) closePage();
   } else {

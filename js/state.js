@@ -7,9 +7,10 @@ export const state = {
 };
 
 // The case study dive (driven by case.js). dir 1 going in, -1 coming out, 2 swapping to another case study, 0 settled.
-// The blob reads z (it swells to fill the screen) and hidden; the travel reads center.
+// The blob reads z (how far the camera has flown into it: 1 is at its centre) and turn (extra turn from scrolling
+// the case study); the travel reads center.
 export const dive = {
   dir: 0, start: -10, open: false, idx: -1, pushed: false, pending: -1, returnFocus: null, swapTo: -1,
-  face: 0, center: 0, z: 0, wide: 0, hidden: false, fade: 0
+  center: 0, z: 0, fade: 0, turn: 0
 };
 state.dive = dive;

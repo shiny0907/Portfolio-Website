@@ -1,7 +1,7 @@
 // ABOUT ME / PORTFOLIO / CONTACT: letters set one by one along a ring round the centerpiece, fixed at 9, 3 and 12 o'clock
 import { stage, reduceMotion, clamp, lerp, smoothstep, camBase } from '../core.js';
 import { makeReveal, revealState, charWidth, drawChar, ACCENT } from '../type.js';
-import { state } from '../state.js';
+import { state, dive } from '../state.js';
 import { grid, projectToGrid } from './grid.js';
 import { placeName } from './name.js';
 
@@ -163,12 +163,13 @@ export function drawLabels(ctx, t, dt) {
   stage.style.cursor = hoveredLabel ? 'pointer' : '';
 
   // The ring itself: a faint dashed circle a little inside the letters (the rail runs on it). It sweeps round
-  // during the intro and then drifts slowly.
+  // during the intro and then drifts slowly. It fades out while a case study is open (you're inside the shape).
   const ringIn = reduceMotion ? 1 : smoothstep(0.35, 1.35, t);
-  if (ringIn > 0) {
+  const ringA = 1 - dive.fade;
+  if (ringIn > 0 && ringA > 0.001) {
     const d = grid.dpr, rr = ringRadius();
     ctx.save();
-    ctx.globalAlpha = 0.16;
+    ctx.globalAlpha = 0.16 * ringA;
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = Math.max(1, d);
     ctx.setLineDash([2 * d, 7 * d]);

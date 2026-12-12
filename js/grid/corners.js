@@ -37,6 +37,9 @@ function dcTimeNow() {
   return pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
 }
 
+// Where the corner texts sit, in CSS px, for pages that lay out round them (the case study): the bottom of the
+// top row(s), and the top and middle of the bottom row, and the right end of OPEN TO WORK
+export const cornerBand = { top: 0, bottom: 0, bottomMid: 0, statusRight: 0 };
 export function drawCorners(ctx, t) {
   // Corners: role on the left, Washington DC 24-hour clock on the right, its seconds in the accent colour
   const cpx = labelPx;
@@ -72,4 +75,9 @@ export function drawCorners(ctx, t) {
     ctx.globalAlpha = 1;
   }
   drawText(ctx, CORNER_STATUS, margin + 9 * cpx, by, cpx, function () { return LABEL_COLOR; }, scrStatus, t, CT);
+  const d = grid.dpr || 1;
+  cornerBand.top = (y + 7 * cpx) / d;
+  cornerBand.bottom = by / d;
+  cornerBand.bottomMid = (by + 3.5 * cpx) / d;
+  cornerBand.statusRight = (margin + 9 * cpx + textWidth(CORNER_STATUS, cpx, CT)) / d;
 }
