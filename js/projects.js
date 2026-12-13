@@ -11,8 +11,9 @@
 //           from the bottom and sides, keeping its top).
 //           Add or remove entries to change how many pictures a section has.
 // styleGuide (optional): the typefaces and colors, shown as a card after KEY DECISIONS' words:
-//   fonts:  { name, use, weights, sample, italic, sampleWeight, fallback, google }. google is the family as Google Fonts
-//           writes it ("Geist:wght@400;700"); it's loaded when the case study opens, so each font shows in itself.
+//   fonts:  { name, use, weights, sample, italic, sampleWeight, fallback, google or url }. google is the family as Google Fonts
+//           writes it ("Geist:wght@400;700"), or url a font file on a site that allows loading it from elsewhere;
+//           it's loaded when the case study opens, so each font shows in itself.
 //   colors: { name, hex }.
 export const PROJECTS = [
   { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', caseCoverRatio: 1024 / 612, styleGuide: {
@@ -103,23 +104,46 @@ export const PROJECTS = [
       learned:   { text: [], images: [''] }
     }
   },
-  { title: "EPIC LEGION", role: "Lead Designer and Manager", year: "", desc: "A site for a Minecraft modpack creator, built with a small team. A foggy night-forest hero, a tabbed picker for the featured packs, scroll-driven type, and a gallery of in-game builds.", tags: ["Web Design", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
+  { title: "EPIC LEGION", role: "Lead Designer and Manager", year: "", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
+    styleGuide: {
+      fonts: [
+        { name: "Helina", use: "Display: titles and headings", sample: "WHERE EVERY BLOCK TELLS A STORY.", url: "https://epiclegionstudio.github.io/MarkModpacks/fonts/Helina.ttf" },
+        { name: "Geist", use: "Body text", weights: "400 and 500", sample: "Hello Pilgrim! Welcome to Villedor.", google: "Geist:wght@400;500" }
+      ],
+      colors: [
+        { name: "Navy", hex: "#0B1F32" }, { name: "Cream", hex: "#F4EFEC" }, { name: "Night", hex: "#0E0D0D" }
+      ]
+    },
     caseStudy: {
+      // OVERVIEW and FINAL DESIGN: the live redesign. PROBLEM: the old design, before it.
       overview:  { text: [], images: [
-          { src: 'assets/images/el-home-hero.webp', alt: "The Epic Legion home page: the title EPIC LEGION, MODPACKS BY MARK over a foggy night forest with a glowing green block, and the menu open beside SIGN IN" }
+          { src: 'assets/images/el-new-hero.webp', alt: "The redesigned home page: MARK'S MODPACKS in large type over a foggy night forest with a glowing green block" }
         ] },
       problem:   { text: [], images: [
-          { src: 'assets/images/el-picker.webp', alt: "The featured modpack picker: tabs for Dying Light, BruhPak 2, Rinthed, WILD and Epicly Galaxy above a description and a screenshot gallery" },
-          { src: 'assets/images/el-modpacks.webp', alt: "REDEFINE YOUR EXPERIENCE in large type on black, with modpack cards drifting past as the page scrolls" },
-          { src: 'assets/images/el-gallery.webp', alt: "A row of tall in-game screenshots: a treehouse in a blue forest, a misty pink valley, and green hills" },
-          { src: 'assets/images/el-team.webp', alt: "The OUR TEAM section: a profile for Shining, Lead Designer/Manager, with a short bio and a row of teammate avatars" },
-          { src: 'assets/images/el-stay-epic.webp', alt: "The closing banner: STAY EPIC over a field of purple flowers" },
-          { src: 'assets/images/el-sign-in.webp', alt: "The sign in page: a navy form with username and password beside a snowy in-game build" },
-          { src: 'assets/images/el-mobile-home.webp', alt: "The home page on a phone: the title at the top, a mostly empty sky, and the green block cut off at the right edge" }
+          { src: 'assets/images/el-home-hero.webp', alt: "The old home page: the title EPIC LEGION, MODPACKS BY MARK over the night forest, with the menu open beside SIGN IN" },
+          { src: 'assets/images/el-picker.webp', alt: "The old modpack picker: tabs for Dying Light, BruhPak 2, Rinthed, WILD and Epicly Galaxy above a description and a screenshot gallery" },
+          { src: 'assets/images/el-modpacks.webp', alt: "The old REDEFINE YOUR EXPERIENCE section in wide type on black, with modpack cards drifting past" },
+          { src: 'assets/images/el-gallery.webp', alt: "The old gallery: a row of tall in-game screenshots of a treehouse, a misty pink valley, and green hills" },
+          { src: 'assets/images/el-team.webp', alt: "The old OUR TEAM section: a profile for Shining, Lead Designer/Manager, with a short bio and teammate avatars" },
+          { src: 'assets/images/el-stay-epic.webp', alt: "The old closing banner: STAY EPIC over a field of purple flowers" },
+          { src: 'assets/images/el-sign-in.webp', alt: "The old sign in page: a navy form with username and password beside a snowy in-game build" }
         ] },
-      process:   { text: [], images: ['', '', ''] },
-      decisions: { text: [], images: ['', ''] },
-      design:    { text: [], images: ['', '', ''] },
+      process:   { text: [], images: [
+          { src: 'assets/images/el-figma-home.webp', alt: "The Figma design of the home page: MARK'S MODPACKS over the night forest, the two intro lines, and the stacked modpack list beside a screenshot" },
+          { src: 'assets/images/el-figma-picker.webp', alt: "Two Figma layouts for the modpack picker: the stacked list beside a tilted screenshot, and the name and description above a wide screenshot" }
+        ] },
+      decisions: { text: [], images: [
+          { src: 'assets/images/el-new-transition.webp', alt: "A blocky pixel transition: black blocks rise over the modpack picker as the page moves into the next section" }
+        ] },
+      design:    { text: [], images: [
+          { src: 'assets/images/el-new-intro.webp', alt: "IMMERSE YOURSELF IN A WORLD OF ENDLESS MODS, then WHERE EVERY BLOCK TELLS A STORY darkening word by word as the page scrolls" },
+          { src: 'assets/images/el-new-picker.webp', alt: "The new modpack picker: a stacked list of Dying Light, BruhPak 2, Rinthed, WILD and Epicly Galaxy beside a tilted stack of screenshots" },
+          { src: 'assets/images/el-new-modpacks.webp', alt: "EXPLORE NEW DIMENSIONS on a starry black background, with cards for the Bruh's Shop and Optimized Forge modpacks drifting past" },
+          { src: 'assets/images/el-new-gallery.webp', alt: "The gallery: tall in-game screenshots of a treehouse, a misty pink valley, and green hills" },
+          { src: 'assets/images/el-new-team.webp', alt: "The OUR TEAM section: a profile for Shining, Lead Designer/Manager, beside the gallery" },
+          { src: 'assets/images/el-new-stay-epic.webp', alt: "STAY EPIC in bold condensed type over a field of purple flowers" },
+          { src: 'assets/images/el-new-footer.webp', alt: "The footer: MARK'S MODPACKS with a BACK TO TOP button" }
+        ] },
       learned:   { text: [], images: [''] }
     }
   },

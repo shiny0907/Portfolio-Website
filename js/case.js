@@ -141,25 +141,35 @@ function styleHTML(g, copy) {
     }).join('') + '</ul>' : '') +
     '</div>';
 }
-// A project's typefaces, from Google Fonts, loaded the first time its case study opens
+// A project's typefaces, loaded the first time its case study opens: from Google Fonts (google), or from a font
+// file (url) on a site that allows it
 const fontLinks = {};
 function loadFonts(p) {
-  const fams = ((p.styleGuide || {}).fonts || []).map(function (f) { return f.google; }).filter(Boolean);
-  if (!fams.length) return;
-  const href = 'https://fonts.googleapis.com/css2?' + fams.map(function (f) { return 'family=' + f; }).join('&') + '&display=swap';
-  if (fontLinks[href]) return;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = href;
+  const fonts = (p.styleGuide || {}).fonts || [];
   // The samples change size as the fonts arrive: lay the strip out again
-  link.addEventListener('load', function () {
-    if (document.fonts && document.fonts.load) {
-      Promise.all(p.styleGuide.fonts.map(function (f) { return document.fonts.load((f.italic ? 'italic ' : '') + '16px \'' + f.name + '\''); }))
-        .catch(function () {}).then(function () { if (built >= 0) layout(); });
+  const relayout = function () {
+    if (!document.fonts || !document.fonts.load) return;
+    Promise.all(fonts.map(function (f) { return document.fonts.load((f.italic ? 'italic ' : '') + '16px \'' + f.name + '\''); }))
+      .catch(function () {}).then(function () { if (built >= 0) layout(); });
+  };
+  const fams = fonts.map(function (f) { return f.google; }).filter(Boolean);
+  if (fams.length) {
+    const href = 'https://fonts.googleapis.com/css2?' + fams.map(function (f) { return 'family=' + f; }).join('&') + '&display=swap';
+    if (!fontLinks[href]) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.addEventListener('load', relayout);
+      document.head.appendChild(link);
+      fontLinks[href] = link;
     }
+  }
+  fonts.forEach(function (f) {
+    if (!f.url || fontLinks[f.url] || typeof FontFace === 'undefined') return;
+    const face = new FontFace(f.name, 'url(' + JSON.stringify(f.url) + ')', { style: f.italic ? 'italic' : 'normal', display: 'swap' });
+    fontLinks[f.url] = face;
+    face.load().then(function () { document.fonts.add(face); relayout(); }).catch(function () { /* the fallback stays */ });
   });
-  document.head.appendChild(link);
-  fontLinks[href] = link;
 }
 // One lap of the strip: the title, the cover, then each section's words and its pictures. The first lap is the
 // real one; the others are copies shown on either side of it for the loop, hidden from screen readers.
