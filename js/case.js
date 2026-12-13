@@ -31,7 +31,7 @@ const CASE_SECTIONS = [
 // Picture slots a section gets when projects.js doesn't list any, and the shapes empty slots take in turn
 const DEFAULT_SLOTS = { overview: 1, problem: 2, process: 3, decisions: 2, design: 3, learned: 1 };
 const RATIOS = [16 / 10, 4 / 5, 1, 3 / 2, 4 / 3, 3 / 4];
-const slugOf = function (p) { return p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+const slugOf = function (p) { return p.title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
 const two = function (n) { return (n < 10 ? '0' : '') + n; };
 function caseIndexOf(slug) {
   for (let k = 0; k < PROJECTS.length; k++) if (slugOf(PROJECTS[k]) === slug) return k;

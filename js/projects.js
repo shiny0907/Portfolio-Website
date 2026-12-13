@@ -104,7 +104,7 @@ export const PROJECTS = [
       learned:   { text: [], images: [''] }
     }
   },
-  { title: "EPIC LEGION", role: "Lead Designer and Manager", year: "", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
+  { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
     styleGuide: {
       fonts: [
         { name: "Helina", use: "Display: titles and headings", sample: "WHERE EVERY BLOCK TELLS A STORY.", url: "https://epiclegionstudio.github.io/MarkModpacks/fonts/Helina.ttf" },
@@ -116,10 +116,16 @@ export const PROJECTS = [
     },
     caseStudy: {
       // OVERVIEW and FINAL DESIGN: the live redesign. PROBLEM: the old design, before it.
-      overview:  { text: [], images: [
+      overview:  { text: [
+          "Mark's Modpacks is the home of Epic Legion's Minecraft modpacks: one scrolling page where players browse the featured packs and jump to CurseForge or Modrinth to download them.",
+          "I first designed it in 2023 as Lead Designer and Manager for a team of five friends. It was my first ever website. In 2026 I came back to it and redesigned it from the ground up."
+        ], images: [
           { src: 'assets/images/el-new-hero.webp', alt: "The redesigned home page: MARK'S MODPACKS in large type over a foggy night forest with a glowing green block" }
         ] },
-      problem:   { text: [], images: [
+      problem:   { text: [
+          "When I came back to my first design, nothing was broken, but the interface looked dated and no longer matched how I design now.",
+          "The sandy yellow clashed with the navy, and the wide, rounded headings felt soft next to Minecraft's hard, blocky edges. Long paragraphs of lore made visitors read before they could pick a pack."
+        ], images: [
           { src: 'assets/images/el-home-hero.webp', alt: "The old home page: the title EPIC LEGION, MODPACKS BY MARK over the night forest, with the menu open beside SIGN IN" },
           { src: 'assets/images/el-picker.webp', alt: "The old modpack picker: tabs for Dying Light, BruhPak 2, Rinthed, WILD and Epicly Galaxy above a description and a screenshot gallery" },
           { src: 'assets/images/el-modpacks.webp', alt: "The old REDEFINE YOUR EXPERIENCE section in wide type on black, with modpack cards drifting past" },
@@ -128,14 +134,25 @@ export const PROJECTS = [
           { src: 'assets/images/el-stay-epic.webp', alt: "The old closing banner: STAY EPIC over a field of purple flowers" },
           { src: 'assets/images/el-sign-in.webp', alt: "The old sign in page: a navy form with username and password beside a snowy in-game build" }
         ] },
-      process:   { text: [], images: [
+      process:   { text: [
+          "I reopened the design in Figma and started with research, comparing display typefaces until I found one with the heavy, square shapes of Minecraft's blocks.",
+          "Then I rebuilt each section with more room around it, and tried two layouts for the modpack picker before settling on the stacked list. I also removed the navigation bar, since a single scrolling page doesn't need one."
+        ], images: [
           { src: 'assets/images/el-figma-home.webp', alt: "The Figma design of the home page: MARK'S MODPACKS over the night forest, the two intro lines, and the stacked modpack list beside a screenshot" },
           { src: 'assets/images/el-figma-picker.webp', alt: "Two Figma layouts for the modpack picker: the stacked list beside a tilted screenshot, and the name and description above a wide screenshot" }
         ] },
-      decisions: { text: [], images: [
+      decisions: { text: [
+          "The right display typeface. Helina is heavy, condensed, and square-edged, so every heading looks built from blocks.",
+          "Navy and off-white, no yellow. Dropping the yellow left navy as the one standout color against a warm off-white, with near-black for the night sections.",
+          "Transitions that fit Minecraft. Sections change with a blocky pixel wipe instead of smooth, rounded reveals, and the night sections got a starfield of square stars, with shooting stars you can click to make a wish.",
+          "Sharp edges everywhere. I removed the rounded corners from pictures and panels, so every shape matches the blocks."
+        ], images: [
           { src: 'assets/images/el-new-transition.webp', alt: "A blocky pixel transition: black blocks rise over the modpack picker as the page moves into the next section" }
         ] },
-      design:    { text: [], images: [
+      design:    { text: [
+          "The redesign keeps the original structure: the night-forest hero, the intro lines, the modpack picker, the floating modpack cards, the gallery, the team, and the Stay Epic sign-off. What changed is how it flows. Each section hands off to the next with the pixel wipe, so the page reads as one continuous scroll.",
+          "In the picker, each pack's screenshots sit in a stack of cards, so you can tell there are more shots behind the first one. The page now ends with a simple footer and a Back to Top button."
+        ], images: [
           { src: 'assets/images/el-new-intro.webp', alt: "IMMERSE YOURSELF IN A WORLD OF ENDLESS MODS, then WHERE EVERY BLOCK TELLS A STORY darkening word by word as the page scrolls" },
           { src: 'assets/images/el-new-picker.webp', alt: "The new modpack picker: a stacked list of Dying Light, BruhPak 2, Rinthed, WILD and Epicly Galaxy beside a tilted stack of screenshots" },
           { src: 'assets/images/el-new-modpacks.webp', alt: "EXPLORE NEW DIMENSIONS on a starry black background, with cards for the Bruh's Shop and Optimized Forge modpacks drifting past" },
@@ -144,7 +161,13 @@ export const PROJECTS = [
           { src: 'assets/images/el-new-stay-epic.webp', alt: "STAY EPIC in bold condensed type over a field of purple flowers" },
           { src: 'assets/images/el-new-footer.webp', alt: "The footer: MARK'S MODPACKS with a BACK TO TOP button" }
         ] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [
+          "Redoing my first design taught me to let one theme drive every choice. Once I committed to Minecraft's blocks, the typeface, the corners, and the transitions all had a clear answer, and the site finally felt like one system.",
+          "I also learned that less does more. Fewer colors let navy stand out, shorter text let the pictures speak, and removing the navigation bar cost nothing.",
+          "Next time, I'll set those rules before designing a single page, instead of discovering them halfway through."
+        ], images: [
+          { src: 'assets/images/el-picker-old-new.webp', alt: "The modpack picker, old and new: the old one navy with tabs, a rounded screenshot, and a long paragraph; the new one off-white with a stacked list in Helina, a shorter description, and a sharp-edged stack of screenshots" }
+        ] }
     }
   },
   { title: "MAPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp',
