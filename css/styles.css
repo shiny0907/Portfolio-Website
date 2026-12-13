@@ -306,6 +306,37 @@
   .cs-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; -webkit-user-drag: none; }
   .cs-ph { position: absolute; left: 12px; right: 12px; bottom: 10px; font-size: 0.6875rem; letter-spacing: 0.14em; color: var(--ink-muted); }
   .cs-ph em { display: block; margin-top: 4px; font-style: normal; font-size: 0.8125rem; letter-spacing: 0; line-height: 1.4; color: var(--ink); opacity: 0.7; }
+  /* A project's typefaces and colors (styleGuide in projects.js) */
+  .cs-style { padding: 22px 24px 24px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(20, 20, 20, 0.8); }
+  .cs-style-k { margin: 0 0 12px; font-size: 0.6875rem; letter-spacing: 0.14em; color: var(--ink-muted); }
+  .cs-style-k + ul { margin: 0 0 22px; padding: 0; list-style: none; }
+  .cs-style ul:last-child { margin-bottom: 0; }
+  .cs-fonts li { display: flex; align-items: center; gap: 18px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .cs-fonts li:first-child { border-top: 0; padding-top: 0; }
+  .cs-aa { flex: none; width: 1.6em; font-size: 2.75rem; line-height: 1; color: var(--name); }
+  .cs-fonts div { min-width: 0; display: grid; gap: 3px; }
+  .cs-fonts b { font-weight: 500; font-size: 0.9375rem; color: var(--name); }
+  .cs-fonts small { font-size: 0.75rem; color: var(--ink-muted); }
+  .cs-sample { margin-top: 4px; font-size: 1.0625rem; line-height: 1.3; color: var(--ink); }
+  .cs-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 12px; }
+  .cs-colors i { display: block; height: 44px; margin-bottom: 7px; border: 1px solid rgba(255, 255, 255, 0.14); }
+  .cs-colors b { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--name); }
+  .cs-colors code { font-family: inherit; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--ink-muted); -webkit-user-select: text; user-select: text; }
+  /* When the full card is taller than the strip (phones, short windows) */
+  .cs-style.compact { padding: 16px 16px 18px; }
+  .cs-style.compact .cs-style-k { margin-bottom: 8px; }
+  .cs-style.compact .cs-style-k + ul { margin-bottom: 16px; }
+  .cs-style.compact .cs-fonts li { gap: 12px; padding: 8px 0; }
+  .cs-style.compact .cs-fonts li:first-child { padding-top: 0; }
+  .cs-style.compact .cs-aa { font-size: 1.875rem; }
+  .cs-style.compact .cs-fonts b { font-size: 0.875rem; }
+  .cs-style.compact .cs-fonts small { font-size: 0.6875rem; }
+  .cs-style.compact .cs-sample { margin-top: 2px; font-size: 0.9375rem; }
+  .cs-style.compact .cs-colors { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 10px 8px; }
+  .cs-style.compact .cs-colors i { height: 26px; margin-bottom: 5px; }
+  .cs-style.compact .cs-colors b { font-size: 0.75rem; }
+  .cs-style.compact .cs-colors code { font-size: 0.625rem; letter-spacing: 0; }
+
   /* Not written yet: a label and a few dim lines where the text will go */
   .case-soon { display: grid; gap: 10px; }
   .case-soon span { font-size: 0.75rem; letter-spacing: 0.14em; color: var(--accent); }

@@ -10,8 +10,22 @@
 //           A picture keeps its own shape; add ratio (width / height, e.g. 16 / 9) to force one (it's cut down
 //           from the bottom and sides, keeping its top).
 //           Add or remove entries to change how many pictures a section has.
+// styleGuide (optional): the typefaces and colors, shown as a card after KEY DECISIONS' words:
+//   fonts:  { name, use, weights, sample, italic, sampleWeight, fallback, google }. google is the family as Google Fonts
+//           writes it ("Geist:wght@400;700"); it's loaded when the case study opens, so each font shows in itself.
+//   colors: { name, hex }.
 export const PROJECTS = [
-  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', caseCoverRatio: 1024 / 612,
+  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', caseCoverRatio: 1024 / 612, styleGuide: {
+      fonts: [
+        { name: "Geist", use: "Headings and body", weights: "400 to 700", sample: "Tutoring that builds confidence", sampleWeight: 700, google: "Geist:wght@400;700" },
+        { name: "Libre Baskerville", italic: true, fallback: "Georgia, serif", use: "The accent word in headlines", sample: "confidence", google: "Libre+Baskerville:ital@1" }
+      ],
+      colors: [
+        { name: "Orange", hex: "#F26A1B" }, { name: "Yellow", hex: "#F1B41C" }, { name: "Peach", hex: "#FDF0E7" },
+        { name: "Cream", hex: "#FFFEF9" }, { name: "Warm gray", hex: "#F6F5EF" }, { name: "Ink", hex: "#1C1B18" },
+        { name: "Muted", hex: "#5F5D56" }
+      ]
+    },
     caseStudy: {
       overview: {
         text: [
@@ -83,6 +97,26 @@ export const PROJECTS = [
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
+      process:   { text: [], images: ['', '', ''] },
+      decisions: { text: [], images: ['', ''] },
+      design:    { text: [], images: ['', '', ''] },
+      learned:   { text: [], images: [''] }
+    }
+  },
+  { title: "EPIC LEGION", role: "Lead Designer and Manager", year: "", desc: "A site for a Minecraft modpack creator, built with a small team. A foggy night-forest hero, a tabbed picker for the featured packs, scroll-driven type, and a gallery of in-game builds.", tags: ["Web Design", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
+    caseStudy: {
+      overview:  { text: [], images: [
+          { src: 'assets/images/el-home-hero.webp', alt: "The Epic Legion home page: the title EPIC LEGION, MODPACKS BY MARK over a foggy night forest with a glowing green block, and the menu open beside SIGN IN" }
+        ] },
+      problem:   { text: [], images: [
+          { src: 'assets/images/el-picker.webp', alt: "The featured modpack picker: tabs for Dying Light, BruhPak 2, Rinthed, WILD and Epicly Galaxy above a description and a screenshot gallery" },
+          { src: 'assets/images/el-modpacks.webp', alt: "REDEFINE YOUR EXPERIENCE in large type on black, with modpack cards drifting past as the page scrolls" },
+          { src: 'assets/images/el-gallery.webp', alt: "A row of tall in-game screenshots: a treehouse in a blue forest, a misty pink valley, and green hills" },
+          { src: 'assets/images/el-team.webp', alt: "The OUR TEAM section: a profile for Shining, Lead Designer/Manager, with a short bio and a row of teammate avatars" },
+          { src: 'assets/images/el-stay-epic.webp', alt: "The closing banner: STAY EPIC over a field of purple flowers" },
+          { src: 'assets/images/el-sign-in.webp', alt: "The sign in page: a navy form with username and password beside a snowy in-game build" },
+          { src: 'assets/images/el-mobile-home.webp', alt: "The home page on a phone: the title at the top, a mostly empty sky, and the green block cut off at the right edge" }
+        ] },
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },

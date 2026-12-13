@@ -122,6 +122,45 @@ function sectionOf(p, key) {
     })
   };
 }
+// The project's type and colors (styleGuide in projects.js), shown after KEY DECISIONS' words: each typeface set in
+// itself, each color as a swatch with its hex code
+function styleHTML(g, copy) {
+  const fonts = g.fonts || [], colors = g.colors || [];
+  const fam = function (f) { return esc("'" + f.name + "', " + (f.fallback || 'sans-serif')); };
+  return '<div class="cs-item cs-style" data-kind="style"' + (copy ? '' : ' role="group" aria-label="Typefaces and colors"') + '>' +
+    (fonts.length ? '<p class="cs-style-k">TYPEFACES</p><ul class="cs-fonts">' + fonts.map(function (f) {
+      const st = 'font-family:' + fam(f) + (f.italic ? ';font-style:italic' : '') + (f.sampleWeight ? ';font-weight:' + (+f.sampleWeight) : '');
+      return '<li><span class="cs-aa" style="' + st + '" aria-hidden="true">Aa</span><div>' +
+        '<b>' + esc(f.name) + (f.italic ? ' Italic' : '') + '</b>' +
+        '<small>' + esc([f.use, f.weights].filter(Boolean).join(' / ')) + '</small>' +
+        (f.sample ? '<span class="cs-sample" style="' + st + '">' + esc(f.sample) + '</span>' : '') +
+        '</div></li>';
+    }).join('') + '</ul>' : '') +
+    (colors.length ? '<p class="cs-style-k">COLORS</p><ul class="cs-colors">' + colors.map(function (c) {
+      return '<li><i style="background:' + esc(c.hex) + '"></i><b>' + esc(c.name) + '</b><code>' + esc(c.hex.toUpperCase()) + '</code></li>';
+    }).join('') + '</ul>' : '') +
+    '</div>';
+}
+// A project's typefaces, from Google Fonts, loaded the first time its case study opens
+const fontLinks = {};
+function loadFonts(p) {
+  const fams = ((p.styleGuide || {}).fonts || []).map(function (f) { return f.google; }).filter(Boolean);
+  if (!fams.length) return;
+  const href = 'https://fonts.googleapis.com/css2?' + fams.map(function (f) { return 'family=' + f; }).join('&') + '&display=swap';
+  if (fontLinks[href]) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = href;
+  // The samples change size as the fonts arrive: lay the strip out again
+  link.addEventListener('load', function () {
+    if (document.fonts && document.fonts.load) {
+      Promise.all(p.styleGuide.fonts.map(function (f) { return document.fonts.load((f.italic ? 'italic ' : '') + '16px \'' + f.name + '\''); }))
+        .catch(function () {}).then(function () { if (built >= 0) layout(); });
+    }
+  });
+  document.head.appendChild(link);
+  fontLinks[href] = link;
+}
 // One lap of the strip: the title, the cover, then each section's words and its pictures. The first lap is the
 // real one; the others are copies shown on either side of it for the loop, hidden from screen readers.
 function lapHTML(k, copy) {
@@ -145,6 +184,7 @@ function lapHTML(k, copy) {
         ? sec.text.map(function (para) { return '<p>' + esc(para) + '</p>'; }).join('')
         : '<div class="case-soon"><span>COMING SOON</span><i></i><i></i><i></i></div>') +
       '</section>';
+    if (s[0] === 'decisions' && p.styleGuide) html += styleHTML(p.styleGuide, copy);
     sec.images.forEach(function (im) {
       const r = im.ratio || RATIOS[n % RATIOS.length];
       n++;
@@ -198,6 +238,7 @@ function build(k) {
   nextEl.setAttribute('aria-label', 'Next project: ' + PROJECTS[(k + 1) % PROJECTS.length].title);
   strip.pos = strip.target = strip.last = 0;
   strip.cur = -2;
+  loadFonts(p);
   renderLaps(2);
   layout();
 }
@@ -240,7 +281,28 @@ function layout() {
   items.forEach(function (el) {
     const kind = el.dataset.kind;
     let x, y, w, h;
-    if (kind === 'title' || kind === 'text') {
+    if (kind === 'style') {
+      // The typefaces and colors card: centred in the strip, widened (its swatches wrap into more columns) when
+      // it's too tall, and made compact (smaller samples and swatches) when that isn't enough
+      const w0 = Math.round(narrow ? Math.min(vw * 0.84, 420) : clamp(vw * 0.3, 380, 520));
+      for (let pass = 0; pass < 2; pass++) {
+        el.classList.toggle('compact', pass === 1);
+        w = w0;
+        el.style.width = w + 'px';
+        h = el.offsetHeight;
+        for (let k = 0; k < 4 && h > H * 0.94 && w < maxW; k++) {
+          w = Math.round(Math.min(maxW, w * 1.3));
+          el.style.width = w + 'px';
+          h = el.offsetHeight;
+        }
+        if (h <= H * 0.94) break;
+      }
+      // (every lap's copy of the card gets the same look)
+      lay.styleCompact = el.classList.contains('compact');
+      x = right + Math.round(gap * 1.2);
+      y = Math.max(0, Math.round((H - h) / 2));
+      sideRight[0] = sideRight[1] = x + w;
+    } else if (kind === 'title' || kind === 'text') {
       if (kind === 'title') {
         const cw = parseFloat(heads.length ? heads[0].cv.style.width : '0') || 0;
         w = Math.ceil(Math.max(cw, Math.min(textW0, vw * 0.8)));
@@ -305,7 +367,8 @@ function layout() {
     out.forEach(function (o, i) {
       const s = kids[i].style;
       s.left = o.x + 'px'; s.top = o.y + 'px'; s.width = o.w + 'px';
-      if (o.kind !== 'title' && o.kind !== 'text') s.height = o.h + 'px';
+      if (o.kind === 'style') kids[i].classList.toggle('compact', !!lay.styleCompact);
+      else if (o.kind !== 'title' && o.kind !== 'text') s.height = o.h + 'px';
     });
   });
   // Keep the same spot in the lap if its length changed

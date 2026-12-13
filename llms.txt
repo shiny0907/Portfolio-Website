@@ -31,6 +31,7 @@ LinkedIn: https://www.linkedin.com/in/shiningyu
 
 - Mindset2Learn: logo and website redesign for an in-home K-12 tutoring company, live at https://mindset2learn.com
 - Colliseam: community platform for junior developers and designers (Lead Designer and Project Manager, team of 7, full design system)
+- Epic Legion: site for a Minecraft modpack creator (Lead Designer and Manager, small team)
 - Joshua Edwards: client website for a math tutor
 - Joe McDavid: landing page for a landscape and travel photographer
 - Mapalo: landing page for an AI memory product with a hand-drawn identity
