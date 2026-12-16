@@ -170,7 +170,7 @@ export const PROJECTS = [
         ] }
     }
   },
-  { title: "MAPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp',
+  { title: "LUMNOS", role: "Landing page design", year: "", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
@@ -180,7 +180,7 @@ export const PROJECTS = [
       learned:   { text: [], images: [''] }
     }
   },
-  { title: "LUMNOS", role: "Landing page design", year: "", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
+  { title: "MAPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },

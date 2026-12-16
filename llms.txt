@@ -34,8 +34,8 @@ LinkedIn: https://www.linkedin.com/in/shiningyu
 - Mark's Modpacks: redesigned site for a Minecraft modpack creator (Lead Designer and Manager, small team), live at https://epiclegionstudio.github.io/MarkModpacks/
 - Joshua Edwards: client website for a math tutor
 - Joe McDavid: landing page for a landscape and travel photographer
+- Lumnos: landing page for a design studio, live at https://epiclegionstudio.github.io/Lumnos/
 - Mapalo: landing page for an AI memory product with a hand-drawn identity
-- Lumnos: landing page for a design studio
 - GenreTrade: waitlist page for a music genre trading platform
 - Indesign: storefront for a bridal fashion brand
 - Acura: Dutch real estate site
