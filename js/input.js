@@ -3,11 +3,14 @@
 import { stage, hint, nowSec } from './core.js';
 import { state } from './state.js';
 import { page, labelClicked } from './pages.js';
-import { hoveredLabel } from './grid/labels.js';
+import { labelAt } from './grid/labels.js';
 import { pfClick } from './portfolio.js';
 import { pokeBlob, dragStart, dragMove, dragEnd } from './blob.js';
 
 let pressedLabel = null, pressedEl = null;
+// Where the press began: a press that travels is a drag or a swipe, never a click
+const press = { x: 0, y: 0, touch: false };
+const TAP_SLOP = 10;   // px a finger (or mouse) may wander and still count as a click
 let hintDismissed = false;
 function dismissHint() {
   if (hintDismissed) return;
@@ -40,10 +43,12 @@ window.addEventListener('pointerdown', function (e) {
   setPointer(e);
   if (e.button !== 0) return;
   if (state.booted) dismissHint();
-  if (hoveredLabel) { pressedLabel = hoveredLabel; return; }
+  press.x = e.clientX; press.y = e.clientY; press.touch = e.pointerType !== 'mouse';
+  const lab = labelAt(e.clientX, e.clientY, press.touch);
+  if (lab) { pressedLabel = lab; return; }
   // A press on empty space (not a link, button or portfolio control) grabs the blob: drag it round, or let go
   // without moving for a click that ripples it
-  const ui = e.target && e.target.closest ? e.target.closest('a, button, input, [data-click], .about, .case') : null;
+  const ui = e.target && e.target.closest ? e.target.closest('a, button, input, [data-click], .pf-carousel, .pf-details, .about, .case') : null;
   if (!ui) dragStart(e.clientX, e.clientY, nowSec());
   const clickable = e.target && e.target.closest ? e.target.closest('[data-click]') : null;
   if (clickable && page.target === 'portfolio') pressedEl = clickable;
@@ -57,11 +62,12 @@ window.addEventListener('mousedown', function (e) {
 function releasePointer(e) {
   const moved = dragEnd(nowSec());
   if (moved >= 0 && moved < 6 && e && e.type === 'pointerup') pokeBlob(e.clientX, e.clientY, nowSec());
-  if (pressedLabel && pressedLabel === hoveredLabel) labelClicked(pressedLabel);
+  const tap = !!(e && e.type === 'pointerup' && Math.hypot(e.clientX - press.x, e.clientY - press.y) <= TAP_SLOP);
+  if (pressedLabel && tap && labelAt(e.clientX, e.clientY, press.touch) === pressedLabel) labelClicked(pressedLabel);
   pressedLabel = null;
   if (pressedEl) {
     const over = e && e.target && e.target.closest ? e.target.closest('[data-click]') : null;
-    if (over === pressedEl) pfClick(pressedEl);
+    if (over === pressedEl && tap) pfClick(pressedEl);
     pressedEl = null;
   }
 }

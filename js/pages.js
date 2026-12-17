@@ -37,6 +37,20 @@ const navButtons = SIDE_LABELS.map(function (lab, i) {
   navEl.appendChild(b);
   return b;
 });
+// Phones: a plain BACK button at the top left of About, Portfolio and Contact (where the case study's BACK TO
+// PORTFOLIO sits), as the ring's BACK is off the screen's edge or behind the cards there. Narrow means the
+// stacked layouts (the same test About and Portfolio use).
+const pageBack = document.getElementById('pageBack');
+pageBack.addEventListener('click', function () { if (page.target !== 'hero') closePage(); });
+function updatePageBack() {
+  const narrow = pfEl.classList.contains('is-narrow');
+  document.documentElement.classList.toggle('narrow-ui', narrow);
+  const show = narrow && state.booted && page.target !== 'hero' && !caseActive();
+  if (pageBack.hidden === show) {
+    if (!show && document.activeElement === pageBack) pageBack.blur();
+    pageBack.hidden = !show;
+  }
+}
 function updateNavButtons() {
   for (let i = 0; i < SIDE_LABELS.length; i++) {
     const lab = SIDE_LABELS[i], b = navButtons[i];
@@ -186,12 +200,16 @@ export function updatePage(t) {
   // Labels whose spot the parked centerpiece cuts in half are hidden: CONTACT away from the hero's vertical line,
   // the side labels on (or on the way to) Contact
   // (all of them while a case study is open or opening: the centerpiece is gone, so there's no ring to sit on)
-  const sideOn = page.target !== 'contact' && page.q < 0.02 && !caseActive();
+  // (and on phones once About or Portfolio is in, where the ring's BACK would sit faintly behind the page: the BACK
+  // button stands in for it there)
+  const phonePage = pfEl.classList.contains('is-narrow') && (page.target === 'about' || page.target === 'portfolio') && !page.moving;
+  const sideOn = page.target !== 'contact' && page.q < 0.02 && !caseActive() && !phonePage;
   const topOn = (page.target === 'hero' || page.target === 'contact') && Math.abs(page.p) < 0.02 && !caseActive();
   setLabelShown(SIDE_LABELS[0], sideOn, t);
   setLabelShown(SIDE_LABELS[1], sideOn, t);
   setLabelShown(SIDE_LABELS[2], topOn, t);
   updateNavButtons();
+  updatePageBack();
 }
 
 export function updateTravel() {

@@ -72,11 +72,12 @@ export function layoutPortfolio() {
   const narrow = w - left < w * 0.58;
   pfEl.classList.toggle('is-narrow', narrow);
   pfEl.style.setProperty('--pf-left', Math.max(0, left) + 'px');
-  // Card size: the centre card takes about a quarter of the carousel's height
+  // Card size: the centre card takes about half the carousel's height. On phones the carousel has a band of its
+  // own above the details, and the centre card takes most of it, with the cards before and after peeking in.
   const cw = pfCarousel.clientWidth || 400, ch = pfCarousel.clientHeight || 600;
   // Every card is 16:9 at every window size, and the centre card grows with the screen
   const ar = 16 / 9;
-  car.h0 = Math.max(110, Math.min(ch * 0.46, cw * 0.94 / ar));
+  car.h0 = Math.max(110, Math.min(ch * (narrow ? 0.62 : 0.46), cw * 0.94 / ar));
   car.w0 = car.h0 * ar;
   pfCards.forEach(function (c, k) {
     c.el.style.width = car.w0 + 'px';
@@ -220,6 +221,46 @@ window.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowDown' || e.key === 'PageDown') { pfStep(1); e.preventDefault(); }
   if (e.key === 'ArrowUp' || e.key === 'PageUp') { pfStep(-1); e.preventDefault(); }
 });
+// Touch screens: the cards follow a finger dragged up or down the carousel, and when it lifts the carousel settles
+// on a project the way a trackpad swipe does (the next one after a flick, otherwise the nearest). A drag never
+// counts as a tap (input.js), so swiping through the projects can't open a case study by accident.
+const TOUCH_SLOP = 10;          // px the finger moves before the cards start following it
+const TOUCH_FLICK = 0.4;        // px per ms when it lifts: faster than this is a flick
+const fing = { id: -1, y0: 0, from: 0, on: false, pts: [] };
+pfCarousel.addEventListener('pointerdown', function (e) {
+  if (e.pointerType === 'mouse' || page.target !== 'portfolio' || caseActive() || fing.id >= 0) return;
+  fing.id = e.pointerId; fing.y0 = e.clientY; fing.on = false; fing.pts = [[e.timeStamp, e.clientY]];
+});
+window.addEventListener('pointermove', function (e) {
+  if (e.pointerId !== fing.id) return;
+  const dy = e.clientY - fing.y0;
+  if (!fing.on) {
+    if (Math.abs(dy) < TOUCH_SLOP) return;
+    fing.on = true;
+    stopSwipe();
+    fing.from = car.target;
+    fing.y0 = e.clientY;   // the cards start from where they are, without jumping by the slop
+  }
+  fing.pts.push([e.timeStamp, e.clientY]);
+  if (fing.pts.length > 8) fing.pts.shift();
+  // One project per gap between the centre card and the next (finger up brings the next project in)
+  car.target = fing.from - (e.clientY - fing.y0) / (car.h0 * 0.93);
+}, { passive: true });
+function fingerUp(e) {
+  if (e.pointerId !== fing.id) return;
+  fing.id = -1;
+  if (!fing.on) return;
+  fing.on = false;
+  // The finger's speed over its last tenth of a second
+  const p = fing.pts, last = p[p.length - 1];
+  let first = p[0];
+  for (let i = 0; i < p.length; i++) if (last[0] - p[i][0] <= 100) { first = p[i]; break; }
+  const v = last[0] > first[0] ? (last[1] - first[1]) / (last[0] - first[0]) : 0;
+  const dir = Math.abs(v) > 0.05 ? (v < 0 ? 1 : -1) : (Math.sign(car.target - fing.from) || 1);
+  car.target = restingIndex(fing.from, car.target, dir, e.type === 'pointerup' && Math.abs(v) >= TOUCH_FLICK);
+}
+window.addEventListener('pointerup', fingerUp);
+window.addEventListener('pointercancel', fingerUp);
 export function updatePortfolio(t, dt) {
   pad.tick(performance.now());   // a trackpad swipe with no momentum after it ends when its events stop
   const vis = page.p < -0.001;
@@ -228,7 +269,7 @@ export function updatePortfolio(t, dt) {
   // Rides the sweep line the same way, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
   // Carousel spring (small steps, so the stiff one stays steady at any frame rate)
-  const following = pad.following, w = following ? FOLLOW_W : SNAP_W, z = following ? 1 : SNAP_Z;
+  const following = pad.following || fing.on, w = following ? FOLLOW_W : SNAP_W, z = following ? 1 : SNAP_Z;
   const n = Math.ceil(dt * 480), h = dt / n;
   for (let s2 = 0; s2 < n; s2++) {
     car.vel += ((car.target - car.pos) * w * w - car.vel * 2 * z * w) * h;

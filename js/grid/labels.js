@@ -134,6 +134,27 @@ export function labelBounds(lab) {
 // The faint ring and the hover rail sit this far in from the letters
 function ringRadius() { return labelGeo.R - labelPx * 3; }
 
+// Is the grid-canvas point (mx, my) on this label's letters? pad: how far round them still counts, in device px
+function overLabel(lab, mx, my, pad) {
+  for (let k = 0; k < labelGlyphs.length; k++) {
+    const g = labelGlyphs[k];
+    if (g.label !== lab || !g.ink) continue;
+    if (mx > g.x - pad && mx < g.x + g.w + pad && my > g.y - pad && my < g.y + 7 * labelPx + pad) return true;
+  }
+  return false;
+}
+// The label under a point on screen, right now (not as of the last frame): a tap on a touch screen comes with no
+// hover before it, so it has to be checked where it lands. A finger gets a bigger target than a mouse.
+export function labelAt(clientX, clientY, touch) {
+  if (!state.booted) return null;
+  const rect = stage.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  const mx = (clientX - rect.left) / rect.width * grid.w, my = (clientY - rect.top) / rect.height * grid.h;
+  const pad = touch ? Math.max(labelPx * 3, Math.round(14 * grid.dpr)) : labelPx * 3;
+  for (let i = 0; i < SIDE_LABELS.length; i++) if (SIDE_LABELS[i].shown && overLabel(SIDE_LABELS[i], mx, my, pad)) return SIDE_LABELS[i];
+  return null;
+}
+
 export function drawLabels(ctx, t, dt) {
   placeLabels();
   ctx.globalAlpha = 1;
@@ -143,15 +164,7 @@ export function drawLabels(ctx, t, dt) {
   const mx = (state.mouse.x + 1) / 2 * grid.w, my = (1 - state.mouse.y) / 2 * grid.h;
   hoveredLabel = null;
   SIDE_LABELS.forEach(function (lab) {
-    let over = false;
-    if (lab.shown && state.hasPointer && state.booted) {
-      const pad = lp * 3;
-      for (let k = 0; k < labelGlyphs.length && !over; k++) {
-        const g = labelGlyphs[k];
-        if (g.label !== lab || !g.ink) continue;
-        if (mx > g.x - pad && mx < g.x + g.w + pad && my > g.y - pad && my < g.y + 7 * lp + pad) over = true;
-      }
-    }
+    const over = lab.shown && state.hasPointer && state.booted && overLabel(lab, mx, my, lp * 3);
     // Keyboard focus lights the label up exactly like hover (but it isn't the pointer, so it isn't hoveredLabel)
     const lit = over || (lab.focused && lab.shown);
     lab.lit = lit;
