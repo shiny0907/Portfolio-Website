@@ -9,7 +9,8 @@ LinkedIn: https://www.linkedin.com/in/shiningyu
 ## About
 
 - Lead Designer and Project Manager on Colliseam (2024 to 2025), a community platform for junior developers and designers. Led a team of 7 from discovery through delivery and built the full design system in Figma.
-- Lead Designer and Project Manager on Markpacks (2023 to 2024), a showcase site for Minecraft mod packs, prototyped in Figma and CSS.
+- Lead Designer and Manager on Mark's Modpacks (2023 to 2026), the site for a Minecraft modpack creator: designed it in 2023 for a team of five, then redesigned it from the ground up in 2026.
+- Lead Designer on Lumnos (2024 to 2026), a design studio site: designed the original in 2024 and the redesign in 2026.
 - Google UX Design Certificate.
 - Fluent in English and Mandarin Chinese.
 - Drummer with 55K followers and 34M views on TikTok (@shiny_drums).
@@ -29,16 +30,18 @@ LinkedIn: https://www.linkedin.com/in/shiningyu
 
 ## Work
 
-- Mindset2Learn: logo and website redesign for an in-home K-12 tutoring company, live at https://mindset2learn.com
-- Colliseam: community platform for junior developers and designers (Lead Designer and Project Manager, team of 7, full design system)
-- Mark's Modpacks: redesigned site for a Minecraft modpack creator (Lead Designer and Manager, small team), live at https://epiclegionstudio.github.io/MarkModpacks/
-- Joshua Edwards: client website for a math tutor
+Every project below is Shining's own design, in the order the portfolio shows them.
+
+- Mindset2Learn (client website, 2026): logo and website redesign for an in-home K-12 tutoring company, live at https://mindset2learn.com
 - Joe McDavid: landing page for a landscape and travel photographer
-- Lumnos: landing page for a design studio, live at https://epiclegionstudio.github.io/Lumnos/
+- Lumnos (Lead Designer, 2024 to 2026): design studio site in black and gold, live at https://epiclegionstudio.github.io/Lumnos/
+- Mark's Modpacks (Lead Designer and Manager, 2023 to 2026): redesigned site for a Minecraft modpack creator, built with a small team, live at https://epiclegionstudio.github.io/MarkModpacks/
 - Mapalo: landing page for an AI memory product with a hand-drawn identity
 - GenreTrade: waitlist page for a music genre trading platform
 - Indesign: storefront for a bridal fashion brand
 - Acura: Dutch real estate site
+- Joshua Edwards: client website for a math tutor
+- Colliseam (Lead Designer and Project Manager, 2024 to 2025): community platform for junior developers and designers, team of 7, full design system in Figma
 
 ## Links
 
