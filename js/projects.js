@@ -1,4 +1,5 @@
-// Newest work first. Covers are the top of each design at full width (WebP, 1024x768).
+// Newest work first. Covers are the top of each design at full width (WebP, 1024x768). Keep every cover that size
+// so the cards all crop the same way; for a shorter cover in the case study, set caseCoverRatio instead.
 // url (optional): the live site, shown as a VISIT SITE button next to VIEW CASE STUDY.
 // caseCoverRatio (optional): the case study shows the cover cut down to this shape (width / height), keeping its top.
 // caseStudy: the case study, one entry per section (the keys match CASE_SECTIONS in case.js):
@@ -172,8 +173,18 @@ export const PROJECTS = [
   },
   { title: "LUMNOS", role: "Landing page design", year: "", url: "https://epiclegionstudio.github.io/Lumnos/", caseCoverRatio: 1024 / 576, desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
     caseStudy: {
+      // PROBLEM: the old design, as it stood in March 2025 before the redesign.
       overview:  { text: [], images: [''] },
-      problem:   { text: [], images: ['', ''] },
+      problem:   { text: [], images: [
+          { src: 'assets/images/lm-old-hero.webp', alt: "The old home page: a dark rounded panel with a 3D ring, LUMNOS in large white type below it, and Dream Big. We'll Design it. in the corner" },
+          { src: 'assets/images/lm-old-statement.webp', alt: "The old statement: DESIGN ISN'T JUST ABOUT LOOKS, IT'S ABOUT CREATING EXPERIENCES THAT RESONATE AND RESULTS THAT MATTER in white capitals on black" },
+          { src: 'assets/images/lm-old-services-intro.webp', alt: "The old services intro: CRAFTING BOLD DIGITAL EXPERIENCES in gold capitals, with a short paragraph on the right" },
+          { src: 'assets/images/lm-old-services-list.webp', alt: "The old services list: 01 Web Design & Development, 02 Branding & Identity, 03 UX/UI Design, with a 3D star beside them" },
+          { src: 'assets/images/lm-old-works-1.webp', alt: "The old RECENT WORKS section: the title in gold capitals above cream cards for the Genretrade and Nexus projects" },
+          { src: 'assets/images/lm-old-closing.webp', alt: "The old closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold beside a 3D diamond, with a paragraph about the team" },
+          { src: 'assets/images/lm-old-footer.webp', alt: "The old footer: LET'S ILLUMINATE YOUR IDEAS above contact and social links, and LET'S TALK in huge black type on cream" },
+          { src: 'assets/images/lm-old-workpage.webp', alt: "The old Work page: WORK in large white type above a list of projects: Feline, Nexus, Acura, Indesign, Joshua Edwards, Dogadvisor and Genretrade" }
+        ] },
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },

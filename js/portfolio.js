@@ -31,7 +31,13 @@ const pfCards = PROJECTS.map(function (pr, k) {
 // Card art: the project's cover image cropped to fill the card, with thin orange corner brackets
 PROJECTS.forEach(function (pr, k) {
   pr.img = new Image();
-  pr.img.onload = function () { if (car.w0) drawCardArt(k); };
+  pr.img.onload = function () {
+    // Every cover is 1024x768 (4:3), so all the cards crop the same way
+    if (Math.abs(pr.img.naturalWidth / pr.img.naturalHeight - 4 / 3) > 0.01) {
+      console.warn(pr.cover + ' is ' + pr.img.naturalWidth + 'x' + pr.img.naturalHeight + '; covers should be 1024x768 (4:3)');
+    }
+    if (car.w0) drawCardArt(k);
+  };
   pr.img.src = pr.cover;
 });
 function drawCardArt(k) {
@@ -43,12 +49,12 @@ function drawCardArt(k) {
   const g = c.art.getContext('2d');
   g.fillStyle = '#1c1c1c'; g.fillRect(0, 0, W, H);
   if (pr.img && pr.img.complete && pr.img.naturalWidth) {
-    // Always show the design's full width (like a browser window), trimming only below the fold
-    const ia = pr.img.naturalWidth / pr.img.naturalHeight, ra = W / H;
-    let sx = 0, sy = 0, sw = pr.img.naturalWidth, sh = pr.img.naturalHeight;
-    if (ra >= ia) { sh = sw / ra; } else { sw = sh * ra; sx = (pr.img.naturalWidth - sw) / 2; }
+    // Always show the design's full width (like a browser window), trimming only below the fold.
+    // The sides are never cut: a cover wider than the card is shown whole, with the card's background below it.
+    const iw = pr.img.naturalWidth, ih = pr.img.naturalHeight;
+    const dh = Math.min(H, W * ih / iw);   // height the cover takes on the card
     g.imageSmoothingQuality = 'high';
-    g.drawImage(pr.img, sx, sy, sw, sh, 0, 0, W, H);
+    g.drawImage(pr.img, 0, 0, iw, dh * iw / W, 0, 0, W, dh);
   }
   drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
 }
