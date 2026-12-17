@@ -104,7 +104,7 @@ export const PROJECTS = [
       learned:   { text: [], images: [''] }
     }
   },
-  { title: "LUMNOS", role: "Landing page design", year: "2024–2026", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
+  { title: "LUMNOS", role: "Lead Designer", year: "2024–2026", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
     styleGuide: {
       fonts: [
         { name: "Montserrat", use: "Wordmarks and headings", weights: "500 to 800", sample: "LUMNOS", sampleWeight: 800, google: "Montserrat:wght@500;600;800" },
