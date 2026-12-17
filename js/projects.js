@@ -182,8 +182,7 @@ export const PROJECTS = [
           { src: 'assets/images/lm-old-services-list.webp', alt: "The old services list: 01 Web Design & Development, 02 Branding & Identity, 03 UX/UI Design, with a 3D star beside them" },
           { src: 'assets/images/lm-old-works-1.webp', alt: "The old RECENT WORKS section: the title in gold capitals above cream cards for the Genretrade and Nexus projects" },
           { src: 'assets/images/lm-old-closing.webp', alt: "The old closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold beside a 3D diamond, with a paragraph about the team" },
-          { src: 'assets/images/lm-old-footer.webp', alt: "The old footer: LET'S ILLUMINATE YOUR IDEAS above contact and social links, and LET'S TALK in huge black type on cream" },
-          { src: 'assets/images/lm-old-workpage.webp', alt: "The old Work page: WORK in large white type above a list of projects: Feline, Nexus, Acura, Indesign, Joshua Edwards, Dogadvisor and Genretrade" }
+          { src: 'assets/images/lm-old-footer.webp', alt: "The old footer: LET'S ILLUMINATE YOUR IDEAS above contact and social links, and LET'S TALK in huge black type on cream" }
         ] },
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },

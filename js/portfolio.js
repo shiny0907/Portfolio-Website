@@ -74,8 +74,8 @@ export function layoutPortfolio() {
   pfEl.style.setProperty('--pf-left', Math.max(0, left) + 'px');
   // Card size: the centre card takes about a quarter of the carousel's height
   const cw = pfCarousel.clientWidth || 400, ch = pfCarousel.clientHeight || 600;
-  // Wider cards on wide carousels, and the centre card grows with the screen
-  const ar = cw / ch > 1.15 ? 1.78 : 1.6;
+  // Every card is 16:9 at every window size, and the centre card grows with the screen
+  const ar = 16 / 9;
   car.h0 = Math.max(110, Math.min(ch * 0.46, cw * 0.94 / ar));
   car.w0 = car.h0 * ar;
   pfCards.forEach(function (c, k) {
