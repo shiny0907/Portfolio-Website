@@ -32,9 +32,9 @@ const pfCards = PROJECTS.map(function (pr, k) {
 PROJECTS.forEach(function (pr, k) {
   pr.img = new Image();
   pr.img.onload = function () {
-    // Every cover is 1024x768 (4:3), so all the cards crop the same way
-    if (Math.abs(pr.img.naturalWidth / pr.img.naturalHeight - 4 / 3) > 0.01) {
-      console.warn(pr.cover + ' is ' + pr.img.naturalWidth + 'x' + pr.img.naturalHeight + '; covers should be 1024x768 (4:3)');
+    // Every cover is 1024x576 (16:9), the cards' own shape, so each one fills its card whole
+    if (Math.abs(pr.img.naturalWidth / pr.img.naturalHeight - 16 / 9) > 0.01) {
+      console.warn(pr.cover + ' is ' + pr.img.naturalWidth + 'x' + pr.img.naturalHeight + '; covers should be 1024x576 (16:9)');
     }
     if (car.w0) drawCardArt(k);
   };

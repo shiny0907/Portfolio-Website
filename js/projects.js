@@ -1,7 +1,6 @@
-// Newest work first. Covers are the top of each design at full width (WebP, 1024x768). Keep every cover that size
-// so the cards all crop the same way; for a shorter cover in the case study, set caseCoverRatio instead.
+// Newest work first. Covers are the top of each design at full width, as a 16:9 browser window shows it (WebP,
+// 1024x576). Keep every cover that size: the Portfolio cards and the case study show it whole, so they all match.
 // url (optional): the live site, shown as a VISIT SITE button next to VIEW CASE STUDY.
-// caseCoverRatio (optional): the case study shows the cover cut down to this shape (width / height), keeping its top.
 // caseStudy: the case study, one entry per section (the keys match CASE_SECTIONS in case.js):
 //   text:   the paragraphs, in order: ["First paragraph.", "Second paragraph."]. Empty: a COMING SOON placeholder
 //           (OVERVIEW shows the description above instead).
@@ -17,7 +16,7 @@
 //           it's loaded when the case study opens, so each font shows in itself.
 //   colors: { name, hex }.
 export const PROJECTS = [
-  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', caseCoverRatio: 1024 / 612, styleGuide: {
+  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', styleGuide: {
       fonts: [
         { name: "Geist", use: "Headings and body", weights: "400 to 700", sample: "Tutoring that builds confidence", sampleWeight: 700, google: "Geist:wght@400;700" },
         { name: "Libre Baskerville", italic: true, fallback: "Georgia, serif", use: "The accent word in headlines", sample: "confidence", google: "Libre+Baskerville:ital@1" }
@@ -171,7 +170,7 @@ export const PROJECTS = [
         ] }
     }
   },
-  { title: "LUMNOS", role: "Landing page design", year: "", url: "https://epiclegionstudio.github.io/Lumnos/", caseCoverRatio: 1024 / 576, desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
+  { title: "LUMNOS", role: "Landing page design", year: "", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
     caseStudy: {
       // PROBLEM: the old design, as it stood in March 2025 before the redesign.
       overview:  { text: [], images: [''] },

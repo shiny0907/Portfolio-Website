@@ -183,7 +183,7 @@ function lapHTML(k, copy) {
     (copy ? '' : '<h2 class="sr-only">' + esc(p.title) + ' case study</h2>') +
     '<dl class="case-meta">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>' +
     '</div>';
-  html += '<figure class="cs-item cs-img" data-kind="cover" data-ratio="' + (p.caseCoverRatio || 4 / 3) + '"' + (p.caseCoverRatio ? ' data-fixed' : '') + '>' +
+  html += '<figure class="cs-item cs-img" data-kind="cover" data-ratio="' + 16 / 9 + '">' +
     '<img src="' + esc(p.cover) + '" alt="' + (copy ? '' : esc(p.title) + ' design, top of the page') + '" draggable="false"></figure>';
   CASE_SECTIONS.forEach(function (s, si) {
     const sec = sectionOf(p, s[0]);
