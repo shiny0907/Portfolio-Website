@@ -171,6 +171,16 @@ export const PROJECTS = [
     }
   },
   { title: "LUMNOS", role: "Landing page design", year: "", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
+    styleGuide: {
+      fonts: [
+        { name: "Montserrat", use: "Wordmarks and headings", weights: "500 to 800", sample: "LUMNOS", sampleWeight: 800, google: "Montserrat:wght@500;600;800" },
+        { name: "Inter", use: "Body text and labels", weights: "500 and 600", sample: "Creative, modern, and impactful design.", sampleWeight: 500, google: "Inter:wght@500;600" },
+        { name: "Libre Baskerville", italic: true, fallback: "Georgia, serif", use: "The gold accent word", sample: "Design it.", google: "Libre+Baskerville:ital@1" }
+      ],
+      colors: [
+        { name: "Gold", hex: "#E5B026" }, { name: "Off-white", hex: "#F3F1EA" }, { name: "Black", hex: "#151515" }
+      ]
+    },
     caseStudy: {
       // PROBLEM: the old design, as it stood in March 2025 before the redesign.
       overview:  { text: [], images: [''] },
