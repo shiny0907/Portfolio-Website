@@ -104,6 +104,35 @@ export const PROJECTS = [
       learned:   { text: [], images: [''] }
     }
   },
+  { title: "LUMNOS", role: "Landing page design", year: "", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
+    styleGuide: {
+      fonts: [
+        { name: "Montserrat", use: "Wordmarks and headings", weights: "500 to 800", sample: "LUMNOS", sampleWeight: 800, google: "Montserrat:wght@500;600;800" },
+        { name: "Inter", use: "Body text and labels", weights: "500 and 600", sample: "Creative, modern, and impactful design.", sampleWeight: 500, google: "Inter:wght@500;600" },
+        { name: "Libre Baskerville", italic: true, fallback: "Georgia, serif", use: "The gold accent word", sample: "Design it.", google: "Libre+Baskerville:ital@1" }
+      ],
+      colors: [
+        { name: "Gold", hex: "#E5B026" }, { name: "Off-white", hex: "#F3F1EA" }, { name: "Black", hex: "#151515" }
+      ]
+    },
+    caseStudy: {
+      // PROBLEM: the old design, as it stood in March 2025 before the redesign.
+      overview:  { text: [], images: [''] },
+      problem:   { text: [], images: [
+          { src: 'assets/images/lm-old-hero.webp', alt: "The old home page: a dark rounded panel with a 3D ring, LUMNOS in large white type below it, and Dream Big. We'll Design it. in the corner" },
+          { src: 'assets/images/lm-old-statement.webp', alt: "The old statement: DESIGN ISN'T JUST ABOUT LOOKS, IT'S ABOUT CREATING EXPERIENCES THAT RESONATE AND RESULTS THAT MATTER in white capitals on black" },
+          { src: 'assets/images/lm-old-services-intro.webp', alt: "The old services intro: CRAFTING BOLD DIGITAL EXPERIENCES in gold capitals, with a short paragraph on the right" },
+          { src: 'assets/images/lm-old-services-list.webp', alt: "The old services list: 01 Web Design & Development, 02 Branding & Identity, 03 UX/UI Design, with a 3D star beside them" },
+          { src: 'assets/images/lm-old-works-1.webp', alt: "The old RECENT WORKS section: the title in gold capitals above cream cards for the Genretrade and Nexus projects" },
+          { src: 'assets/images/lm-old-closing.webp', alt: "The old closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold beside a 3D diamond, with a paragraph about the team" },
+          { src: 'assets/images/lm-old-footer.webp', alt: "The old footer: LET'S ILLUMINATE YOUR IDEAS above contact and social links, and LET'S TALK in huge black type on cream" }
+        ] },
+      process:   { text: [], images: ['', '', ''] },
+      decisions: { text: [], images: ['', ''] },
+      design:    { text: [], images: ['', '', ''] },
+      learned:   { text: [], images: [''] }
+    }
+  },
   { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
     styleGuide: {
       fonts: [
@@ -168,35 +197,6 @@ export const PROJECTS = [
         ], images: [
           { src: 'assets/images/el-picker-old-new.webp', alt: "The modpack picker, old and new: the old one navy with tabs, a rounded screenshot, and a long paragraph; the new one off-white with a stacked list in Helina, a shorter description, and a sharp-edged stack of screenshots" }
         ] }
-    }
-  },
-  { title: "LUMNOS", role: "Landing page design", year: "", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A design studio site built on heavy condensed type and a single gold accent, with a scattered gallery of recent work that rewards scrolling.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
-    styleGuide: {
-      fonts: [
-        { name: "Montserrat", use: "Wordmarks and headings", weights: "500 to 800", sample: "LUMNOS", sampleWeight: 800, google: "Montserrat:wght@500;600;800" },
-        { name: "Inter", use: "Body text and labels", weights: "500 and 600", sample: "Creative, modern, and impactful design.", sampleWeight: 500, google: "Inter:wght@500;600" },
-        { name: "Libre Baskerville", italic: true, fallback: "Georgia, serif", use: "The gold accent word", sample: "Design it.", google: "Libre+Baskerville:ital@1" }
-      ],
-      colors: [
-        { name: "Gold", hex: "#E5B026" }, { name: "Off-white", hex: "#F3F1EA" }, { name: "Black", hex: "#151515" }
-      ]
-    },
-    caseStudy: {
-      // PROBLEM: the old design, as it stood in March 2025 before the redesign.
-      overview:  { text: [], images: [''] },
-      problem:   { text: [], images: [
-          { src: 'assets/images/lm-old-hero.webp', alt: "The old home page: a dark rounded panel with a 3D ring, LUMNOS in large white type below it, and Dream Big. We'll Design it. in the corner" },
-          { src: 'assets/images/lm-old-statement.webp', alt: "The old statement: DESIGN ISN'T JUST ABOUT LOOKS, IT'S ABOUT CREATING EXPERIENCES THAT RESONATE AND RESULTS THAT MATTER in white capitals on black" },
-          { src: 'assets/images/lm-old-services-intro.webp', alt: "The old services intro: CRAFTING BOLD DIGITAL EXPERIENCES in gold capitals, with a short paragraph on the right" },
-          { src: 'assets/images/lm-old-services-list.webp', alt: "The old services list: 01 Web Design & Development, 02 Branding & Identity, 03 UX/UI Design, with a 3D star beside them" },
-          { src: 'assets/images/lm-old-works-1.webp', alt: "The old RECENT WORKS section: the title in gold capitals above cream cards for the Genretrade and Nexus projects" },
-          { src: 'assets/images/lm-old-closing.webp', alt: "The old closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold beside a 3D diamond, with a paragraph about the team" },
-          { src: 'assets/images/lm-old-footer.webp', alt: "The old footer: LET'S ILLUMINATE YOUR IDEAS above contact and social links, and LET'S TALK in huge black type on cream" }
-        ] },
-      process:   { text: [], images: ['', '', ''] },
-      decisions: { text: [], images: ['', ''] },
-      design:    { text: [], images: ['', '', ''] },
-      learned:   { text: [], images: [''] }
     }
   },
   { title: "MAPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp',
