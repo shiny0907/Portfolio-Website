@@ -5,7 +5,9 @@
 // Each project's sections come from its `caseStudy` object in projects.js (keys match CASE_SECTIONS below):
 // paragraphs in `text`, picture slots in `images`. An empty slot shows an empty frame (with its alt text, as a note of
 // what goes there), empty text a placeholder;
-// OVERVIEW falls back to the project's description.
+// OVERVIEW falls back to the project's description. A picture opens the playground (playground.js): the section's
+// pictures scattered over a space to move round in. A section with more than STRIP_MAX pictures shows two on the
+// strip, then an EXPLORE ALL card standing for the rest.
 import { reduceMotion, nowSec, clamp, smoothstep } from './core.js';
 import { makeReveal, drawText, textWidth, fitTextCanvas, LABEL_COLOR, ACCENT } from './type.js';
 import { state, dive } from './state.js';
@@ -14,6 +16,8 @@ import { grid } from './grid/grid.js';
 import { cornerBand } from './grid/corners.js';
 import { PROJECTS } from './projects.js';
 import { pfEl, showProject } from './portfolio.js';
+import { IMAGE_SIZES } from './image-sizes.js';
+import { openPlayground, playgroundOpen, updatePlayground, shutPlayground } from './playground.js';
 
 const caseEl = document.getElementById('case');
 const bar = document.getElementById('caseBar');
@@ -118,9 +122,29 @@ function sectionOf(p, key) {
   return {
     text: text,
     images: images.map(function (im) {
-      return typeof im === 'string' ? { src: im, alt: '', ratio: 0 } : { src: im.src || '', alt: im.alt || '', ratio: +im.ratio || 0 };
+      const o = typeof im === 'string' ? { src: im, alt: '', ratio: 0 } : { src: im.src || '', alt: im.alt || '', ratio: +im.ratio || 0 };
+      const sz = IMAGE_SIZES[o.src];   // its own shape (tools/update-seo.mjs measures them)
+      o.nat = sz ? sz[0] / sz[1] : 0;
+      o.nw = sz ? sz[0] : 0;
+      return o;
     })
   };
+}
+// A section with more pictures than this shows the first two on the strip, then an EXPLORE ALL card for the rest;
+// every picture opens the playground (playground.js) on itself
+const STRIP_MAX = 3, STRIP_SHOWN = 2;
+// The card's little cloud: where its pictures sit (left, top, width, in % of the card), none touching
+const CLOUD = [[7, 9, 34], [46, 5, 26], [76, 16, 18], [22, 49, 24], [52, 38, 30]];
+const CLOUD_SPREAD = [['-6%', '-6%'], ['0', '-10%'], ['10%', '-4%'], ['-8%', '8%'], ['8%', '6%']];
+function realImages(sec) { return sec.images.filter(function (im) { return im.src; }); }
+function openFrom(btn) {
+  const m = /^(\d+),(-?\d+)$/.exec(btn.dataset.pg || '');
+  if (!m || built < 0) return;
+  const s = CASE_SECTIONS[+m[1]];
+  const items = realImages(sectionOf(PROJECTS[built], s[0])).map(function (im) {
+    return { src: im.src, alt: im.alt, ratio: im.nat || im.ratio, nw: im.nw };
+  });
+  openPlayground(s[1], items, +m[2]);
 }
 // The project's type and colors (styleGuide in projects.js), shown after KEY DECISIONS' words: each typeface set in
 // itself, each color as a swatch with its hex code
@@ -196,15 +220,32 @@ function lapHTML(k, copy) {
         : '<div class="case-soon"><span>COMING SOON</span><i></i><i></i><i></i></div>') +
       '</section>';
     if (s[0] === 'decisions' && p.styleGuide) html += styleHTML(p.styleGuide, copy);
-    sec.images.forEach(function (im) {
-      const r = im.ratio || RATIOS[n % RATIOS.length];
+    const real = realImages(sec), fold = real.length > STRIP_MAX;
+    (fold ? real.slice(0, STRIP_SHOWN) : sec.images).forEach(function (im) {
+      const r = im.ratio || im.nat || RATIOS[n % RATIOS.length];
       n++;
-      html += '<figure class="cs-item cs-img" data-kind="img" data-ratio="' + r + '"' + (im.ratio ? ' data-fixed' : '') + '>' +
+      const at = real.indexOf(im);
+      html += '<figure class="cs-item cs-img" data-kind="img" data-ratio="' + r + '"' + (im.ratio || im.nat ? ' data-fixed' : '') + '>' +
         (im.src
-          ? '<img src="' + esc(im.src) + '" alt="' + (copy ? '' : esc(im.alt)) + '" draggable="false" loading="lazy">'
+          ? '<img src="' + esc(im.src) + '" alt="' + (copy ? '' : esc(im.alt)) + '" draggable="false" loading="lazy">' +
+            '<button class="cs-open" type="button" data-pg="' + si + ',' + at + '" data-cursor="VIEW"' +
+              (copy ? ' tabindex="-1"' : ' aria-label="' + esc('See larger' + (im.alt ? ': ' + im.alt : '')) + '"') + '></button>'
           : '<span class="cs-ph">IMAGE ' + two(n) + (im.alt ? '<em>' + esc(im.alt) + '</em>' : '') + '</span>') +
         '</figure>';
     });
+    if (fold) {
+      n += real.length - STRIP_SHOWN;
+      html += '<figure class="cs-item cs-img cs-set" data-kind="img" data-ratio="' + 4 / 3 + '" data-fixed>' +
+        '<span class="cs-set-cloud" aria-hidden="true">' + real.slice(STRIP_SHOWN, STRIP_SHOWN + CLOUD.length).map(function (im, j) {
+          const c = CLOUD[j], sp = CLOUD_SPREAD[j];
+          return '<img src="' + esc(im.src) + '" alt="" draggable="false" loading="lazy" style="left:' + c[0] + '%;top:' + c[1] + '%;width:' + c[2] + '%;--sx:' + sp[0] + ';--sy:' + sp[1] + '">';
+        }).join('') + '</span>' +
+        '<span class="cs-set-k" aria-hidden="true"><b>' + real.length + '</b>PICTURES</span>' +
+        '<span class="cs-set-go" aria-hidden="true">EXPLORE ALL</span>' +
+        '<button class="cs-open" type="button" data-pg="' + si + ',-1" data-cursor="EXPLORE"' +
+          (copy ? ' tabindex="-1"' : ' aria-label="' + esc('Explore all ' + real.length + ' ' + s[1].toLowerCase() + ' pictures') + '"') + '></button>' +
+        '</figure>';
+    }
   });
   return html;
 }
@@ -409,7 +450,7 @@ function jumpTo(i) {
   delta -= Math.round(delta / L) * L;
   strip.target += delta;
 }
-function canScroll() { return dive.open && dive.dir === 0 && lay.L > 0; }
+function canScroll() { return dive.open && dive.dir === 0 && lay.L > 0 && !playgroundOpen(); }
 
 // Wheel and trackpad: either direction moves the strip (scrolling down or swiping left both go forward)
 caseEl.addEventListener('wheel', function (e) {
@@ -441,10 +482,30 @@ function endDrag(e) {
   const g = strip.drag;
   if (!g || (e && e.pointerId !== g.id)) return;
   strip.drag = null;
+  // A tap (not a drag) on a picture opens the playground on it. Found by position, as the copies on either side
+  // of the real lap are inert, so they never get the click themselves.
+  if (e && e.type === 'pointerup' && Math.hypot(e.clientX - g.x, e.clientY - g.y) <= 10) {
+    const btn = openAt(e.clientX, e.clientY);
+    if (btn) { strip.target = strip.pos; openFrom(btn); return; }
+  }
   if (performance.now() - g.at < 80) strip.target = strip.pos + clamp(g.v, -6, 6) * 280;
+}
+function openAt(x, y) {
+  const all = track.querySelectorAll('.cs-open');
+  for (let i = 0; i < all.length; i++) {
+    const r = all[i].getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return all[i];
+  }
+  return null;
 }
 view.addEventListener('pointerup', endDrag);
 view.addEventListener('pointercancel', endDrag);
+// From the keyboard (Enter or Space on a picture): pointer taps are handled above
+track.addEventListener('click', function (e) {
+  if (e.detail !== 0) return;
+  const btn = e.target.closest ? e.target.closest('.cs-open') : null;
+  if (btn && canScroll()) openFrom(btn);
+});
 window.addEventListener('keydown', function (e) {
   if (!canScroll() || e.altKey || e.ctrlKey || e.metaKey) return;
   const onControl = e.target && e.target.closest && e.target.closest('button, a, input, textarea');
@@ -569,5 +630,7 @@ export function updateCase(t) {
     if (lay.band !== c.top + ',' + c.bottom + ',' + c.statusRight) layout();   // the corner texts moved (or first drew)
     updateStrip(t);
   }
+  if (dive.open && dive.dir !== -1) updatePlayground();
+  else shutPlayground();   // the case study is closing (or closed) under it
   clearVeil();
 }

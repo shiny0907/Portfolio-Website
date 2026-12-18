@@ -1,6 +1,7 @@
 // Brings the SEO in line with js/projects.js: run `node tools/update-seo.mjs` after any change to the projects.
 // - index.html: the structured data's list of work (order, names, roles, years, descriptions, covers, live links)
 // - sitemap.xml: today's date, and every image worth finding (the photo, the link preview, each project's cover)
+// - js/image-sizes.js: each case study picture's width and height
 // llms.txt and the meta descriptions are prose: check them by hand.
 import fs from 'fs';
 import path from 'path';
@@ -54,3 +55,31 @@ rewrite('sitemap.xml', function () {
     '  </url>\n</urlset>\n';
 });
 console.log('SEO updated: ' + items.length + ' projects, ' + images.length + ' images');
+
+// js/image-sizes.js: every case study picture's size, so the strip and the playground know each one's shape before
+// it loads (and nothing jumps about as they arrive)
+function webpSize(file) {
+  const b = fs.readFileSync(file), t = b.toString('ascii', 12, 16);
+  if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+  if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+  return null;
+}
+const sizes = {};
+PROJECTS.forEach(function (p) {
+  Object.values(p.caseStudy || {}).forEach(function (sec) {
+    ((sec && sec.images) || []).forEach(function (im) {
+      const src = typeof im === 'string' ? im : im && im.src;
+      if (!src) return;
+      const full = path.join(root, src);
+      if (!fs.existsSync(full)) throw new Error('Missing image: ' + src);
+      const s = /\.webp$/i.test(src) ? webpSize(full) : null;
+      if (s) sizes[src] = s;
+    });
+  });
+});
+fs.writeFileSync(path.join(root, 'js/image-sizes.js'),
+  '// Made by tools/update-seo.mjs from the pictures in js/projects.js: [width, height] of each. Don\'t edit by hand.\n' +
+  'export const IMAGE_SIZES = {\n' + Object.keys(sizes).map(function (k) { return '  ' + JSON.stringify(k) + ': [' + sizes[k].join(', ') + ']'; }).join(',\n') + '\n};\n');
+console.log('Image sizes: ' + Object.keys(sizes).length + ' pictures');

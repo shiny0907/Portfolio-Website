@@ -286,6 +286,8 @@
 <link rel="modulepreload" href="js/trackpad.js">
 <link rel="modulepreload" href="js/contact.js">
 <link rel="modulepreload" href="js/case.js">
+<link rel="modulepreload" href="js/playground.js">
+<link rel="modulepreload" href="js/image-sizes.js">
 <link rel="modulepreload" href="js/projects.js">
 <link rel="modulepreload" href="js/loader.js">
 <link rel="modulepreload" href="js/cursor.js">
@@ -394,6 +396,22 @@
   </header>
   <div class="case-view" id="caseView"><div class="case-track" id="caseTrack"></div></div>
   <nav class="case-steps" id="caseSteps" aria-label="Case study sections"></nav>
+  <!-- The picture playground (js/playground.js): a section's pictures scattered over a space you move round -->
+  <div class="pg" id="playground" role="dialog" aria-modal="true" aria-label="Pictures" hidden>
+    <div class="pg-view"><div class="pg-world"></div></div>
+    <div class="pg-bar">
+      <button class="pf-case pg-back" type="button" data-nofire data-cursor="EXIT">BACK TO CASE STUDY</button>
+      <button class="pf-case pg-all" type="button" data-nofire data-cursor="ALL">SEE ALL</button>
+    </div>
+    <div class="pg-foot">
+      <div class="pg-line">
+        <button class="pg-arrow pg-prev" type="button" data-nofire data-cursor="PREV" aria-label="Previous picture">‹ PREV</button>
+        <p class="pg-kicker"></p>
+        <button class="pg-arrow pg-next" type="button" data-nofire data-cursor="NEXT" aria-label="Next picture">NEXT ›</button>
+      </div>
+      <p class="pg-cap" aria-live="polite"></p>
+    </div>
+  </div>
 </section>
 <canvas class="case-veil" id="caseVeil" aria-hidden="true"></canvas>
 
