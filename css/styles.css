@@ -420,6 +420,7 @@
   }
   .pg[hidden] { display: none; }
   .pg.is-in { opacity: 1; }
+  .pg { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .pg-view {
     position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab;
     /* (playground.js sets the four stops from where the bar and the caption are) */

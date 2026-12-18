@@ -23,7 +23,7 @@ const Z_MAX = 3;
 const pg = {
   open: false, title: '', items: [], figs: [], rects: [], box: null, focus: -1,
   cam: { x: 0, y: 0, z: 1 }, tgt: { x: 0, y: 0, z: 1 }, zMin: 0.3,
-  ptrs: new Map(), drag: null, pinch: null, moved: false, pushed: false, returnFocus: null, applied: '', vw: 0, vh: 0
+  ptrs: new Map(), drag: null, pinch: null, moved: false, press: null, pushed: false, returnFocus: null, applied: '', vw: 0, vh: 0
 };
 export function playgroundOpen() { return pg.open; }
 
@@ -299,6 +299,12 @@ viewEl.addEventListener('pointerdown', function (e) {
   pg.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pg.ptrs.size === 1) {
     pg.moved = false;
+    // Remember what the press began on: the click that follows belongs to it, even if the hand drifts a
+    // few pixels off a picture's edge before letting go (the browser would send that click to empty space)
+    const fig = e.target.closest ? e.target.closest('.pg-fig') : null;
+    pg.press = fig ? +fig.dataset.i : -1;
+    // Catch the view where it is: a glide still running from a throw would otherwise jump on the first move
+    pg.tgt = { x: pg.cam.x, y: pg.cam.y, z: pg.cam.z };
     pg.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, cam0: { x: pg.cam.x, y: pg.cam.y, z: pg.cam.z }, vx: 0, vy: 0, at: performance.now(), lx: e.clientX, ly: e.clientY };
   } else if (pg.ptrs.size === 2) {
     const p = Array.from(pg.ptrs.values());
@@ -363,16 +369,23 @@ window.addEventListener('pointercancel', release);
 // A click: a picture flies up large (or, already large, back into the cloud); empty space lets go of it
 root.addEventListener('click', function (e) {
   // (not the click that comes from the tap that opened it, landing on whatever is now under the finger)
+  const press = pg.press;
+  pg.press = null;
   if (!pg.open || pg.moved || performance.now() - pg.openedAt < 450) return;
-  const fig = e.target.closest ? e.target.closest('.pg-fig') : null;
-  if (fig) { const i = +fig.dataset.i; if (i === pg.focus) unfocus(); else setFocus(i); return; }
+  if (!viewEl.contains(e.target)) return; // the bar and the caption have their own buttons
+  // A mouse or touch click goes to whatever the press began on; a keyboard click to the focused picture
+  let i = -1;
+  if (e.detail > 0 && press !== null) i = press;
+  else { const fig = e.target.closest ? e.target.closest('.pg-fig') : null; if (fig) i = +fig.dataset.i; }
+  if (i >= 0) { if (i === pg.focus) unfocus(); else setFocus(i); return; }
   // Empty space: back to roaming from a large picture, otherwise back to the case study
-  if (e.target.closest && e.target.closest('.pg-view')) { if (pg.focus >= 0) unfocus(); else closePlayground(false); }
+  if (pg.focus >= 0) unfocus(); else closePlayground(false);
 });
 // Tabbing to a picture brings it into view (and nothing scrolls the playground itself)
 world.addEventListener('focusin', function (e) {
   const fig = e.target.closest ? e.target.closest('.pg-fig') : null;
-  if (!fig || pg.focus >= 0) return;
+  // (only from the keyboard: pressing a picture with the mouse focuses it too, and mustn't move the view)
+  if (!fig || pg.focus >= 0 || !fig.matches(':focus-visible')) return;
   const c = centreOf(+fig.dataset.i);
   pg.tgt = bounded({ x: c.x, y: c.y, z: Math.max(pg.tgt.z, 0.7) });
 });
