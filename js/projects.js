@@ -144,9 +144,17 @@ export const PROJECTS = [
       ]
     },
     caseStudy: {
-      // PROBLEM: the old design, as it stood in March 2025 before the redesign.
-      overview:  { text: [], images: [''] },
-      problem:   { text: [], images: [
+      // OVERVIEW and FINAL DESIGN: the live 2026 redesign. PROBLEM: the old design, as it stood in March 2025 before the redesign.
+      overview:  { text: [
+          "Lumnos is the website for a creative studio, built around the idea of light: the studio's work, services, and team, all in one place.",
+          "I started it with friends in 2024 as a project for fun, as Lead Designer. After a two-year break, I came back in 2026 and redesigned the whole site."
+        ], images: [
+          { src: 'assets/images/lm-final-home-hero.webp', alt: "The redesigned home page: a 3D studio room at night in a rounded frame, with LUMNOS in huge off-white capitals and Dream Big. We'll Design it. below" }
+        ] },
+      problem:   { text: [
+          "In 2024, none of us knew how to make 3D. I bought a pack of 3D shapes online, licensed for commercial use. It came with Blender and Figma files, but the shapes were red, not the color I wanted, and without 3D skills we couldn't change them.",
+          "The first version went live, but only as a side project, not a real studio site. With 3D that clashed with the rest of the design, it never felt finished, and we put it down for two years."
+        ], images: [
           { src: 'assets/images/lm-old-hero.webp', alt: "The old home page: a dark rounded panel with a 3D ring, LUMNOS in large white type below it, and Dream Big. We'll Design it. in the corner" },
           { src: 'assets/images/lm-old-statement.webp', alt: "The old statement: DESIGN ISN'T JUST ABOUT LOOKS, IT'S ABOUT CREATING EXPERIENCES THAT RESONATE AND RESULTS THAT MATTER in white capitals on black" },
           { src: 'assets/images/lm-old-services-intro.webp', alt: "The old services intro: CRAFTING BOLD DIGITAL EXPERIENCES in gold capitals, with a short paragraph on the right" },
@@ -157,7 +165,10 @@ export const PROJECTS = [
         ] },
       // PROCESS: concepts explored for the redesign, furthest from the final design first, then the first full
       // Figma design (lm-v1-*: home page section by section, the Work and About pages, the phone layout).
-      process:   { text: [], images: [
+      process:   { text: [
+          "Two years later, real 3D on a website was finally within reach, so I reopened the project. I started with a few mock-ups. The typefaces weren't right yet, but the footer was already set, and it barely changed in the final site.",
+          "From there I went section by section: making the 3D shapes my own, updating the typefaces, and fully redesigning the sections that no longer matched how I design now."
+        ], images: [
           { src: 'assets/images/lm-concept-serif-page.webp', alt: "A full-page concept: LUMNOS in a large serif, a strip of project thumbnails, the studio statement, OUR SERVICES and RECENT WORKS lists, and LET'S TALK in a huge serif footer" },
           { src: 'assets/images/lm-concept-serif-hero.webp', alt: "A concept home page: LUMNOS in a huge white serif across the top, with ABOUT, WORK and CONTACT below it and three project screenshots in a row" },
           { src: 'assets/images/lm-concept-grid.webp', alt: "A concept home page on a thin line grid: LUMNOS in bold sans capitals at the bottom left with a short intro above it, and Dream Big. We'll Design It. in white and gold on the right" },
@@ -176,9 +187,20 @@ export const PROJECTS = [
           { src: 'assets/images/lm-v1-mobile-end.webp', alt: "The phone layout of the closing section with the 3D diamond, then the off-white footer with LET'S TALK" },
           { src: 'assets/images/lm-v1-mobile-menu.webp', alt: "The phone menu: HOME, ABOUT, WORK and CONTACTS in large capitals, with round gold Behance, Discord and X buttons at the bottom" }
         ] },
-      decisions: { text: [], images: ['', ''] },
+      decisions: { text: [
+          "Gold for light. Lumnos comes from luminous, so a single gold accent does the glowing against black and off-white.",
+          "A window into the studio. The hero went from a single shape to a 3D room you look into, lit by a desk lamp, so the first thing visitors see is the studio itself.",
+          "Shapes that move. Now that the 3D is real, a gold star turns as you scroll through the services and points to each one in turn.",
+          "Videos instead of screenshots. Each project in Recent Works plays a recording of its site being scrolled, so the work feels alive instead of static."
+        ], images: [
+          { src: 'assets/images/lm-final-home-services.webp', alt: "The services section: half of a gold-edged 3D star pointing to 01 UI / UX Design, with a 01 / 05 counter" },
+          { src: 'assets/images/lm-final-home-works.webp', alt: "RECENT WORKS in huge gold capitals above cream cards for Mindset2Learn and Loren Pierce, each playing a recording of its site" }
+        ] },
       // FINAL DESIGN: the live site, December 2026: the home page section by section, About, Work and Contact, then the phone layout
-      design:    { text: [], images: [
+      design:    { text: [
+          "The live site has four pages: Home, About, Work, and Contact. The home page opens on the 3D studio, then a statement you light up with a gold glow that follows your cursor (on phones, the words light up as you scroll), the five services around the turning star, Recent Works, and a closing section with a 3D diamond.",
+          "Every page ends on the same footer, Let's illuminate your ideas and LET'S TALK, revealed as the last section's corners round off."
+        ], images: [
           { src: 'assets/images/lm-final-home-hero.webp', alt: "The live home page: a 3D studio room at night in a rounded frame, lit by a desk lamp and a spotlight on a poster that reads YOUR BRAND, IN THE LIGHT, with LUMNOS in huge off-white capitals and Dream Big. We'll Design it. below" },
           { src: 'assets/images/lm-final-home-statement.webp', alt: "The studio statement in faint capitals on black, with the gold cursor grown into a disc that lights up the words under it" },
           { src: 'assets/images/lm-final-home-services.webp', alt: "Crafting bold digital experiences: half of a gold-edged 3D star on the left, a gold line pointing to 01 UI / UX Design with its tags, and a 01 / 05 counter" },
@@ -202,7 +224,13 @@ export const PROJECTS = [
           { src: 'assets/images/lm-final-phone-about.webp', alt: "The About page on a phone: ABOUT and the manifesto, stacked" },
           { src: 'assets/images/lm-final-phone-contact.webp', alt: "The Contact page on a phone: the brief to fill in, with the tags wrapping onto more lines" }
         ] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [
+          "New tools changed what I can design. 3D shapes, and even whole 3D rooms, were out of reach in 2024. Now I can bring them to life, so ideas don't have to stay in the drawer.",
+          "It was also my first time putting live recordings of my other websites into a portfolio, and I pushed past safe choices, like the star that turns as you scroll.",
+          "Next time, I'll make sure I can change every piece of a design myself, so one asset I can't edit never holds the whole project back."
+        ], images: [
+          { src: 'assets/images/lm-final-home-closing.webp', alt: "The closing section: Designing brilliance, illuminating brands. beside a black 3D diamond with gold edges" }
+        ] }
     }
   },
   { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
