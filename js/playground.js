@@ -1,8 +1,8 @@
 // The picture playground: a case study section's pictures scattered over a space you move round in any direction.
-// Drag (mouse or finger), scroll or swipe the trackpad to look around; pinch, Ctrl + scroll or + and - to zoom.
-// Clicking a picture flies to it and makes it large (a full page shows at a readable width from its top: keep
-// moving down to read it); the arrows go to the one before or after. SEE ALL zooms out over the whole set.
-// Escape, BACK TO CASE STUDY or the browser's back button closes it.
+// Drag (mouse or finger) to look around; scroll, pinch or + and - to zoom. Clicking a picture flies to it and
+// makes it large (a full page shows at a readable width from its top: scroll to read it to the end); the arrows go
+// to the one before or after. SEE ALL zooms out over the whole set. Clicking empty space, Escape, BACK TO CASE
+// STUDY or the browser's back button closes it (from a large picture, the first of those goes back to roaming).
 // case.js opens it (openPlayground) from a picture on the strip, or from a section's EXPLORE ALL card.
 import { reduceMotion, clamp } from './core.js';
 import { cornerBand } from './grid/corners.js';
@@ -225,7 +225,7 @@ function showCaption() {
   kickerEl.innerHTML = esc(pg.title) + '<b>' + (i >= 0 ? two(i + 1) + ' / ' + two(n) : n + ' PICTURES') + '</b>';
   capEl.textContent = i >= 0 ? (pg.items[i].alt || '')
     : touch ? 'Drag to look around, pinch to zoom, tap a picture to see it large.'
-      : 'Drag or scroll to look around. Click a picture to see it large.';
+      : 'Drag to look around, scroll to zoom. Click a picture to see it large.';
 }
 
 // ---- Moving round ----
@@ -273,7 +273,15 @@ viewEl.addEventListener('wheel', function (e) {
   let dx = e.deltaX * scale, dy = e.deltaY * scale;
   if (e.ctrlKey) { zoomAt(Math.exp(-dy * 0.01), e.clientX, e.clientY, false); return; }   // pinch on a trackpad
   if (e.shiftKey && !dx) { dx = dy; dy = 0; }
-  pg.tgt = bounded({ x: pg.tgt.x + dx / pg.tgt.z, y: pg.tgt.y + dy / pg.tgt.z, z: pg.tgt.z });
+  // A large picture taller than the screen scrolls, to read it; anywhere else scrolling zooms round the pointer
+  // (a sideways swipe still moves sideways)
+  const o = pg.focus >= 0 ? pg.rects[pg.focus] : null;
+  const reading = o && o.h * pg.tgt.z > area().h + 1;
+  if (reading || Math.abs(dx) > Math.abs(dy)) {
+    pg.tgt = bounded({ x: pg.tgt.x + dx / pg.tgt.z, y: pg.tgt.y + (reading ? dy : 0) / pg.tgt.z, z: pg.tgt.z });
+    return;
+  }
+  zoomAt(Math.exp(-clamp(dy, -200, 200) * 0.0016), e.clientX, e.clientY, false);
 }, { passive: false });
 
 // Dragging (one pointer) and pinching (two). The listeners for the rest of a drag go on the window, so a press
@@ -350,7 +358,8 @@ root.addEventListener('click', function (e) {
   if (!pg.open || pg.moved || performance.now() - pg.openedAt < 450) return;
   const fig = e.target.closest ? e.target.closest('.pg-fig') : null;
   if (fig) { const i = +fig.dataset.i; if (i === pg.focus) unfocus(); else setFocus(i); return; }
-  if (e.target.closest && e.target.closest('.pg-view') && pg.focus >= 0) unfocus();
+  // Empty space: back to roaming from a large picture, otherwise back to the case study
+  if (e.target.closest && e.target.closest('.pg-view')) { if (pg.focus >= 0) unfocus(); else closePlayground(false); }
 });
 // Tabbing to a picture brings it into view (and nothing scrolls the playground itself)
 world.addEventListener('focusin', function (e) {
