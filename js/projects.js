@@ -137,7 +137,13 @@ export const PROJECTS = [
           { src: 'assets/images/lm-old-closing.webp', alt: "The old closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold beside a 3D diamond, with a paragraph about the team" },
           { src: 'assets/images/lm-old-footer.webp', alt: "The old footer: LET'S ILLUMINATE YOUR IDEAS above contact and social links, and LET'S TALK in huge black type on cream" }
         ] },
-      process:   { text: [], images: ['', '', ''] },
+      // PROCESS: concepts explored for the redesign, furthest from the final design first.
+      process:   { text: [], images: [
+          { src: 'assets/images/lm-concept-serif-page.webp', alt: "A full-page concept: LUMNOS in a large serif, a strip of project thumbnails, the studio statement, OUR SERVICES and RECENT WORKS lists, and LET'S TALK in a huge serif footer" },
+          { src: 'assets/images/lm-concept-serif-hero.webp', alt: "A concept home page: LUMNOS in a huge white serif across the top, with ABOUT, WORK and CONTACT below it and three project screenshots in a row" },
+          { src: 'assets/images/lm-concept-grid.webp', alt: "A concept home page on a thin line grid: LUMNOS in bold sans capitals at the bottom left with a short intro above it, and Dream Big. We'll Design It. in white and gold on the right" },
+          { src: 'assets/images/lm-concept-gallery.webp', alt: "A concept close to the final design: LUMNOS in bold sans capitals, Dream Big. We'll Design it. on the right, and a row of project screenshots with the centre one, Indesign, enlarged" }
+        ] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
       learned:   { text: [], images: [''] }
