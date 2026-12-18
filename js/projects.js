@@ -95,7 +95,7 @@ export const PROJECTS = [
       }
     }
   },
-  { title: "LOREN PIERCE", role: "Landing page design", year: "", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
+  { title: "LOREN PIERCE", role: "Designer", year: "2026", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
     styleGuide: {
       fonts: [
         { name: "Bricolage Grotesque", use: "The name and headings", weights: "600 and 800", sample: "LOREN PIERCE*", sampleWeight: 800, sampleWidth: "80%", google: "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800" },
