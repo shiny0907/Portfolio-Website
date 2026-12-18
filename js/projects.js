@@ -218,10 +218,12 @@ export const PROJECTS = [
           { src: 'assets/images/lm-final-phone-hero.webp', alt: "The home page on a phone: the 3D studio room in a tall rounded frame, LUMNOS, Dream Big. We'll Design it. and the intro" },
           { src: 'assets/images/lm-final-phone-statement.webp', alt: "The statement on a phone, where there is no cursor: the words light up one by one as the page scrolls" },
           { src: 'assets/images/lm-final-phone-services.webp', alt: "The services on a phone: the gold 3D star at the left edge and 01 UI / UX Design beside it" },
-          { src: 'assets/images/lm-final-phone-works.webp', alt: "RECENT WORKS on a phone, with the Mindset2Learn and Loren Pierce cards" },
+          { src: 'assets/images/lm-final-phone-works.webp', alt: "RECENT WORKS on a phone, with one card per row, starting with Mindset2Learn" },
+          { src: 'assets/images/lm-final-phone-works-more.webp', alt: "Further down RECENT WORKS on a phone: the Loren Pierce and Mark's Modpacks cards on alternating sides, each playing a recording of its site" },
           { src: 'assets/images/lm-final-phone-closing.webp', alt: "The closing section on a phone, with the 3D diamond" },
           { src: 'assets/images/lm-final-phone-footer.webp', alt: "The footer on a phone: Let's illuminate your ideas, contacts and socials, and LET'S TALK" },
           { src: 'assets/images/lm-final-phone-about.webp', alt: "The About page on a phone: ABOUT and the manifesto, stacked" },
+          { src: 'assets/images/lm-final-phone-work.webp', alt: "The Work page on a phone: WORK, then each project's name above its cover, starting with Mindset2Learn and Loren Pierce" },
           { src: 'assets/images/lm-final-phone-contact.webp', alt: "The Contact page on a phone: the brief to fill in, with the tags wrapping onto more lines" }
         ] },
       learned:   { text: [
