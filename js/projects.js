@@ -94,7 +94,7 @@ export const PROJECTS = [
       }
     }
   },
-  { title: "JOE MCDAVID", role: "Landing page design", year: "", desc: "A portfolio for a landscape and travel photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-joe-mcdavid.webp',
+  { title: "LOREN PIERCE", role: "Landing page design", year: "", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },

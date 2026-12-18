@@ -11,7 +11,7 @@ const { PROJECTS } = await import(pathToFileURL(path.join(root, 'js/projects.js'
 const SITE = 'https://shiningyu.com/';
 // How each project's name is written in running text (projects.js keeps them in capitals for the canvas type)
 const NAMES = {
-  'MINDSET2LEARN': 'Mindset2Learn', 'JOE MCDAVID': 'Joe McDavid', 'LUMNOS': 'Lumnos', 'MARK’S MODPACKS': "Mark's Modpacks",
+  'MINDSET2LEARN': 'Mindset2Learn', 'LOREN PIERCE': 'Loren Pierce', 'LUMNOS': 'Lumnos', 'MARK’S MODPACKS': "Mark's Modpacks",
   'MAPALO': 'Mapalo', 'GENRETRADE': 'GenreTrade', 'INDESIGN': 'Indesign', 'ACURA': 'Acura', 'JOSHUA EDWARDS': 'Joshua Edwards',
   'COLLISEAM': 'Colliseam'
 };
