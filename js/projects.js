@@ -362,7 +362,17 @@ export const PROJECTS = [
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
-      process:   { text: [], images: ['', '', ''] },
+      // PROCESS: the original Figma design of the home page, whole and then section by section
+      process:   { text: [], images: [
+          { src: 'assets/images/ac-v1-home.webp', alt: "The original Figma design of the whole Acura home page, from the search hero down to the footer" },
+          { src: 'assets/images/ac-v1-hero.webp', alt: "The hero: Find Your Dream Dutch Home. over a photo of a brick Dutch house, with a search bar for what you're looking for, type, price and location, and an orange Search button" },
+          { src: 'assets/images/ac-v1-listings.webp', alt: "HANDPICKED listings with arrows and a progress bar, cards showing a photo, price, address and size, then Family Homes, Townhouses and Apartments, each with a View More button" },
+          { src: 'assets/images/ac-v1-how-it-works.webp', alt: "HOW IT WORKS on black: Search Properties, Contact Our Agents and Schedule Viewing, each with an orange icon" },
+          { src: 'assets/images/ac-v1-about.webp', alt: "ABOUT US: the mission, to connect people with homes that reflect the architectural heritage of the Netherlands, over a large photo of brick townhouses with Get to know us." },
+          { src: 'assets/images/ac-v1-faq.webp', alt: "FAQs: five questions in an open-and-close list, the first open, with orange plus and close buttons" },
+          { src: 'assets/images/ac-v1-discover.webp', alt: "DISCOVER YOUR HOME on black: a grid of six categories, Beach Homes, Holiday Homes, Waterfront, Penthouses, Desert Retreats and Investments, and an Explore Catalogue button" },
+          { src: 'assets/images/ac-v1-contact.webp', alt: "CONTACT US: a photo of a thatched house reflected in water beside a form for name, phone, email and a description, then the footer with the Acura logo and link columns" }
+        ] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
       learned:   { text: [], images: [''] }

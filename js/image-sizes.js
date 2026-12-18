@@ -120,5 +120,13 @@ export const IMAGE_SIZES = {
   "assets/images/el-new-team.webp": [2160, 1350],
   "assets/images/el-new-stay-epic.webp": [2160, 1350],
   "assets/images/el-new-footer.webp": [2160, 1350],
-  "assets/images/el-picker-old-new.webp": [2000, 738]
+  "assets/images/el-picker-old-new.webp": [2000, 738],
+  "assets/images/ac-v1-home.webp": [1280, 6091],
+  "assets/images/ac-v1-hero.webp": [1280, 733],
+  "assets/images/ac-v1-listings.webp": [1280, 964],
+  "assets/images/ac-v1-how-it-works.webp": [1280, 391],
+  "assets/images/ac-v1-about.webp": [1280, 819],
+  "assets/images/ac-v1-faq.webp": [1280, 844],
+  "assets/images/ac-v1-discover.webp": [1280, 1244],
+  "assets/images/ac-v1-contact.webp": [1280, 1096]
 };
