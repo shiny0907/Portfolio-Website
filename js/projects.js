@@ -74,13 +74,31 @@ export const PROJECTS = [
       },
       design: {
         text: [
-          "The final site has Home, Tutoring, How It Works, About Us, and Careers pages. It uses real photos of tutors working with students, and every page has a \"Get Started\" button that leads to the free assessment form. The Careers page also collects tutor applications, which helps with hiring.",
+          "The final site has 14 pages: Home; Tutoring, with a page for each stage of school (Pre-K to 5, 6 to 8, 9 to 12, and college) plus Learning Support, SOL Prep, and Foreign Languages; How It Works; About Us; a booking page; and Careers, with a tutor application. It uses real photos of tutors working with students, and every page has a \"Get Started\" button that leads to the free assessment form. The Careers page also collects tutor applications, which helps with hiring.",
           "The company now owns and controls its own site, and I can update it any time."
         ],
+        // Every page of the live site, whole, as of December 2026: desktop in the menu's order, then the phone layout
         images: [
-          { src: 'assets/images/m2l-tutoring-page.webp', alt: "The Tutoring page on desktop, listing math, reading, writing, test prep, and learning support" },
-          { src: 'assets/images/m2l-mobile-home.webp', alt: "The homepage on a phone" },
-          { src: 'assets/images/m2l-about-page.webp', alt: "The About Us page: Our team of dedicated educators is committed to helping every student become a confident, independent learner" }
+          { src: 'assets/images/m2l-page-home.webp', alt: "The whole homepage on desktop: the hero, support for every stage of school, SOL prep, the approach, testimonials, questions, and the free assessment form" },
+          { src: 'assets/images/m2l-page-tutoring.webp', alt: "The Tutoring page: every subject in an open-and-close list, the stages of school, SOL prep, and a Get Started call to action" },
+          { src: 'assets/images/m2l-page-grades-k5.webp', alt: "The grades Pre-K to 5 page, Building strong foundations: common struggles, a box of skills to grab and toss, how we teach, and links to the other levels" },
+          { src: 'assets/images/m2l-page-grades-6-8.webp', alt: "The grades 6 to 8 page, Keeping up as school gets harder, laid out like the other grade pages" },
+          { src: 'assets/images/m2l-page-grades-9-12.webp', alt: "The grades 9 to 12 page, Getting ready for what comes next, laid out like the other grade pages" },
+          { src: 'assets/images/m2l-page-college.webp', alt: "The college page, Staying on track in college, laid out like the grade pages" },
+          { src: 'assets/images/m2l-page-learning-support.webp', alt: "The Learning Support page, Support for how your child learns, for students with ADHD, dyslexia, and other learning differences" },
+          { src: 'assets/images/m2l-page-sol-prep.webp', alt: "The SOL Prep page, Walk into SOL season ready: why SOLs feel so stressful, the skills covered, and how the prep starts early" },
+          { src: 'assets/images/m2l-page-foreign-languages.webp', alt: "The Foreign Languages page, Speaking a new language with confidence: common struggles, vocabulary, grammar and conversation, and practice that sticks" },
+          { src: 'assets/images/m2l-page-how-it-works.webp', alt: "The How It Works page, From first call to real progress: pre-screening, a plan built for your child, sessions and progress, where lessons happen, and questions" },
+          { src: 'assets/images/m2l-page-about.webp', alt: "The About Us page: the mission in large type, the founder, what sets the company apart, and the team behind every session" },
+          { src: 'assets/images/m2l-page-book.webp', alt: "The booking page: the free assessment form, Ready to see what your child can do?" },
+          { src: 'assets/images/m2l-page-careers.webp', alt: "The Careers page, Find your place on our team, with the part-time tutor opening" },
+          { src: 'assets/images/m2l-page-apply-tutor.webp', alt: "The Part-Time Tutor application: the role, what we look for, and the form with subjects, availability, and a resume upload" },
+          { src: 'assets/images/m2l-phone-home.webp', alt: "The whole homepage on a phone, every section stacked in one column" },
+          { src: 'assets/images/m2l-phone-tutoring.webp', alt: "The Tutoring page on a phone" },
+          { src: 'assets/images/m2l-phone-grades-k5.webp', alt: "The grades Pre-K to 5 page on a phone, with the box of skills" },
+          { src: 'assets/images/m2l-phone-how-it-works.webp', alt: "The How It Works page on a phone" },
+          { src: 'assets/images/m2l-phone-about.webp', alt: "The About Us page on a phone" },
+          { src: 'assets/images/m2l-phone-book.webp', alt: "The free assessment form on a phone" }
         ]
       },
       learned: {

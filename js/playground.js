@@ -39,7 +39,8 @@ export function openPlayground(title, items, start) {
   pg.returnFocus = document.activeElement;
   world.innerHTML = items.map(function (it, i) {
     return '<button class="pg-fig" type="button" data-i="' + i + '" data-cursor="VIEW" aria-label="' + esc(it.alt || 'Picture ' + (i + 1)) + '">' +
-      '<img src="' + esc(it.src) + '" alt="" draggable="false" decoding="async"></button>';
+      // (loaded as you come near them: a section can hold many full-page shots)
+      '<img src="' + esc(it.src) + '" alt="" draggable="false" decoding="async"' + (i === start ? '' : ' loading="lazy"') + '></button>';
   }).join('');
   pg.figs = Array.prototype.slice.call(world.children);
   pg.figs.forEach(function (f, i) {
@@ -116,8 +117,9 @@ function placeControls() {
   pg.vw = vw; pg.vh = vh;
 }
 // Scatter the pictures round the first one, each as near the middle as it fits without touching another, the
-// cloud as wide as the screen is. Sizes: a square picture is U across; a full page or a phone screen (tall) is
-// narrower, at its whole height.
+// cloud as wide as the screen is. Sizes: a square picture is U across. A tall one (a whole page) is narrower, and
+// shows only its top in the cloud, shaped like a screen (a phone's for a phone page): opened large, it unrolls to its
+// whole length to read.
 function layout() {
   placeControls();
   const a = area(), narrow = a.vw < 700;
@@ -134,11 +136,11 @@ function layout() {
     return false;
   };
   pg.items.forEach(function (it) {
-    const r = it.ratio || 4 / 3;
-    let w, h;
-    if (r < 0.7) { w = U * (r < 0.5 ? 0.62 : 0.78); h = w / r; }
-    else { w = U * Math.sqrt(r); h = w / r; if (w > U * 2.1) { w = U * 2.1; h = w / r; } }
-    w = Math.round(w); h = Math.round(h);
+    const r = it.ratio || 4 / 3, phone = r < 0.7 && (it.nw || 9999) <= 800;
+    let w, h, full;
+    if (r < 0.7) { w = U * (phone ? 0.46 : 0.8); h = w / Math.max(r, phone ? 0.46 : 0.62); full = w / r; }
+    else { w = U * Math.sqrt(r); h = w / r; if (w > U * 2.1) { w = U * 2.1; h = w / r; } full = h; }
+    w = Math.round(w); h = Math.round(h); full = Math.round(full);
     let at = null;
     if (!rects.length) at = { x: -w / 2, y: -h / 2 };
     for (let rad = U * 0.4; !at && rad < U * 60; rad += U * 0.1) {
@@ -151,14 +153,14 @@ function layout() {
       }
       if (ok.length) at = ok[Math.floor(rand() * ok.length)];
     }
-    rects.push({ x: Math.round(at.x), y: Math.round(at.y), w: w, h: h });
+    rects.push({ x: Math.round(at.x), y: Math.round(at.y), w: w, h: h, full: full });
   });
   pg.rects = rects;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   rects.forEach(function (o, i) {
     x0 = Math.min(x0, o.x); y0 = Math.min(y0, o.y); x1 = Math.max(x1, o.x + o.w); y1 = Math.max(y1, o.y + o.h);
     const s = pg.figs[i].style;
-    s.left = o.x + 'px'; s.top = o.y + 'px'; s.width = o.w + 'px'; s.height = o.h + 'px';
+    s.left = o.x + 'px'; s.top = o.y + 'px'; s.width = o.w + 'px'; s.height = (i === pg.focus ? o.full : o.h) + 'px';
   });
   pg.box = { x0: x0, y0: y0, x1: x1, y1: y1 };
   pg.zMin = Math.min(1, fitAll().z) * 0.85;
@@ -175,6 +177,8 @@ function relayout() {
 new ResizeObserver(function () { if (pg.open && (root.clientWidth !== pg.vw || root.clientHeight !== pg.vh)) relayout(); }).observe(root);
 
 function centreOf(i) { const o = pg.rects[i]; return { x: o.x + o.w / 2, y: o.y + o.h / 2 }; }
+// Picture i at its whole length (as it is when opened large)
+function wholeOf(i) { const o = pg.rects[i]; return { x: o.x, y: o.y, w: o.w, h: o.full }; }
 function nearest() {
   let best = -1, bd = Infinity;
   pg.rects.forEach(function (o, i) { const c = centreOf(i), d = Math.hypot(c.x - pg.cam.x, c.y - pg.cam.y); if (d < bd) { bd = d; best = i; } });
@@ -182,7 +186,7 @@ function nearest() {
 }
 // The camera that shows picture i large: the whole of it if it fits; a tall one at a readable width, from its top
 function frameOf(i) {
-  const o = pg.rects[i], a = area(), c = centreOf(i);
+  const o = wholeOf(i), a = area(), c = { x: o.x + o.w / 2, y: o.y + o.h / 2 };
   const res = (pg.items[i].nw || 1440) / o.w * 1.25;   // no further than its pixels allow (with a little to spare)
   const tall = o.h / o.w > 1.45;
   let z;
@@ -202,7 +206,11 @@ function fitAll() {
 // ---- Looking at one picture ----
 function setFocus(i, stay) {
   pg.focus = i;
-  pg.figs.forEach(function (f, k) { f.classList.toggle('is-on', k === i); });
+  pg.figs.forEach(function (f, k) {
+    f.classList.toggle('is-on', k === i);
+    const o = pg.rects[k];
+    if (o) f.style.height = (k === i ? o.full : o.h) + 'px';   // the one opened large unrolls; the rest roll back up
+  });
   root.classList.toggle('is-focus', i >= 0);
   if (i >= 0 && !stay) pg.tgt = frameOf(i);
   showCaption();
@@ -235,7 +243,7 @@ function toScreen(a) { return { cx: a.vw / 2, cy: a.cy }; }
 function limits(z) {
   const b = pg.box;
   if (pg.focus < 0) return { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
-  const o = pg.rects[pg.focus], a = area(), c = centreOf(pg.focus);
+  const o = wholeOf(pg.focus), a = area(), c = { x: o.x + o.w / 2, y: o.y + o.h / 2 };
   const hw = a.w / 2 / z, hh = a.h / 2 / z, pad = 8 / z;
   const xs = o.w * z > a.w ? [o.x + hw - pad, o.x + o.w - hw + pad] : [c.x, c.x];
   const ys = o.h * z > a.h ? [o.y + hh - pad, o.y + o.h - hh + pad] : [c.y, c.y];
@@ -275,7 +283,7 @@ viewEl.addEventListener('wheel', function (e) {
   if (e.shiftKey && !dx) { dx = dy; dy = 0; }
   // A large picture taller than the screen scrolls, to read it; anywhere else scrolling zooms round the pointer
   // (a sideways swipe still moves sideways)
-  const o = pg.focus >= 0 ? pg.rects[pg.focus] : null;
+  const o = pg.focus >= 0 ? wholeOf(pg.focus) : null;
   const reading = o && o.h * pg.tgt.z > area().h + 1;
   if (reading || Math.abs(dx) > Math.abs(dy)) {
     pg.tgt = bounded({ x: pg.tgt.x + dx / pg.tgt.z, y: pg.tgt.y + (reading ? dy : 0) / pg.tgt.z, z: pg.tgt.z });
