@@ -31,6 +31,8 @@ export const IMAGE_SIZES = {
   "assets/images/m2l-phone-about.webp": [585, 7349],
   "assets/images/m2l-phone-book.webp": [585, 3503],
   "assets/images/m2l-google-sitelinks.webp": [714, 601],
+  "assets/images/lp-idea-service-photo-left.webp": [1280, 606],
+  "assets/images/lp-idea-service-list.webp": [1280, 602],
   "assets/images/lp-final-home-hero.webp": [1280, 800],
   "assets/images/lp-final-home-what-i-shoot.webp": [1280, 800],
   "assets/images/lp-final-home-how-i-work.webp": [1280, 800],

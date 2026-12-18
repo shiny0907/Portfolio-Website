@@ -126,7 +126,11 @@ export const PROJECTS = [
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
-      process:   { text: [], images: ['', '', ''] },
+      // PROCESS: two earlier ideas for a Services page section, before the final design
+      process:   { text: [], images: [
+          { src: 'assets/images/lp-idea-service-photo-left.webp', alt: "An earlier idea for a service: 01 TRAVEL & LOCATION in huge condensed capitals, a large photo of Prague Castle on the left, and on the right Quote on request, a short description, a What's included list and a Get in Touch for a Quote button" },
+          { src: 'assets/images/lp-idea-service-list.webp', alt: "Another earlier idea: the four services stacked in a list on the left with TRAVEL & LOCATION picked out in black and the others in gray, and its details, a 01 / 04 counter, the button and the Prague photo on the right" }
+        ] },
       decisions: { text: [], images: ['', ''] },
       // FINAL DESIGN: the live site, December 2026: Home section by section, Work, Services, then the phone layout
       design:    { text: [], images: [
