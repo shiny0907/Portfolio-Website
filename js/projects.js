@@ -137,30 +137,29 @@ export const PROJECTS = [
           { src: 'assets/images/lm-old-closing.webp', alt: "The old closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold beside a 3D diamond, with a paragraph about the team" },
           { src: 'assets/images/lm-old-footer.webp', alt: "The old footer: LET'S ILLUMINATE YOUR IDEAS above contact and social links, and LET'S TALK in huge black type on cream" }
         ] },
-      // PROCESS: concepts explored for the redesign, furthest from the final design first.
+      // PROCESS: concepts explored for the redesign, furthest from the final design first, then the first full
+      // Figma design (lm-v1-*: home page section by section, the Work and About pages, the phone layout).
       process:   { text: [], images: [
           { src: 'assets/images/lm-concept-serif-page.webp', alt: "A full-page concept: LUMNOS in a large serif, a strip of project thumbnails, the studio statement, OUR SERVICES and RECENT WORKS lists, and LET'S TALK in a huge serif footer" },
           { src: 'assets/images/lm-concept-serif-hero.webp', alt: "A concept home page: LUMNOS in a huge white serif across the top, with ABOUT, WORK and CONTACT below it and three project screenshots in a row" },
           { src: 'assets/images/lm-concept-grid.webp', alt: "A concept home page on a thin line grid: LUMNOS in bold sans capitals at the bottom left with a short intro above it, and Dream Big. We'll Design It. in white and gold on the right" },
-          { src: 'assets/images/lm-concept-gallery.webp', alt: "A concept close to the final design: LUMNOS in bold sans capitals, Dream Big. We'll Design it. on the right, and a row of project screenshots with the centre one, Indesign, enlarged" }
+          { src: 'assets/images/lm-concept-gallery.webp', alt: "A concept close to the final design: LUMNOS in bold sans capitals, Dream Big. We'll Design it. on the right, and a row of project screenshots with the centre one, Indesign, enlarged" },
+          { src: 'assets/images/lm-v1-home-hero.webp', alt: "The first full design's home page: LUMNOS in huge bold capitals on a thin line grid, a short intro above it, and Dream Big. We'll Design It. in white and gold on the right" },
+          { src: 'assets/images/lm-v1-home-statement.webp', alt: "The studio statement, DESIGN ISN'T JUST ABOUT LOOKS, IT'S ABOUT CREATING EXPERIENCES THAT RESONATE, lighting up word by word as the page scrolls, ending on TOGETHER in italic serif" },
+          { src: 'assets/images/lm-v1-home-services.webp', alt: "The services section: CRAFTING BOLD DIGITAL EXPERIENCES in gold capitals, then Web Design & Development, Branding & Identity and UX/UI Design, each numbered in gold italic serif" },
+          { src: 'assets/images/lm-v1-home-works.webp', alt: "RECENT WORKS in huge gold capitals above a scattered gallery of project cards for GenreTrade, Nexus and Indesign, ending in a MORE WORK link" },
+          { src: 'assets/images/lm-v1-home-closing.webp', alt: "The closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold capitals beside a black 3D diamond, a paragraph about the team and a LEARN MORE link" },
+          { src: 'assets/images/lm-v1-home-footer.webp', alt: "The footer on off-white: LET'S ILLUMINATE YOUR IDEAS beside contact and social links, and LET'S TALK in huge black capitals" },
+          { src: 'assets/images/lm-v1-work.webp', alt: "The Work page: WORK in huge capitals, Explore how we've illuminated the digital presence of businesses worldwide on the right, and a list of projects with a preview of the one under the cursor, GenreTrade" },
+          { src: 'assets/images/lm-v1-about-top.webp', alt: "The About page: ABOUT in huge capitals, a line on the team with experiences in gold italic serif, the mission statement, and a black 3D flower" },
+          { src: 'assets/images/lm-v1-about-team.webp', alt: "THE MINDS BEHIND THE MAGIC in gold capitals, with black and white photos of the team, Shining Yu, Lead Designer, Graeme E. Smith, Project Manager, and Jesse Sissala, Developer, around TOGETHER, WE COMBINE CREATIVITY, STRATEGY, AND INNOVATION" },
+          { src: 'assets/images/lm-v1-mobile-hero.webp', alt: "The home page on a phone: a MENU button, a 3D ring in a dark panel, LUMNOS in large capitals, Dream Big. We'll Design It. and the intro" },
+          { src: 'assets/images/lm-v1-mobile-services.webp', alt: "The phone layout of the statement and the services list, stacked in one column" },
+          { src: 'assets/images/lm-v1-mobile-end.webp', alt: "The phone layout of the closing section with the 3D diamond, then the off-white footer with LET'S TALK" },
+          { src: 'assets/images/lm-v1-mobile-menu.webp', alt: "The phone menu: HOME, ABOUT, WORK and CONTACTS in large capitals, with round gold Behance, Discord and X buttons at the bottom" }
         ] },
       decisions: { text: [], images: ['', ''] },
-      // FINAL DESIGN: the 2026 Figma design, the home page section by section (its hero is the cover), then the
-      // Work and About pages, then the phone layout.
-      design:    { text: [], images: [
-          { src: 'assets/images/lm-home-statement.webp', alt: "The studio statement, DESIGN ISN'T JUST ABOUT LOOKS, IT'S ABOUT CREATING EXPERIENCES THAT RESONATE, lighting up word by word as the page scrolls, ending on TOGETHER in italic serif" },
-          { src: 'assets/images/lm-home-services.webp', alt: "The services section: CRAFTING BOLD DIGITAL EXPERIENCES in gold capitals, then Web Design & Development, Branding & Identity and UX/UI Design, each numbered in gold italic serif" },
-          { src: 'assets/images/lm-home-works.webp', alt: "RECENT WORKS in huge gold capitals above a scattered gallery of project cards for GenreTrade, Nexus and Indesign, ending in a MORE WORK link" },
-          { src: 'assets/images/lm-home-closing.webp', alt: "The closing section: DESIGNING BRILLIANCE, ILLUMINATING BRANDS in gold capitals beside a black 3D diamond, a paragraph about the team and a LEARN MORE link" },
-          { src: 'assets/images/lm-home-footer.webp', alt: "The footer on off-white: LET'S ILLUMINATE YOUR IDEAS beside contact and social links, and LET'S TALK in huge black capitals" },
-          { src: 'assets/images/lm-work.webp', alt: "The Work page: WORK in huge capitals, Explore how we've illuminated the digital presence of businesses worldwide on the right, and a list of projects with a preview of the one under the cursor, GenreTrade" },
-          { src: 'assets/images/lm-about-top.webp', alt: "The About page: ABOUT in huge capitals, a line on the team with experiences in gold italic serif, the mission statement, and a black 3D flower" },
-          { src: 'assets/images/lm-about-team.webp', alt: "THE MINDS BEHIND THE MAGIC in gold capitals, with black and white photos of the team, Shining Yu, Lead Designer, Graeme E. Smith, Project Manager, and Jesse Sissala, Developer, around TOGETHER, WE COMBINE CREATIVITY, STRATEGY, AND INNOVATION" },
-          { src: 'assets/images/lm-mobile-hero.webp', alt: "The home page on a phone: a MENU button, a 3D ring in a dark panel, LUMNOS in large capitals, Dream Big. We'll Design It. and the intro" },
-          { src: 'assets/images/lm-mobile-services.webp', alt: "The phone layout of the statement and the services list, stacked in one column" },
-          { src: 'assets/images/lm-mobile-end.webp', alt: "The phone layout of the closing section with the 3D diamond, then the off-white footer with LET'S TALK" },
-          { src: 'assets/images/lm-mobile-menu.webp', alt: "The phone menu: HOME, ABOUT, WORK and CONTACTS in large capitals, with round gold Behance, Discord and X buttons at the bottom" }
-        ] },
+      design:    { text: [], images: ['', '', ''] },
       learned:   { text: [], images: [''] }
     }
   },
