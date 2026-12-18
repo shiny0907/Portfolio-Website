@@ -177,7 +177,31 @@ export const PROJECTS = [
           { src: 'assets/images/lm-v1-mobile-menu.webp', alt: "The phone menu: HOME, ABOUT, WORK and CONTACTS in large capitals, with round gold Behance, Discord and X buttons at the bottom" }
         ] },
       decisions: { text: [], images: ['', ''] },
-      design:    { text: [], images: ['', '', ''] },
+      // FINAL DESIGN: the live site, December 2026: the home page section by section, About, Work and Contact, then the phone layout
+      design:    { text: [], images: [
+          { src: 'assets/images/lm-final-home-hero.webp', alt: "The live home page: a 3D studio room at night in a rounded frame, lit by a desk lamp and a spotlight on a poster that reads YOUR BRAND, IN THE LIGHT, with LUMNOS in huge off-white capitals and Dream Big. We'll Design it. below" },
+          { src: 'assets/images/lm-final-home-statement.webp', alt: "The studio statement in faint capitals on black, with the gold cursor grown into a disc that lights up the words under it" },
+          { src: 'assets/images/lm-final-home-services.webp', alt: "Crafting bold digital experiences: half of a gold-edged 3D star on the left, a gold line pointing to 01 UI / UX Design with its tags, and a 01 / 05 counter" },
+          { src: 'assets/images/lm-final-home-motion.webp', alt: "The services section further down: the star has turned and points to 03 3D & Motion, with Web Development coming up next" },
+          { src: 'assets/images/lm-final-home-works.webp', alt: "RECENT WORKS in huge gold capitals above cream cards for Mindset2Learn and Loren Pierce, each playing a recording of its site" },
+          { src: 'assets/images/lm-final-home-works-modpacks.webp', alt: "RECENT WORKS sliding sideways as the page scrolls, now showing the Mark's Modpacks card" },
+          { src: 'assets/images/lm-final-home-closing.webp', alt: "The closing section: Designing brilliance, illuminating brands. with brands in gold italic serif, a black 3D diamond with gold edges, and a paragraph about the team" },
+          { src: 'assets/images/lm-final-home-footer.webp', alt: "The footer revealed on off-white: Let's illuminate your ideas beside contacts and socials, and LET'S TALK in huge black capitals" },
+          { src: 'assets/images/lm-final-about-top.webp', alt: "The About page: ABOUT in huge capitals, A studio of designers and developers who believe every brand deserves its spotlight, and the start of the manifesto" },
+          { src: 'assets/images/lm-final-about-manifesto.webp', alt: "The manifesto in large capitals: WE'D RATHER MAKE ONE THING brilliant THAN TEN THINGS FINE. EVERY BRAND HAS A light OF ITS OWN. WE FIND IT." },
+          { src: 'assets/images/lm-final-about-team.webp', alt: "The team: black and white photos drifting past as the page scrolls, Shining Yu, Lead Designer, on the left, around Four people, one studio: creativity, strategy and code, working as one to make brands shine." },
+          { src: 'assets/images/lm-final-about-process.webp', alt: "How we work: four steps in a row, Listen, Shape, Build and Launch, each with a short line" },
+          { src: 'assets/images/lm-final-work.webp', alt: "The Work page: WORK in huge capitals and a list of projects, with a preview of the one under the cursor, Mindset2Learn" },
+          { src: 'assets/images/lm-final-contact.webp', alt: "The Contact page: CONTACT in huge capitals and a brief written as a sentence to fill in, Hi, I'm your name from company, with tags for the help needed and the budget" },
+          { src: 'assets/images/lm-final-phone-hero.webp', alt: "The home page on a phone: the 3D studio room in a tall rounded frame, LUMNOS, Dream Big. We'll Design it. and the intro" },
+          { src: 'assets/images/lm-final-phone-statement.webp', alt: "The statement on a phone, where there is no cursor: the words light up one by one as the page scrolls" },
+          { src: 'assets/images/lm-final-phone-services.webp', alt: "The services on a phone: the gold 3D star at the left edge and 01 UI / UX Design beside it" },
+          { src: 'assets/images/lm-final-phone-works.webp', alt: "RECENT WORKS on a phone, with the Mindset2Learn and Loren Pierce cards" },
+          { src: 'assets/images/lm-final-phone-closing.webp', alt: "The closing section on a phone, with the 3D diamond" },
+          { src: 'assets/images/lm-final-phone-footer.webp', alt: "The footer on a phone: Let's illuminate your ideas, contacts and socials, and LET'S TALK" },
+          { src: 'assets/images/lm-final-phone-about.webp', alt: "The About page on a phone: ABOUT and the manifesto, stacked" },
+          { src: 'assets/images/lm-final-phone-contact.webp', alt: "The Contact page on a phone: the brief to fill in, with the tags wrapping onto more lines" }
+        ] },
       learned:   { text: [], images: [''] }
     }
   },
