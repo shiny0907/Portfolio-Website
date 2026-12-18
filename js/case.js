@@ -129,7 +129,8 @@ function styleHTML(g, copy) {
   const fam = function (f) { return esc("'" + f.name + "', " + (f.fallback || 'sans-serif')); };
   return '<div class="cs-item cs-style" data-kind="style"' + (copy ? '' : ' role="group" aria-label="Typefaces and colors"') + '>' +
     (fonts.length ? '<p class="cs-style-k">TYPEFACES</p><ul class="cs-fonts">' + fonts.map(function (f) {
-      const st = 'font-family:' + fam(f) + (f.italic ? ';font-style:italic' : '') + (f.sampleWeight ? ';font-weight:' + (+f.sampleWeight) : '');
+      const st = 'font-family:' + fam(f) + (f.italic ? ';font-style:italic' : '') + (f.sampleWeight ? ';font-weight:' + (+f.sampleWeight) : '') +
+        (/^\d+%$/.test(f.sampleWidth || '') ? ';font-stretch:' + f.sampleWidth : '');
       return '<li><span class="cs-aa" style="' + st + '" aria-hidden="true">Aa</span><div>' +
         '<b>' + esc(f.name) + (f.italic ? ' Italic' : '') + '</b>' +
         '<small>' + esc([f.use, f.weights].filter(Boolean).join(' / ')) + '</small>' +

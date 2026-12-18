@@ -11,9 +11,10 @@
 //           from the bottom and sides, keeping its top).
 //           Add or remove entries to change how many pictures a section has.
 // styleGuide (optional): the typefaces and colors, shown as a card after KEY DECISIONS' words:
-//   fonts:  { name, use, weights, sample, italic, sampleWeight, fallback, google or url }. google is the family as Google Fonts
-//           writes it ("Geist:wght@400;700"), or url a font file on a site that allows loading it from elsewhere;
-//           it's loaded when the case study opens, so each font shows in itself.
+//   fonts:  { name, use, weights, sample, italic, sampleWeight, sampleWidth, fallback, google or url }. google is the family as
+//           Google Fonts writes it ("Geist:wght@400;700"), or url a font file on a site that allows loading it from
+//           elsewhere; it's loaded when the case study opens, so each font shows in itself. sampleWidth sets a variable
+//           font's width ("80%"), for a design that narrows it (its google family must include the wdth axis).
 //   colors: { name, hex }.
 export const PROJECTS = [
   { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', styleGuide: {
@@ -95,6 +96,15 @@ export const PROJECTS = [
     }
   },
   { title: "LOREN PIERCE", role: "Landing page design", year: "", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
+    styleGuide: {
+      fonts: [
+        { name: "Bricolage Grotesque", use: "The name and headings", weights: "600 and 800", sample: "LOREN PIERCE*", sampleWeight: 800, sampleWidth: "80%", google: "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800" },
+        { name: "Inter", use: "Body text", weights: "400 and 500", sample: "Every frame is built on light, structure and patience.", sampleWeight: 400, google: "Inter:wght@400;500" }
+      ],
+      colors: [
+        { name: "Ink", hex: "#111111" }, { name: "White", hex: "#FFFFFF" }, { name: "Gray", hex: "#737373" }
+      ]
+    },
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
