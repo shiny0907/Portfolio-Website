@@ -128,7 +128,30 @@ export const PROJECTS = [
       problem:   { text: [], images: ['', ''] },
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },
-      design:    { text: [], images: ['', '', ''] },
+      // FINAL DESIGN: the live site, December 2026: Home section by section, Work, Services, then the phone layout
+      design:    { text: [], images: [
+          { src: 'assets/images/lp-final-home-hero.webp', alt: "The home page: LOREN PIERCE* in huge black condensed type across the top, a photo of Prague Castle above the river, and a short intro about the photographer" },
+          { src: 'assets/images/lp-final-home-what-i-shoot.webp', alt: "What I Shoot on a black panel: Old cities, new light, and the life in between, a list of Streets, Architecture and Nature, and a slideshow of street photos opening on Chinatown in Manila" },
+          { src: 'assets/images/lp-final-home-how-i-work.webp', alt: "How I Work: Patience, Light and Honest Color, three steps, Wander, Wait and Refine, and a wide photo of the Prague rooftops" },
+          { src: 'assets/images/lp-final-home-featured.webp', alt: "Featured Work: Five places, one way of seeing, with Prague, Berlin, New York, Japan and the Philippines listed beside photos of Tyn Church and Berlin Cathedral that drift past as you scroll" },
+          { src: 'assets/images/lp-final-home-featured-japan.webp', alt: "Featured Work further down: Japan picked out in the list, beside Kinkaku-ji and the Shibuya Crossing" },
+          { src: 'assets/images/lp-final-home-footer.webp', alt: "The footer on black: Let's Work and the email address, the page and social links, and LOREN PIERCE* running across the bottom" },
+          { src: 'assets/images/lp-final-work.webp', alt: "The Work page: one row of photos per place, starting with PRAGUE, 15 photos, at different heights along one straight top edge" },
+          { src: 'assets/images/lp-final-work-rows.webp', alt: "The NEW YORK row on the Work page, sliding sideways as you scroll, with JAPAN coming up below" },
+          { src: 'assets/images/lp-final-work-focus.webp', alt: "A photo of Tyn Church clicked open on the Work page: the camera zooms into its row, the photos beside it fade, and a strip of thumbnails counts 04 / 15" },
+          { src: 'assets/images/lp-final-services.webp', alt: "The Services page: What I Can Shoot for You, a short intro, and the first service, TRAVEL & LOCATION, beside a photo of Prague" },
+          { src: 'assets/images/lp-final-services-travel.webp', alt: "TRAVEL & LOCATION in focus, with the other services, Architecture & Spaces, Brand & Editorial and Prints & Licensing, fading below it, and a Get in Touch for a Quote button" },
+          { src: 'assets/images/lp-final-services-editorial.webp', alt: "BRAND & EDITORIAL in focus, beside a street photo of a vintage car under a red tent" },
+          { src: 'assets/images/lp-final-services-questions.webp', alt: "Good to Know: questions and answers on what a shoot costs, how long the photos take, travel, and how the photos can be used" },
+          { src: 'assets/images/lp-final-phone-hero.webp', alt: "The home page on a phone: LOREN PIERCE* across the top, the Prague photo and the intro" },
+          { src: 'assets/images/lp-final-phone-what-i-shoot.webp', alt: "What I Shoot on a phone, with the slideshow under the text" },
+          { src: 'assets/images/lp-final-phone-how-i-work.webp', alt: "How I Work on a phone, with the steps stacked" },
+          { src: 'assets/images/lp-final-phone-featured.webp', alt: "Featured Work on a phone: the list of five places, then the photos one under another" },
+          { src: 'assets/images/lp-final-phone-footer.webp', alt: "The footer on a phone" },
+          { src: 'assets/images/lp-final-phone-work.webp', alt: "The Work page on a phone: PRAGUE, BERLIN and NEW YORK, each a row of photos" },
+          { src: 'assets/images/lp-final-phone-services.webp', alt: "The Services page on a phone: What I Can Shoot for You and TRAVEL & LOCATION" },
+          { src: 'assets/images/lp-final-phone-services-editorial.webp', alt: "BRAND & EDITORIAL on a phone, with its photo and the Get in Touch for a Quote button" }
+        ] },
       learned:   { text: [], images: [''] }
     }
   },
