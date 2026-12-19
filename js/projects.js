@@ -224,7 +224,7 @@ export const PROJECTS = [
           { src: 'assets/images/lm-final-home-services.webp', alt: "The services section: half of a gold-edged 3D star pointing to 01 UI / UX Design, with a 01 / 05 counter" },
           { src: 'assets/images/lm-final-home-works.webp', alt: "RECENT WORKS in huge gold capitals above cream cards for Mindset2Learn and Loren Pierce, each playing a recording of its site" }
         ] },
-      // FINAL DESIGN: the live site, December 2026: the home page section by section, About, Work and Contact, then the phone layout
+      // FINAL DESIGN: the live site, December 2026: the home page section by section, About, Work and Contact, then a big screen, a tablet and a phone
       design:    { text: [
           "The live site has four pages: Home, About, Work, and Contact. The home page opens on the 3D studio, then a statement you light up with a gold glow that follows your cursor (on phones, the words light up as you scroll), the five services around the turning star, Recent Works, and a closing section with a 3D diamond.",
           "Every page ends on the same footer, Let's illuminate your ideas and LET'S TALK, revealed as the last section's corners round off."
@@ -243,6 +243,15 @@ export const PROJECTS = [
           { src: 'assets/images/lm-final-about-process.webp', alt: "How we work: four steps in a row, Listen, Shape, Build and Launch, each with a short line" },
           { src: 'assets/images/lm-final-work.webp', alt: "The Work page: WORK in huge capitals and a list of projects, with a preview of the one under the cursor, Mindset2Learn" },
           { src: 'assets/images/lm-final-contact.webp', alt: "The Contact page: CONTACT in huge capitals and a brief written as a sentence to fill in, Hi, I'm your name from company, with tags for the help needed and the budget" },
+          { src: 'assets/images/lm-final-big-hero.webp', alt: "The home page on a big screen: the 3D studio room stretched wide, with LUMNOS and Dream Big. We'll Design it. below" },
+          { src: 'assets/images/lm-final-big-works.webp', alt: "RECENT WORKS on a big screen, with the cards and their recordings scaled up to fill the width" },
+          { src: 'assets/images/lm-final-big-work.webp', alt: "The Work page on a big screen: the project list and the larger preview of Mindset2Learn" },
+          { src: 'assets/images/lm-final-big-contact.webp', alt: "The Contact page on a big screen: the brief to fill in, scaled up" },
+          { src: 'assets/images/lm-final-tablet-hero.webp', alt: "The home page on a tablet: the 3D studio room in a tall frame, LUMNOS, the tagline and the intro" },
+          { src: 'assets/images/lm-final-tablet-services.webp', alt: "The services on a tablet: the gold star at the left edge pointing to 03 3D & Motion" },
+          { src: 'assets/images/lm-final-tablet-works.webp', alt: "RECENT WORKS on a tablet: the title, then one card per row, starting with Mindset2Learn" },
+          { src: 'assets/images/lm-final-tablet-work.webp', alt: "The Work page on a tablet: each project's name above its cover, Mindset2Learn and Loren Pierce first" },
+          { src: 'assets/images/lm-final-tablet-contact.webp', alt: "The Contact page on a tablet: the brief to fill in" },
           { src: 'assets/images/lm-final-phone-hero.webp', alt: "The home page on a phone: the 3D studio room in a tall rounded frame, LUMNOS, Dream Big. We'll Design it. and the intro" },
           { src: 'assets/images/lm-final-phone-statement.webp', alt: "The statement on a phone, where there is no cursor: the words light up one by one as the page scrolls" },
           { src: 'assets/images/lm-final-phone-services.webp', alt: "The services on a phone: the gold 3D star at the left edge and 01 UI / UX Design beside it" },
