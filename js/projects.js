@@ -284,7 +284,16 @@ export const PROJECTS = [
           { src: 'assets/images/fe-old-phone-progress.webp', alt: "The 2023 Progress page on a phone: the day cards squeezed into narrow columns" },
           { src: 'assets/images/fe-old-phone-song.webp', alt: "The 2023 song page on a phone: the lyrics squeezed into a column a few words wide" }
         ] },
-      process:   { text: [], images: ['', '', ''] },
+      // PROCESS: the 2024 Figma redesign, a guide to cat breeds: the whole home page, then section by section
+      process:   { text: [], images: [
+          { src: 'assets/images/fe-v2-home.webp', alt: "The 2024 Figma redesign of the whole Feline home page, a guide to cat breeds in light gray, black and orange, from the hero down to the newsletter footer" },
+          { src: 'assets/images/fe-v2-hero.webp', alt: "The hero: WELCOME TO FELINE in heavy black capitals with FELINE in orange, Your Ultimate Guide to Cat Breeds, a Learn More button, and an orange cat asleep in a white arch" },
+          { src: 'assets/images/fe-v2-discover.webp', alt: "Discover the World of Cats: a kitten on a scratching post in a tall rounded frame, beside a paragraph about the site and an Explore Database button" },
+          { src: 'assets/images/fe-v2-breeds.webp', alt: "A carousel of breeds: a large card with a spotted cat and its name, 4 / 10, a Learn More button, and smaller cards to the sides with Next and Back" },
+          { src: 'assets/images/fe-v2-why.webp', alt: "Why Feline?: three gray cards, Comprehensive Information, Expert Contributions and User-Friendly Design, each with an orange icon" },
+          { src: 'assets/images/fe-v2-about.webp', alt: "About Us: three overlapping photos of cats and kittens beside the mission, to give reliable information on every cat breed" },
+          { src: 'assets/images/fe-v2-newsletter.webp', alt: "Join Our Newsletter: an email field above an orange curve, and a cat in a round orange frame" }
+        ] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
       learned:   { text: [], images: [''] }
