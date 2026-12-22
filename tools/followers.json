@@ -2,5 +2,9 @@
   "tiktok": {
     "count": 59100,
     "checked": "2026-12-22"
+  },
+  "tiktokLikes": {
+    "count": 5300000,
+    "checked": "2026-12-22"
   }
 }

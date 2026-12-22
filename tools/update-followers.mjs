@@ -29,8 +29,9 @@ async function tiktok() {
   const res = await fetch(`https://www.tiktok.com/@${TIKTOK}`, {
     headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'accept-language': 'en-US' },
   });
-  const m = (await res.text()).match(/"followerCount":(\d+)/);
-  return m ? +m[1] : NaN;
+  const html = await res.text();
+  const n = (key) => { const m = html.match(new RegExp(`"${key}":(\\d+)`)); return m ? +m[1] : NaN; };
+  return { followers: n('followerCount'), likes: n('heartCount') };
 }
 
 async function meta(token) {
@@ -42,7 +43,7 @@ async function meta(token) {
 
 let fresh = 0;
 const got = (name, n) => { keep(name, n); if (store[name]?.count === n) fresh++; };
-try { got('tiktok', await tiktok()); } catch (e) { console.log('tiktok failed:', e.message); }
+try { const t = await tiktok(); got('tiktok', t.followers); keep('tiktokLikes', t.likes); } catch (e) { console.log('tiktok failed:', e.message); }
 if (process.env.META_PAGE_TOKEN) {
   try { const m = await meta(process.env.META_PAGE_TOKEN); got('instagram', m.instagram); got('facebook', m.facebook); }
   catch (e) { console.log('meta failed:', e.message); }
@@ -58,6 +59,8 @@ const have = order.filter(([k]) => store[k]?.count);
 if (!have.length) process.exit(0);
 const total = have.reduce((s, [k]) => s + store[k].count, 0);
 const names = have.map(([, n]) => n);
+// TikTok likes: lifetime, shown publicly (TikTok has no lifetime view count)
+const likes = store.tiktokLikes?.count ? ` and ${short(store.tiktokLikes.count)} likes on TikTok` : '';
 const where = names.length === 1 ? `on ${names[0]}` : `across ${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
 function edit(file, re, text) {
@@ -68,8 +71,10 @@ function edit(file, re, text) {
   if (out !== s) { fs.writeFileSync(path, out); console.log(`${file}: ${text}`); }
 }
 
-edit('index.html', /drum for [\d.]+[KM] followers (?:on|across) [A-Za-z ,]+?\./, `drum for ${short(total)} followers ${where}.`);
-edit('llms.txt', /- Drummer with [\d.]+[KM] followers .*$/m, `- Drummer with ${short(total)} followers ${where} (@${TIKTOK}).`);
+// the follower sentence ends at the last platform name: "...on TikTok." or "...and Facebook, and 5.3M likes on TikTok."
+const sentence = likes && names.length === 1 ? `${short(total)} followers${likes}` : `${short(total)} followers ${where}${likes ? ',' + likes : ''}`;
+edit('index.html', /drum for [\d.]+[KM] followers[^<]*?(?:TikTok|Instagram|Facebook)\./, `drum for ${sentence}.`);
+edit('llms.txt', /- Drummer with [\d.]+[KM] followers .*$/m, `- Drummer with ${sentence} (@${TIKTOK}).`);
 
 // every lookup failed: fail the run so it shows up, after keeping the old numbers on the site
 if (!fresh) { console.log('No platform answered today'); process.exit(1); }
