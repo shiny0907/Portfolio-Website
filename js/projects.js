@@ -136,9 +136,9 @@ export const PROJECTS = [
       // FINAL DESIGN: the live site, December 2026: Home section by section, Work, Services, then the phone layout
       design:    { text: [], images: [
           { src: 'assets/images/lp-final-home-hero.webp', alt: "The home page: LOREN PIERCE* in huge black condensed type across the top, a photo of Prague Castle above the river, and a short intro about the photographer" },
-          { src: 'assets/images/lp-final-home-what-i-shoot.webp', alt: "What I Shoot on a black panel: Old cities, new light, and the life in between, a list of Streets, Architecture and Nature, and a slideshow of street photos opening on Chinatown in Manila" },
-          { src: 'assets/images/lp-final-home-how-i-work.webp', alt: "How I Work: Patience, Light and Honest Color, three steps, Wander, Wait and Refine, and a wide photo of the Prague rooftops" },
-          { src: 'assets/images/lp-final-home-featured.webp', alt: "Featured Work: Five places, one way of seeing, with Prague, Berlin, New York, Japan and the Philippines listed beside photos of Tyn Church and Berlin Cathedral that drift past as you scroll" },
+          { src: 'assets/images/lp-final-home-what-i-shoot.webp', alt: "What I Shoot on a black panel: Streets, buildings and the occasional garden, a list of Streets, Architecture and Nature, and a slideshow of street photos opening on Chinatown in Manila" },
+          { src: 'assets/images/lp-final-home-how-i-work.webp', alt: "How I Work: Mostly, I just walk, three steps, Walk, Wait and Edit, and a wide photo of the Prague rooftops" },
+          { src: 'assets/images/lp-final-home-featured.webp', alt: "Featured Work: Five places so far, with Prague, Berlin, New York, Japan and the Philippines listed beside photos of Tyn Church and Berlin Cathedral that drift past as you scroll" },
           { src: 'assets/images/lp-final-home-featured-japan.webp', alt: "Featured Work further down: Japan picked out in the list, beside Kinkaku-ji and the Shibuya Crossing" },
           { src: 'assets/images/lp-final-home-footer.webp', alt: "The footer on black: Let's Work and the email address, the page and social links, and LOREN PIERCE* running across the bottom" },
           { src: 'assets/images/lp-final-work.webp', alt: "The Work page: one row of photos per place, starting with PRAGUE, 15 photos, at different heights along one straight top edge" },
