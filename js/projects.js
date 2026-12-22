@@ -272,6 +272,24 @@ export const PROJECTS = [
         ] }
     }
   },
+  { title: "FELINE", role: "Designer", year: "2023–2026", desc: "My own website. I first built it in 2023 while learning web development, around a pixel-art cat watching a purple night city. Now I'm rebuilding it from scratch as a 3D world.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp',
+    caseStudy: {
+      // PROBLEM: the first version, as it stood in October 2023 (cut off above the footer)
+      overview:  { text: [], images: [''] },
+      problem:   { text: [], images: [
+          { src: 'assets/images/fe-old-index.webp', alt: "The 2023 home page: a pixel-art banner of a cat on a window ledge looking out over a purple night city under a full moon, titled Shiny's Website, above a counter, a dice roll and test forms in plain browser styling" },
+          { src: 'assets/images/fe-old-progress.webp', alt: "The 2023 Progress page: Explore My Life, Games, and Cat-tastic Memories, an HTML/CSS tag, and cards for Day 1 to Day 9 of learning web development, still filled with placeholder text" },
+          { src: 'assets/images/fe-old-song.webp', alt: "The 2023 About Me page, My Favorite Songs: the lyrics to Wavy Gravy by Okey Dokey in a purple box beside a yellow cover, with page numbers below" },
+          { src: 'assets/images/fe-old-phone-index.webp', alt: "The 2023 home page on a phone: the menu links pile up over the banner in large type" },
+          { src: 'assets/images/fe-old-phone-progress.webp', alt: "The 2023 Progress page on a phone: the day cards squeezed into narrow columns" },
+          { src: 'assets/images/fe-old-phone-song.webp', alt: "The 2023 song page on a phone: the lyrics squeezed into a column a few words wide" }
+        ] },
+      process:   { text: [], images: ['', '', ''] },
+      decisions: { text: [], images: ['', ''] },
+      design:    { text: [], images: ['', '', ''] },
+      learned:   { text: [], images: [''] }
+    }
+  },
   { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
     styleGuide: {
       fonts: [

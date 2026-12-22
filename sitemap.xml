@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shiningyu.com/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://shiningyu.com/assets/images/shining-yu.webp</image:loc>
     </image:image>
@@ -17,6 +17,9 @@
     </image:image>
     <image:image>
       <image:loc>https://shiningyu.com/assets/images/project-lumnos.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shiningyu.com/assets/images/project-feline.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shiningyu.com/assets/images/project-epic-legion.webp</image:loc>
