@@ -69,9 +69,7 @@ function edit(file, re, text) {
 }
 
 edit('index.html', /drum for [\d.]+[KM] followers (?:on|across) [A-Za-z ,]+?\./, `drum for ${short(total)} followers ${where}.`);
-edit('llms.txt', /- Drummer with [\d.]+[KM] followers .*$/m, names.length === 1
-  ? `- Drummer with ${short(total)} followers and 34M views on TikTok (@${TIKTOK}).`
-  : `- Drummer with ${short(total)} followers ${where} (@${TIKTOK}), and 34M views on TikTok.`);
+edit('llms.txt', /- Drummer with [\d.]+[KM] followers .*$/m, `- Drummer with ${short(total)} followers ${where} (@${TIKTOK}).`);
 
 // every lookup failed: fail the run so it shows up, after keeping the old numbers on the site
 if (!fresh) { console.log('No platform answered today'); process.exit(1); }
