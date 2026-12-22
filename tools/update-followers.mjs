@@ -1,0 +1,77 @@
+// Updates the follower count on the About page and in llms.txt.
+// Run daily by .github/workflows/followers.yml, or by hand: node tools/update-followers.mjs
+//
+// TikTok: read from the public profile page.
+// Instagram and Facebook: read from Meta's Graph API with a Page access token in the
+// META_PAGE_TOKEN environment variable (a GitHub Actions secret). Without it, they are skipped.
+//
+// The last good count for each platform is kept in tools/followers.json, so a failed
+// lookup keeps the old number instead of dropping it.
+import fs from 'node:fs';
+
+const ROOT = new URL('..', import.meta.url);
+const STORE = new URL('tools/followers.json', ROOT);
+const TIKTOK = 'shiny_drums';
+const GRAPH = 'https://graph.facebook.com/v21.0';
+
+const store = fs.existsSync(STORE) ? JSON.parse(fs.readFileSync(STORE, 'utf8')) : {};
+
+// Accept a new count only if it looks sane next to the last good one.
+function keep(name, n) {
+  if (!Number.isFinite(n) || n <= 0) return console.log(`${name}: no count, keeping ${store[name]?.count ?? 'none'}`);
+  const old = store[name]?.count;
+  if (old && (n < old * 0.5 || n > old * 3)) return console.log(`${name}: ${n} is far from ${old}, keeping ${old}`);
+  store[name] = { count: n, checked: new Date().toISOString().slice(0, 10) };
+  console.log(`${name}: ${n}`);
+}
+
+async function tiktok() {
+  const res = await fetch(`https://www.tiktok.com/@${TIKTOK}`, {
+    headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'accept-language': 'en-US' },
+  });
+  const m = (await res.text()).match(/"followerCount":(\d+)/);
+  return m ? +m[1] : NaN;
+}
+
+async function meta(token) {
+  const url = `${GRAPH}/me?fields=followers_count,instagram_business_account{followers_count}&access_token=${encodeURIComponent(token)}`;
+  const j = await (await fetch(url)).json();
+  if (j.error) throw new Error(j.error.message);
+  return { facebook: j.followers_count, instagram: j.instagram_business_account?.followers_count };
+}
+
+let fresh = 0;
+const got = (name, n) => { keep(name, n); if (store[name]?.count === n) fresh++; };
+try { got('tiktok', await tiktok()); } catch (e) { console.log('tiktok failed:', e.message); }
+if (process.env.META_PAGE_TOKEN) {
+  try { const m = await meta(process.env.META_PAGE_TOKEN); got('instagram', m.instagram); got('facebook', m.facebook); }
+  catch (e) { console.log('meta failed:', e.message); }
+} else console.log('META_PAGE_TOKEN not set, skipping Instagram and Facebook');
+
+fs.writeFileSync(STORE, JSON.stringify(store, null, 2) + '\n');
+
+// 59100 -> 59K, 1250000 -> 1.2M (always rounded down, so it never overstates)
+const short = (n) => n >= 1e6 ? `${Math.floor(n / 1e5) / 10}M`.replace('.0M', 'M') : `${Math.floor(n / 1e3)}K`;
+
+const order = [['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['facebook', 'Facebook']];
+const have = order.filter(([k]) => store[k]?.count);
+if (!have.length) process.exit(0);
+const total = have.reduce((s, [k]) => s + store[k].count, 0);
+const names = have.map(([, n]) => n);
+const where = names.length === 1 ? `on ${names[0]}` : `across ${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+function edit(file, re, text) {
+  const path = new URL(file, ROOT);
+  const s = fs.readFileSync(path, 'utf8');
+  if (!re.test(s)) throw new Error(`${file}: follower text not found`);
+  const out = s.replace(re, text);
+  if (out !== s) { fs.writeFileSync(path, out); console.log(`${file}: ${text}`); }
+}
+
+edit('index.html', /drum for [\d.]+[KM] followers (?:on|across) [A-Za-z ,]+?\./, `drum for ${short(total)} followers ${where}.`);
+edit('llms.txt', /- Drummer with [\d.]+[KM] followers .*$/m, names.length === 1
+  ? `- Drummer with ${short(total)} followers and 34M views on TikTok (@${TIKTOK}).`
+  : `- Drummer with ${short(total)} followers ${where} (@${TIKTOK}), and 34M views on TikTok.`);
+
+// every lookup failed: fail the run so it shows up, after keeping the old numbers on the site
+if (!fresh) { console.log('No platform answered today'); process.exit(1); }

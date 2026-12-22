@@ -1,0 +1,42 @@
+# Once a day: update the drum follower count (TikTok + Instagram + Facebook, @shiny_drums)
+# on the About page and in llms.txt, then republish the site.
+name: Update follower count
+
+on:
+  schedule:
+    - cron: '17 13 * * *'   # every day, about 8 to 9 in the morning Eastern
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: [.github/workflows/followers.yml, tools/update-followers.mjs]
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look up follower counts
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+        run: node tools/update-followers.mjs
+      - name: Commit and republish if the number changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # only when the number shown on the site changes (the follower file changes daily)
+          if git diff --quiet index.html llms.txt; then echo "Shown number unchanged"; exit 0; fi
+          git add tools/followers.json index.html llms.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update drum follower count"
+          git push
+          # a push from this job doesn't start a Pages build by itself, so ask for one
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
