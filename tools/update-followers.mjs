@@ -44,6 +44,11 @@ async function graph(path, token) {
 // A User has no follower count, so with a User key, look up the Page's key first.
 async function meta(token) {
   const fields = 'followers_count,instagram_business_account{followers_count}';
+  try {
+    const d = (await graph(`debug_token?input_token=${encodeURIComponent(token)}`, token)).data;
+    const day = (t) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : 'never');
+    console.log(`META_PAGE_TOKEN: ${d.type} key, expires ${day(d.expires_at)}, data access expires ${day(d.data_access_expires_at)}`);
+  } catch (e) { console.log('META_PAGE_TOKEN: expiry unknown:', e.message); }
   let page;
   try { page = await graph(`me?fields=${fields}`, token); console.log('META_PAGE_TOKEN: Page key'); }
   catch (e) {
