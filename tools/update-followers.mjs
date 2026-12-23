@@ -49,11 +49,14 @@ async function meta(raw) {
   console.log(`META_PAGE_TOKEN: ${raw.length} characters saved, key is ${token.length} characters`);
   if (!token) throw new Error('the saved value has no Meta key in it (keys start with EAA)');
   const fields = 'followers_count,instagram_business_account{followers_count}';
-  try {
-    const d = (await graph(`debug_token?input_token=${encodeURIComponent(token)}`, token)).data;
-    const day = (t) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : 'never');
-    console.log(`META_PAGE_TOKEN: ${d.type} key, expires ${day(d.expires_at)}, data access expires ${day(d.data_access_expires_at)}`);
-  } catch (e) { console.log('META_PAGE_TOKEN: expiry unknown:', e.message); }
+  const expiry = async (label, key) => {
+    try {
+      const d = (await graph(`debug_token?input_token=${encodeURIComponent(key)}`, key)).data;
+      const day = (t) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : 'never');
+      console.log(`${label}: ${d.type} key, expires ${day(d.expires_at)}, data access expires ${day(d.data_access_expires_at)}`);
+    } catch (e) { console.log(`${label}: expiry unknown:`, e.message); }
+  };
+  await expiry('META_PAGE_TOKEN', token);
   let page;
   try { page = await graph(`me?fields=${fields}`, token); console.log('META_PAGE_TOKEN: Page key'); }
   catch (e) {
@@ -61,6 +64,7 @@ async function meta(raw) {
     const p = data.find((d) => d.name === 'shinydrums') ?? data[0];
     if (!p) throw new Error(`${e.message}; and the key manages no Page`);
     console.log('META_PAGE_TOKEN: User key, using it to get the Page key');
+    await expiry('Page key from it', p.access_token);
     page = await graph(`me?fields=${fields}`, p.access_token);
   }
   return { facebook: page.followers_count, instagram: page.instagram_business_account?.followers_count };
