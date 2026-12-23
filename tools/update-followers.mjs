@@ -40,8 +40,9 @@ async function graph(path, token) {
   return j;
 }
 
-// The token may be the Page's own key, or a personal (User) key of someone who manages the Page.
-// A User has no follower count, so with a User key, look up the Page's key first.
+// The token may be the Page's own key, or a User or System User key that manages the Page (the saved
+// one is a never-expiring System User key, "Follower Counter" in the Shining Yu Meta business settings).
+// Only a Page has a follower count, so with any other key, look up the Page's key first.
 async function meta(raw) {
   // a pasted key can pick up quotes, spaces or line breaks: keep only the key itself (Meta keys start with EAA)
   const plain = raw.replace(/[^A-Za-z0-9]/g, '');
@@ -63,7 +64,7 @@ async function meta(raw) {
     const { data = [] } = await graph('me/accounts?fields=name,access_token', token);
     const p = data.find((d) => d.name === 'shinydrums') ?? data[0];
     if (!p) throw new Error(`${e.message}; and the key manages no Page`);
-    console.log('META_PAGE_TOKEN: User key, using it to get the Page key');
+    console.log('META_PAGE_TOKEN: not a Page key, using it to get the Page key');
     await expiry('Page key from it', p.access_token);
     page = await graph(`me?fields=${fields}`, p.access_token);
   }
