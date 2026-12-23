@@ -12,7 +12,7 @@ import fs from 'node:fs';
 const ROOT = new URL('..', import.meta.url);
 const STORE = new URL('tools/followers.json', ROOT);
 const TIKTOK = 'shiny_drums';
-const GRAPH = 'https://graph.facebook.com/v21.0';
+const GRAPH = 'https://graph.facebook.com/v27.0';
 
 const store = fs.existsSync(STORE) ? JSON.parse(fs.readFileSync(STORE, 'utf8')) : {};
 
