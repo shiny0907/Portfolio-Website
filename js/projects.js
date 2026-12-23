@@ -113,6 +113,45 @@ export const PROJECTS = [
       }
     }
   },
+  { title: "MINDSET2LEARN STAFF", role: "Internal web app", year: "2026", desc: "The staff site behind Mindset2Learn Tutoring. Applications, family inquiries, interviews, clients and tutors in one place, with a weekly availability grid, a tutor map, and pages where applicants apply and book their own interviews.", tags: ["Web App", "Dashboard", "Scheduling"], cover: 'assets/images/project-m2l-staff.webp',
+    caseStudy: {
+      // Every person and detail in these pictures is made up, except Shining's own name; the office address and email are the public ones from mindset2learn.com
+      overview:  { text: [], images: [
+          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" }
+        ] },
+      // FINAL DESIGN: the staff pages in the menu's order, the tutor's own portal, the applicant's pages, then the phone layout
+      design:    { text: [
+          "The staff site has a page for each part of running the company: a dashboard with tutor and client numbers over time, notifications, applications, family inquiries, interviews, clients, tutors and a tutor map. Every list can be searched and filtered, and a row opens in place to show its details.",
+          "Tutors get their own portal with their week, their students and their availability. Applicants see the public side: the Apply page with an availability grid, then a private page to book their interview, virtual or in person.",
+          "On phones, the menu folds away and the tables turn into cards."
+        ], images: [
+          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" },
+          { src: 'assets/images/m2l-staff-notifications.webp', alt: "Notifications: a feed of new applications, availability changes, booked interviews, family inquiries and tutor requests, each with its time" },
+          { src: 'assets/images/m2l-staff-applications.webp', alt: "Applications: totals for all, in progress, hired and not selected, above a table of applicants with role, grades, hours a week, travel time, resume and a status picker" },
+          { src: 'assets/images/m2l-staff-application-open.webp', alt: "An application opened in place: contact details, subjects and grades, hours and travel, interview status, notes, and the applicant's free hours on Monday, Wednesday and Thursday as orange bars" },
+          { src: 'assets/images/m2l-staff-inquiries.webp', alt: "Inquiries: families who asked about tutoring, with totals for new, called and became clients, and each family's message, a status and a Call button" },
+          { src: 'assets/images/m2l-staff-interviews.webp', alt: "Interviews: a form to invite an applicant by email, then upcoming interviews with who hosts and who takes notes, and buttons to reschedule, change who or cancel" },
+          { src: 'assets/images/m2l-staff-interviews-everyone.webp', alt: "Everyone's times: a week view of when each leader is free to interview, one color per person, with booked interviews in black" },
+          { src: 'assets/images/m2l-staff-clients.webp', alt: "Clients: totals for current clients, tutors teaching, missing info and old clients, above a table of clients with grade, subjects, tutor, days and times, and location" },
+          { src: 'assets/images/m2l-staff-client-open.webp', alt: "A client opened in place: the parent's contact details, the sessions, the tutor and sub tutor, notes for the whole team, and buttons to edit, move to old clients or close" },
+          { src: 'assets/images/m2l-staff-tutors.webp', alt: "Tutors: totals for current tutors, teaching now and can take more, above a table of tutors with their clients, open hours, subjects, grades and phone" },
+          { src: 'assets/images/m2l-staff-tutor-profile.webp', alt: "A tutor's profile: their clients, subs, sessions and hours a week, their week from Sunday to Saturday, and the start of their availability" },
+          { src: 'assets/images/m2l-staff-tutor-availability.webp', alt: "A tutor's availability grid by half hour: orange when they're free, yellow for their sessions, and gray for the 30 minutes of driving before and after in-person sessions" },
+          { src: 'assets/images/m2l-staff-tutor-map.webp', alt: "Tutor Map: a map of the Fairfax area with a pin for each tutor's home and the office, above cards with each tutor's address, phone and email" },
+          { src: 'assets/images/m2l-staff-tutor-portal.webp', alt: "The tutor's own portal: Hi, Daniel!, their students, subs, sessions and hours a week, their week, and their availability" },
+          { src: 'assets/images/m2l-staff-tutor-portal-availability.webp', alt: "The tutor's availability in their portal, the same orange and yellow grid, with their students and details below" },
+          { src: 'assets/images/m2l-staff-apply.webp', alt: "The public Apply page for Part-Time Tutor: the role, what you'll do and what we're looking for, beside a form with subjects to pick" },
+          { src: 'assets/images/m2l-staff-apply-availability.webp', alt: "Further down the Apply page: an empty week grid to click or drag the hours you're free, then hours a week, travel time and how you heard about us" },
+          { src: 'assets/images/m2l-staff-booking.webp', alt: "The applicant's private booking page: Hi Alex, let's find a time, a choice of virtual or in person, a calendar to pick a day, and a summary with a Book interview button" },
+          { src: 'assets/images/m2l-staff-booked.webp', alt: "Booked: See you Saturday, Alex!, the day, time and Google Meet details, with buttons to pick a different time or cancel" },
+          { src: 'assets/images/m2l-staff-phone-dashboard.webp', alt: "The dashboard on a phone: the greeting, the leadership team, the counts stacked, and the graph" },
+          { src: 'assets/images/m2l-staff-phone-applications.webp', alt: "Applications on a phone: the totals two by two, then each applicant as a card with a View button and a status picker" },
+          { src: 'assets/images/m2l-staff-phone-tutor-portal.webp', alt: "The tutor portal on a phone: Hi, Daniel!, the counts two by two, and their week as a list of days" },
+          { src: 'assets/images/m2l-staff-phone-booking.webp', alt: "The booking page on a phone: Hi Alex, let's find a time, and the virtual and in person choices stacked" },
+          { src: 'assets/images/m2l-staff-phone-apply.webp', alt: "The Apply page on a phone: Part-Time Tutor, where, how and the pay, and About the role" }
+        ] }
+    }
+  },
   { title: "LUMNOS", role: "Lead Designer", year: "2024–2026", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A creative studio site built around light: a 3D studio room you look into, a gold glow that follows the cursor, and a star that turns as you scroll past the services.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
     styleGuide: {
       fonts: [

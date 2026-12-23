@@ -33,6 +33,7 @@ LinkedIn: https://www.linkedin.com/in/shiningyu
 Every project below is Shining's own design, in the order the portfolio shows them.
 
 - Mindset2Learn (client website, 2026): logo and website redesign for an in-home K-12 tutoring company, live at https://mindset2learn.com
+- Mindset2Learn Staff (internal web app, 2026): the staff site behind the same tutoring company, with applications, family inquiries, interviews, clients, tutors, availability grids, a tutor map, and pages where applicants apply and book their own interviews
 - Lumnos (Lead Designer, 2024 to 2026): design studio site in black and gold, live at https://epiclegionstudio.github.io/Lumnos/
 - Loren Pierce (Designer, 2024–2026): portfolio site for a travel and street photographer, live at https://shiny0907.github.io/Photography-Website/
 - Feline (Designer, 2023 to 2026): Shining's own project, first built in 2023 around a pixel-art cat, now a tiny pixel-art 3D planet of 46 cats to spin, search and meet, live at https://epiclegionstudio.github.io/Feline/

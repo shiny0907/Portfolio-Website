@@ -14,7 +14,7 @@ const SITE = 'https://shiningyu.com/';
 const NAMES = {
   'MINDSET2LEARN': 'Mindset2Learn', 'LOREN PIERCE': 'Loren Pierce', 'LUMNOS': 'Lumnos', 'MARK’S MODPACKS': "Mark's Modpacks",
   'MAPALO': 'Mapalo', 'GENRETRADE': 'GenreTrade', 'INDESIGN': 'Indesign', 'ACURA': 'Acura', 'JOSHUA EDWARDS': 'Joshua Edwards',
-  'COLLISEAM': 'Colliseam', 'FELINE': 'Feline'
+  'COLLISEAM': 'Colliseam', 'FELINE': 'Feline', 'MINDSET2LEARN STAFF': 'Mindset2Learn Staff'
 };
 
 const items = PROJECTS.map(function (p, i) {
