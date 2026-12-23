@@ -309,7 +309,7 @@ export const PROJECTS = [
         ] }
     }
   },
-  { title: "FELINE", role: "Designer", year: "2023–2026", desc: "My own website. I first built it in 2023 while learning web development, around a pixel-art cat watching a purple night city. Now I'm rebuilding it from scratch as a 3D world.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp',
+  { title: "FELINE", role: "Designer", year: "2023–2026", url: "https://epiclegionstudio.github.io/Feline/", desc: "A tiny pixel-art planet of cats. Spin the world to find 46 cats where their breeds come from, then click one to meet it: its story, its real coat colors and a fun fact.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp',
     caseStudy: {
       // PROBLEM: the first version, as it stood in October 2023 (cut off above the footer)
       overview:  { text: [], images: [''] },
@@ -332,7 +332,24 @@ export const PROJECTS = [
           { src: 'assets/images/fe-v2-newsletter.webp', alt: "Join Our Newsletter: an email field above an orange curve, and a cat in a round orange frame" }
         ] },
       decisions: { text: [], images: ['', ''] },
-      design:    { text: [], images: ['', '', ''] },
+      // FINAL DESIGN: the live site, December 2026, on a laptop: loading, the planet, search, then the cats; then a big screen
+      design:    { text: [
+          "The live site is one 3D planet. A pixel-art loading screen leads to the world, with a Library of all 46 cats on the left. You drag to spin the planet, scroll to zoom, and each cat stands in the place its breed comes from.",
+          "Clicking a cat glides down to it. Its card shows where it's from, how long it lives, its weight, its personality, a description, a fun fact and its sources. You can pick its real coat colors and pet it."
+        ], images: [
+          { src: 'assets/images/fe-final-loading.webp', alt: "The loading screen: a small pixel-art Earth with cat faces on it, above a red loading bar at 69% on warm sand" },
+          { src: 'assets/images/fe-final-planet.webp', alt: "The planet: a pixel-art Earth in space with the Americas, Europe and Africa, cat name tags like Maine Coon, Manx and Norwegian Forest Cat, the sun glowing behind, and the Library of 46 cats on the left" },
+          { src: 'assets/images/fe-final-planet-asia.webp', alt: "The planet spun round to Asia, with tags for the Siberian, Persian, Birman, Burmese, Singapura and Japanese Bobtail" },
+          { src: 'assets/images/fe-final-planet-close.webp', alt: "Zoomed in on Asia: forests, deserts and snowy mountains in low-poly pixel art, with the cats standing where their breeds come from" },
+          { src: 'assets/images/fe-final-search.webp', alt: "The Library search: rex typed in, leaving Cornish Rex, Devon Rex and Selkirk Rex" },
+          { src: 'assets/images/fe-final-cat-maine-coon.webp', alt: "A Maine Coon standing in a pine forest under the moon, with its card: origin, lifespan, weight, Gentle, Easygoing and Sociable, coat colors, a description and a fun fact" },
+          { src: 'assets/images/fe-final-cat-siamese.webp', alt: "A Siamese switched to its blue point coat, with Seal, Chocolate, Blue and Lilac point to pick from on its card" },
+          { src: 'assets/images/fe-final-cat-pet.webp', alt: "A cream tabby Scottish Fold being petted, its eyes closed in a happy smile, standing on a grassy cliff" },
+          { src: 'assets/images/fe-final-cat-sphynx.webp', alt: "A hairless pink Sphynx with big ears, beside its card from Toronto, 1966" },
+          { src: 'assets/images/fe-final-cat-bengal.webp', alt: "A spotted Bengal on a cliff above the sea, beside its card" },
+          { src: 'assets/images/fe-final-cat-persian.webp', alt: "A round white Persian on the sand, beside its card" },
+          { src: 'assets/images/fe-final-big-planet.webp', alt: "The planet on a big screen, with more space around it" }
+        ] },
       learned:   { text: [], images: [''] }
     }
   },
