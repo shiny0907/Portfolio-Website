@@ -553,12 +553,109 @@ export const PROJECTS = [
   },
   { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2025", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, from the landing page to the app.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp',
     caseStudy: {
-      overview:  { text: [], images: [''] },
-      problem:   { text: [], images: ['', ''] },
-      process:   { text: [], images: ['', '', ''] },
-      decisions: { text: [], images: ['', ''] },
-      design:    { text: [], images: ['', '', ''] },
-      learned:   { text: [], images: [''] }
+      // Every frame is from the Colliseam Figma file except the Graveyard page, in the order you'd use the app
+      overview:  { text: [], images: [
+          { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity, the full page", ratio: 16 / 9 }
+        ] },
+      problem:   { text: [], images: [] },
+      // PROCESS: earlier versions of screens that changed before the final design
+      process:   { text: [
+          "Earlier versions of the project page, Messages, search and Find Your Project, before they became the final designs."
+        ], images: [
+          { src: 'assets/images/colliseam-project-v1.webp', alt: "A project page before you join, an earlier version: about, tags, members and the feed" },
+          { src: 'assets/images/colliseam-project-v2.webp', alt: "The same project page, a second version" },
+          { src: 'assets/images/colliseam-project-v3.webp', alt: "The project page with a member's profile card open" },
+          { src: 'assets/images/colliseam-messages-v1.webp', alt: "Messages, an earlier version, with a menu open" },
+          { src: 'assets/images/colliseam-messages-v2.webp', alt: "Messages with nothing open, an earlier version" },
+          { src: 'assets/images/colliseam-messages-v3.webp', alt: "Messages with nothing open, another earlier version" },
+          { src: 'assets/images/colliseam-search-v1.webp', alt: "Search results for React, an earlier version" },
+          { src: 'assets/images/colliseam-search-v2.webp', alt: "Search results, a second earlier version" },
+          { src: 'assets/images/colliseam-search-v3.webp', alt: "Search results, a third earlier version" },
+          { src: 'assets/images/colliseam-search-v4.webp', alt: "Search results grouped into tags, users and projects, with You Might Like below" },
+          { src: 'assets/images/colliseam-find-v1.webp', alt: "Find Your Project: the QuickFind menu and project cards with Join buttons" },
+          { src: 'assets/images/colliseam-find-v2.webp', alt: "Find Your Project with a person's card" },
+          { src: 'assets/images/colliseam-find-v3.webp', alt: "Find Your Project before GitHub is connected" },
+          { src: 'assets/images/colliseam-find-v4.webp', alt: "Find Your Project with the Add a Project panel open" }
+        ] },
+      decisions: { text: [
+          "One logo in a few colors, a style guide and an icon set, and pieces used all over the app: member menus that change with your role, project cards, notification cards and the post composer."
+        ], images: [
+          { src: 'assets/images/colliseam-logo-blue.webp', alt: "The logo mark in blue and white on black" },
+          { src: 'assets/images/colliseam-style-guide.webp', alt: "The style guide: colors, type, buttons and inputs" },
+          { src: 'assets/images/colliseam-icons.webp', alt: "The icon set" },
+          { src: 'assets/images/colliseam-logo-white.webp', alt: "The logo mark in white on black" },
+          { src: 'assets/images/colliseam-logo-peach.webp', alt: "The logo mark on peach" },
+          { src: 'assets/images/colliseam-logo-red.webp', alt: "The logo mark on red" },
+          { src: 'assets/images/colliseam-logo-banner.webp', alt: "The logo mark on a wide dark banner" },
+          { src: 'assets/images/colliseam-member-menu-owner.webp', alt: "A member menu with every action: profile, edit username and name, message, promote to admin or mod, follow, kick, report and ban" },
+          { src: 'assets/images/colliseam-member-menu-admin.webp', alt: "A member menu that can promote to mod but not to admin" },
+          { src: 'assets/images/colliseam-member-menu-mod.webp', alt: "Another version of the full member menu" },
+          { src: 'assets/images/colliseam-member-menu-member.webp', alt: "A member menu without promotions: message, follow, kick, report and ban" },
+          { src: 'assets/images/colliseam-member-menu-self.webp', alt: "The shortest member menu: profile, edit your name, message, follow and report" },
+          { src: 'assets/images/colliseam-quickfind-menu.webp', alt: "The QuickFind options: Search Project, View your Projects, Add a Project and Help" },
+          { src: 'assets/images/colliseam-project-card.webp', alt: "A project card: name, description, tags, counts and a Join button" },
+          { src: 'assets/images/colliseam-project-cards.webp', alt: "Project cards with a screenshot, owner, status and tags" },
+          { src: 'assets/images/colliseam-notification-cards.webp', alt: "Notification cards for completed projects" },
+          { src: 'assets/images/colliseam-composer-states.webp', alt: "The post composer in its states" }
+        ] },
+      // FINAL DESIGN: landing and sign up, profile setup, the main pages, a project's workspace, then messages, profiles and settings
+      design:    { text: [
+          "Colliseam is where developers and designers find each other and build projects together. The app covers the whole path: a landing page and sign up, a profile setup with a live preview of your profile, then Home, Community, search and Find Projects.",
+          "Each project gets its own workspace: chat channels, announcements, discussions, a Kanban board, sticky notes and settings, with members listed by role.",
+          "Messages, notifications and profiles tie it together, so you can see who someone is before you team up."
+        ], images: [
+          { src: 'assets/images/colliseam-search.webp', alt: "Search for React: All, Tags, Users and Projects, tags to follow, and posts with React" },
+          { src: 'assets/images/colliseam-project-chat.webp', alt: "A project's chat: channels on the left, members by role on the right" },
+          { src: 'assets/images/colliseam-landing.webp', alt: "The landing page, the whole scroll" },
+          { src: 'assets/images/colliseam-landing-alt.webp', alt: "Another landing page layout, the whole scroll" },
+          { src: 'assets/images/colliseam-sign-up.webp', alt: "Sign up: the Join Us form beside a blue gradient" },
+          { src: 'assets/images/colliseam-setup-profile.webp', alt: "Profile setup: your picture, username and display name" },
+          { src: 'assets/images/colliseam-setup-role.webp', alt: "Profile setup: are you a developer or a designer?" },
+          { src: 'assets/images/colliseam-setup-describes.webp', alt: "Profile setup: what describes you best" },
+          { src: 'assets/images/colliseam-setup-describes-2.webp', alt: "Profile setup: what describes you best, as a designer" },
+          { src: 'assets/images/colliseam-setup-experience.webp', alt: "Profile setup: years of experience" },
+          { src: 'assets/images/colliseam-setup-project.webp', alt: "Profile setup: are you here for a project? Create one or join one" },
+          { src: 'assets/images/colliseam-setup-pick-projects.webp', alt: "Profile setup: pick projects to join" },
+          { src: 'assets/images/colliseam-setup-done.webp', alt: "Profile setup: everything set" },
+          { src: 'assets/images/colliseam-setup-preview-1.webp', alt: "Profile setup with a live preview of your profile beside it: your picture" },
+          { src: 'assets/images/colliseam-setup-preview-2.webp', alt: "The live preview while you fill in your username and display name" },
+          { src: 'assets/images/colliseam-setup-preview-3.webp', alt: "The live preview while you write your biography" },
+          { src: 'assets/images/colliseam-setup-preview-4.webp', alt: "The live preview while you add your profession and experience" },
+          { src: 'assets/images/colliseam-setup-preview-5.webp', alt: "The live preview while you add your skills" },
+          { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity" },
+          { src: 'assets/images/colliseam-community.webp', alt: "Community: posts with code and pictures, trending tags and people to follow" },
+          { src: 'assets/images/colliseam-post-reply.webp', alt: "Replying to a post" },
+          { src: 'assets/images/colliseam-tag.webp', alt: "A tag's posts with Projects for You beside them" },
+          { src: 'assets/images/colliseam-find-projects.webp', alt: "Find Your Projects: a grid of projects with filters" },
+          { src: 'assets/images/colliseam-quickfind.webp', alt: "QuickFind: turn your GitHub repositories into projects" },
+          { src: 'assets/images/colliseam-create-1.webp', alt: "The dashboard with the Create menu open: a post or a project" },
+          { src: 'assets/images/colliseam-create-2.webp', alt: "Create Project in a panel over the dashboard" },
+          { src: 'assets/images/colliseam-create-3.webp', alt: "Create Project: tags and questions for people who want to join" },
+          { src: 'assets/images/colliseam-create-4.webp', alt: "Create Project: the last step" },
+          { src: 'assets/images/colliseam-announcements.webp', alt: "Project announcements" },
+          { src: 'assets/images/colliseam-discussions.webp', alt: "Project discussions: a list of topics" },
+          { src: 'assets/images/colliseam-discussion-new.webp', alt: "Starting a new discussion" },
+          { src: 'assets/images/colliseam-discussion-open.webp', alt: "A discussion opened, with its replies" },
+          { src: 'assets/images/colliseam-kanban.webp', alt: "The project's Kanban board: To Do, In Progress and Done" },
+          { src: 'assets/images/colliseam-kanban-task.webp', alt: "A task opened: description, pictures, subtasks, status, priority, assignee and due date" },
+          { src: 'assets/images/colliseam-kanban-new-task.webp', alt: "Creating a task with a picture and subtasks" },
+          { src: 'assets/images/colliseam-sticky-notes.webp', alt: "Sticky notes: a canvas of notes, tools at the bottom, members on the right" },
+          { src: 'assets/images/colliseam-sticky-notes-edit.webp', alt: "Sticky notes with one selected and the text tools above it" },
+          { src: 'assets/images/colliseam-project-settings.webp', alt: "Project settings: general, members, roles, privacy, questions, and deleting the project" },
+          { src: 'assets/images/colliseam-messages-empty.webp', alt: "Messages with nothing open" },
+          { src: 'assets/images/colliseam-messages-request.webp', alt: "A message request from someone new" },
+          { src: 'assets/images/colliseam-messages-chat.webp', alt: "A conversation with replies and files" },
+          { src: 'assets/images/colliseam-messages-reply.webp', alt: "Replying to a message in a conversation" },
+          { src: 'assets/images/colliseam-messages-chat-2.webp', alt: "A longer conversation" },
+          { src: 'assets/images/colliseam-messages-chat-3.webp', alt: "A conversation with the people list narrowed" },
+          { src: 'assets/images/colliseam-notifications.webp', alt: "The notifications panel: follows, upvotes, join requests and replies" },
+          { src: 'assets/images/colliseam-profile-self.webp', alt: "Your own profile: banner, bio, skills, medals and your feed" },
+          { src: 'assets/images/colliseam-profile-projects.webp', alt: "Someone else's profile, Projects tab" },
+          { src: 'assets/images/colliseam-profile-repos.webp', alt: "Someone else's profile, Repositories tab" },
+          { src: 'assets/images/colliseam-app-settings.webp', alt: "App settings: your account, picture, name, username, profession and biography" },
+          { src: 'assets/images/colliseam-not-found.webp', alt: "Page not found" }
+        ] },
+      learned:   { text: [], images: [] }
     }
   }
 ];
