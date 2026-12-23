@@ -42,7 +42,12 @@ async function graph(path, token) {
 
 // The token may be the Page's own key, or a personal (User) key of someone who manages the Page.
 // A User has no follower count, so with a User key, look up the Page's key first.
-async function meta(token) {
+async function meta(raw) {
+  // a pasted key can pick up quotes, spaces or line breaks: keep only the key itself (Meta keys start with EAA)
+  const plain = raw.replace(/[^A-Za-z0-9]/g, '');
+  const token = plain.includes('EAA') ? plain.slice(plain.indexOf('EAA')) : '';
+  console.log(`META_PAGE_TOKEN: ${raw.length} characters saved, key is ${token.length} characters`);
+  if (!token) throw new Error('the saved value has no Meta key in it (keys start with EAA)');
   const fields = 'followers_count,instagram_business_account{followers_count}';
   try {
     const d = (await graph(`debug_token?input_token=${encodeURIComponent(token)}`, token)).data;
