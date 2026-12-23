@@ -75,7 +75,8 @@ export const PROJECTS = [
       design: {
         text: [
           "The final site has 14 pages: Home; Tutoring, with a page for each stage of school (Pre-K to 5, 6 to 8, 9 to 12, and college) plus Learning Support, SOL Prep, and Foreign Languages; How It Works; About Us; a booking page; and Careers, with a tutor application. It uses real photos of tutors working with students, and every page has a \"Get Started\" button that leads to the free assessment form. The Careers page also collects tutor applications, which helps with hiring.",
-          "The company now owns and controls its own site, and I can update it any time."
+          "The company now owns and controls its own site, and I can update it any time.",
+          "The owner and the leadership team loved it, and it's in real use: tutors find the job on the Careers page and apply through it."
         ],
         // Every page of the live site, whole, as of December 2026: desktop in the menu's order, then the phone layout
         images: [
@@ -123,7 +124,8 @@ export const PROJECTS = [
       design:    { text: [
           "The staff site has a page for each part of running the company: a dashboard with tutor and client numbers over time, notifications, applications, family inquiries, interviews, clients, tutors and a tutor map. Every list can be searched and filtered, and a row opens in place to show its details.",
           "Tutors get their own portal with their week, their students and their availability. Applicants see the public side: the Apply page with an availability grid, then a private page to book their interview, virtual or in person.",
-          "On phones, the menu folds away and the tables turn into cards."
+          "On phones, the menu folds away and the tables turn into cards.",
+          "It's in real use: the team sends applicants the link, and they apply and book their interviews through it."
         ], images: [
           { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" },
           { src: 'assets/images/m2l-staff-notifications.webp', alt: "Notifications: a feed of new applications, availability changes, booked interviews, family inquiries and tutor requests, each with its time" },
@@ -167,7 +169,7 @@ export const PROJECTS = [
       // OVERVIEW and FINAL DESIGN: the live 2026 redesign. PROBLEM: the old design, as it stood in March 2025 before the redesign.
       overview:  { text: [
           "Lumnos is the website for a creative studio, built around the idea of light: the studio's work, services, and team, all in one place.",
-          "I started it with friends in 2024 as a project for fun, as Lead Designer. After a two-year break, I came back in 2026 and redesigned the whole site."
+          "I started it with friends in 2024 as a project for fun, as Lead Designer. A friend handled development; the design, from the first concepts to the final site, was all mine. After a two-year break, I came back in 2026 and redesigned the whole site."
         ], images: [
           { src: 'assets/images/lm-final-home-hero.webp', alt: "The redesigned home page: a 3D studio room at night in a rounded frame, with LUMNOS in huge off-white capitals and Dream Big. We'll Design it. below" }
         ] },
@@ -412,7 +414,8 @@ export const PROJECTS = [
       // OVERVIEW and FINAL DESIGN: the live redesign. PROBLEM: the old design, before it.
       overview:  { text: [
           "Mark's Modpacks is the home of Epic Legion's Minecraft modpacks: one scrolling page where players browse the featured packs and jump to CurseForge or Modrinth to download them.",
-          "I first designed it in 2023 as Lead Designer and Manager for a team of five friends. It was my first ever website. In 2026 I came back to it and redesigned it from the ground up."
+          "I first designed it in 2023 as Lead Designer and Manager for a team of five friends. It was my first ever website. In 2026 I came back to it and redesigned it from the ground up.",
+          "Mark's packs were already popular, with players downloading them on CurseForge and Modrinth. The site gave his work a home of its own."
         ], images: [
           { src: 'assets/images/el-new-hero.webp', alt: "The redesigned home page: MARK'S MODPACKS in large type over a foggy night forest with a glowing green block" }
         ] },
