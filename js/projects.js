@@ -113,7 +113,7 @@ export const PROJECTS = [
       }
     }
   },
-  { title: "LOREN PIERCE", role: "Designer", year: "2026", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
+  { title: "LOREN PIERCE", role: "Designer", year: "2024–2026", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
     styleGuide: {
       fonts: [
         { name: "Bricolage Grotesque", use: "The name and headings", weights: "600 and 800", sample: "LOREN PIERCE*", sampleWeight: 800, sampleWidth: "80%", google: "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800" },
@@ -124,17 +124,48 @@ export const PROJECTS = [
       ]
     },
     caseStudy: {
-      overview:  { text: [], images: [''] },
-      problem:   { text: [], images: ['', ''] },
+      overview:  { text: [
+          "Loren Pierce is a portfolio for my best friend Loren, a new travel and street photographer. It shows his photos from Prague, Berlin, New York, Japan and the Philippines across three pages: Home, Work and Services.",
+          "It started from a photography design I made two years earlier. When Loren came back from his trips with a camera full of photos, it was the perfect fit."
+        ], images: [
+          { src: 'assets/images/lp-final-home-hero.webp', alt: "The home page: LOREN PIERCE* in huge black condensed type across the top, a photo of Prague Castle above the river, and a short intro about the photographer" }
+        ] },
+      // PROBLEM: the original Figma design from two years earlier, whole and then section by section
+      problem:   { text: [
+          "Loren had photos from his trips, but nowhere to show them.",
+          "I had the other half: this photography design, sitting in my Figma files for two years. A Figma file can't show how a page scrolls or how a photo opens, and recruiters want to click through a real website."
+        ], images: [
+          { src: 'assets/images/lp-v1-home.webp', alt: "The original Figma design of the whole home page, two years earlier, in black and white: a huge condensed name with an asterisk, then My Expertise, My Process, My Featured Work and a black footer" },
+          { src: 'assets/images/lp-v1-hero.webp', alt: "The original hero: JOE MCDAVID* in huge black condensed type, a misty forest in the snow, and a short intro beside an arrow" },
+          { src: 'assets/images/lp-v1-expertise.webp', alt: "My Expertise on a black panel: a headline with some words in white and some in gray, Nature, Sports and Travel on the right, and a row of photos of the Oregon coast and a sheep in a field" },
+          { src: 'assets/images/lp-v1-process.webp', alt: "My Process: Refining Beauty in Every Detail, three steps, Capture, Refine and Deliver, and a wide photo of Sawnee Mountain with a My Services button" },
+          { src: 'assets/images/lp-v1-featured.webp', alt: "My Featured Work: Through the lens of adventure and human connection, Japan, Oregon and Ireland listed beside photos of an Osaka street and Osaka Castle, and a View Full Portfolio button" },
+          { src: 'assets/images/lp-v1-footer.webp', alt: "The original footer on black: Let's Work and an email address, the page and social links, a striped asterisk, and the name running across the bottom" }
+        ] },
       // PROCESS: the first sketch of the Work page, then two earlier ideas for a Services page section
-      process:   { text: [], images: [
+      process:   { text: [
+          "The home page barely changed from that original design. I designed it in one pass and it still felt right, so I kept the layout and rewrote each section around Loren: what he shoots, how he works and where he's been.",
+          "The Work and Services pages were new. I'd had the Work page in my head for a long time, so I sketched it first: rows of photos hanging from one straight edge. For Services, I tried two layouts before landing on one that keeps one service in focus at a time."
+        ], images: [
           { src: 'assets/images/lp-sketch-work.webp', alt: "A first sketch of the Work page: two rows of photo frames, some tall and some wide, hanging at different heights from one straight top edge, each row with a short line for its title" },
           { src: 'assets/images/lp-idea-service-photo-left.webp', alt: "An earlier idea for a service: 01 TRAVEL & LOCATION in huge condensed capitals, a large photo of Prague Castle on the left, and on the right Quote on request, a short description, a What's included list and a Get in Touch for a Quote button" },
           { src: 'assets/images/lp-idea-service-list.webp', alt: "Another earlier idea: the four services stacked in a list on the left with TRAVEL & LOCATION picked out in black and the others in gray, and its details, a 01 / 04 counter, the button and the Prague photo on the right" }
         ] },
-      decisions: { text: [], images: ['', ''] },
+      decisions: { text: [
+          "A huge name. The site is about Loren, so his name runs across the top in big condensed type: bold, modern and impossible to miss.",
+          "Black and white only. The design stays minimal and clean, so the photos bring all the color.",
+          "Rows that slide. On the Work page, each place is a row of photos that slides sideways as you scroll, something newer and more fun than a plain grid.",
+          "A smooth zoom. Clicking a photo zooms into its row instead of jumping to a new page, so browsing never breaks the flow.",
+          "An asterisk as a signature. It follows the name and shows up across the site, down to the loading screen, giving the clean design a touch of its own."
+        ], images: [
+          { src: 'assets/images/lp-final-work-rows.webp', alt: "The NEW YORK row on the Work page, sliding sideways as you scroll, with JAPAN coming up below" },
+          { src: 'assets/images/lp-final-work-focus.webp', alt: "A photo of Tyn Church clicked open on the Work page: the camera zooms into its row, the photos beside it fade, and a strip of thumbnails counts 04 / 15" }
+        ] },
       // FINAL DESIGN: the live site, December 2026: Home section by section, Work, Services, then the phone layout
-      design:    { text: [], images: [
+      design:    { text: [
+          "The live site has three pages. Home introduces Loren, what he shoots, how he works and five featured places. Work has one row of photos per place, and Services lists what he can shoot for clients, with answers to common questions.",
+          "On phones, everything stacks into one column."
+        ], images: [
           { src: 'assets/images/lp-final-home-hero.webp', alt: "The home page: LOREN PIERCE* in huge black condensed type across the top, a photo of Prague Castle above the river, and a short intro about the photographer" },
           { src: 'assets/images/lp-final-home-what-i-shoot.webp', alt: "What I Shoot on a black panel: Streets, buildings and the occasional garden, a list of Streets, Architecture and Nature, and a slideshow of street photos opening on Chinatown in Manila" },
           { src: 'assets/images/lp-final-home-how-i-work.webp', alt: "How I Work: Mostly, I just walk, three steps, Walk, Wait and Edit, and a wide photo of the Prague rooftops" },
@@ -157,7 +188,13 @@ export const PROJECTS = [
           { src: 'assets/images/lp-final-phone-services.webp', alt: "The Services page on a phone: What I Can Shoot for You and TRAVEL & LOCATION" },
           { src: 'assets/images/lp-final-phone-services-editorial.webp', alt: "BRAND & EDITORIAL on a phone, with its photo and the Get in Touch for a Quote button" }
         ] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [
+          "This was my first design built around so many photos. The challenge was fitting them all together without the page feeling crowded, which is why the rows, the white space and the black and white frame matter so much.",
+          "It also got a design out of my Figma files and onto the web, where people can scroll it, open the photos and see the motion.",
+          "Next time, I want to push it further and try something more radical, now that I know the clean version works."
+        ], images: [
+          { src: 'assets/images/lp-final-work.webp', alt: "The Work page: one row of photos per place, starting with PRAGUE, 15 photos, at different heights along one straight top edge" }
+        ] }
     }
   },
   { title: "LUMNOS", role: "Lead Designer", year: "2024–2026", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A creative studio site built around light: a 3D studio room you look into, a gold glow that follows the cursor, and a star that turns as you scroll past the services.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
