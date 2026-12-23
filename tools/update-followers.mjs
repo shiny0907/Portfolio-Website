@@ -34,11 +34,26 @@ async function tiktok() {
   return { followers: n('followerCount'), likes: n('heartCount') };
 }
 
-async function meta(token) {
-  const url = `${GRAPH}/me?fields=followers_count,instagram_business_account{followers_count}&access_token=${encodeURIComponent(token)}`;
-  const j = await (await fetch(url)).json();
+async function graph(path, token) {
+  const j = await (await fetch(`${GRAPH}/${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(token)}`)).json();
   if (j.error) throw new Error(j.error.message);
-  return { facebook: j.followers_count, instagram: j.instagram_business_account?.followers_count };
+  return j;
+}
+
+// The token may be the Page's own key, or a personal (User) key of someone who manages the Page.
+// A User has no follower count, so with a User key, look up the Page's key first.
+async function meta(token) {
+  const fields = 'followers_count,instagram_business_account{followers_count}';
+  let page;
+  try { page = await graph(`me?fields=${fields}`, token); console.log('META_PAGE_TOKEN: Page key'); }
+  catch (e) {
+    const { data = [] } = await graph('me/accounts?fields=name,access_token', token);
+    const p = data.find((d) => d.name === 'shinydrums') ?? data[0];
+    if (!p) throw new Error(`${e.message}; and the key manages no Page`);
+    console.log('META_PAGE_TOKEN: User key, using it to get the Page key');
+    page = await graph(`me?fields=${fields}`, p.access_token);
+  }
+  return { facebook: page.followers_count, instagram: page.instagram_business_account?.followers_count };
 }
 
 let fresh = 0;
