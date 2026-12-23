@@ -13,9 +13,6 @@
       <image:loc>https://shiningyu.com/assets/images/project-mindset2learn.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shiningyu.com/assets/images/project-m2l-staff.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shiningyu.com/assets/images/project-lumnos.webp</image:loc>
     </image:image>
     <image:image>
@@ -26,6 +23,9 @@
     </image:image>
     <image:image>
       <image:loc>https://shiningyu.com/assets/images/project-epic-legion.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shiningyu.com/assets/images/project-m2l-staff.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shiningyu.com/assets/images/project-mapalo.webp</image:loc>

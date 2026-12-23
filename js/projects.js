@@ -114,46 +114,6 @@ export const PROJECTS = [
       }
     }
   },
-  { title: "MINDSET2LEARN STAFF", role: "Internal web app", year: "2026", desc: "The staff site behind Mindset2Learn Tutoring. Applications, family inquiries, interviews, clients and tutors in one place, with a weekly availability grid, a tutor map, and pages where applicants apply and book their own interviews.", tags: ["Web App", "Dashboard", "Scheduling"], cover: 'assets/images/project-m2l-staff.webp',
-    caseStudy: {
-      // Every person and detail in these pictures is made up, except Shining's own name; the office address and email are the public ones from mindset2learn.com
-      overview:  { text: [], images: [
-          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" }
-        ] },
-      // FINAL DESIGN: the staff pages in the menu's order, the tutor's own portal, the applicant's pages, then the phone layout
-      design:    { text: [
-          "The staff site has a page for each part of running the company: a dashboard with tutor and client numbers over time, notifications, applications, family inquiries, interviews, clients, tutors and a tutor map. Every list can be searched and filtered, and a row opens in place to show its details.",
-          "Tutors get their own portal with their week, their students and their availability. Applicants see the public side: the Apply page with an availability grid, then a private page to book their interview, virtual or in person.",
-          "On phones, the menu folds away and the tables turn into cards.",
-          "It's in real use: the team sends applicants the link, and they apply and book their interviews through it."
-        ], images: [
-          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" },
-          { src: 'assets/images/m2l-staff-notifications.webp', alt: "Notifications: a feed of new applications, availability changes, booked interviews, family inquiries and tutor requests, each with its time" },
-          { src: 'assets/images/m2l-staff-applications.webp', alt: "Applications: totals for all, in progress, hired and not selected, above a table of applicants with role, grades, hours a week, travel time, resume and a status picker" },
-          { src: 'assets/images/m2l-staff-application-open.webp', alt: "An application opened in place: contact details, subjects and grades, hours and travel, interview status, notes, and the applicant's free hours on Monday, Wednesday and Thursday as orange bars" },
-          { src: 'assets/images/m2l-staff-inquiries.webp', alt: "Inquiries: families who asked about tutoring, with totals for new, called and became clients, and each family's message, a status and a Call button" },
-          { src: 'assets/images/m2l-staff-interviews.webp', alt: "Interviews: a form to invite an applicant by email, then upcoming interviews with who hosts and who takes notes, and buttons to reschedule, change who or cancel" },
-          { src: 'assets/images/m2l-staff-interviews-everyone.webp', alt: "Everyone's times: a week view of when each leader is free to interview, one color per person, with booked interviews in black" },
-          { src: 'assets/images/m2l-staff-clients.webp', alt: "Clients: totals for current clients, tutors teaching, missing info and old clients, above a table of clients with grade, subjects, tutor, days and times, and location" },
-          { src: 'assets/images/m2l-staff-client-open.webp', alt: "A client opened in place: the parent's contact details, the sessions, the tutor and sub tutor, notes for the whole team, and buttons to edit, move to old clients or close" },
-          { src: 'assets/images/m2l-staff-tutors.webp', alt: "Tutors: totals for current tutors, teaching now and can take more, above a table of tutors with their clients, open hours, subjects, grades and phone" },
-          { src: 'assets/images/m2l-staff-tutor-profile.webp', alt: "A tutor's profile: their clients, subs, sessions and hours a week, their week from Sunday to Saturday, and the start of their availability" },
-          { src: 'assets/images/m2l-staff-tutor-availability.webp', alt: "A tutor's availability grid by half hour: orange when they're free, yellow for their sessions, and gray for the 30 minutes of driving before and after in-person sessions" },
-          { src: 'assets/images/m2l-staff-tutor-map.webp', alt: "Tutor Map: a map of the Fairfax area with a pin for each tutor's home and the office, above cards with each tutor's address, phone and email" },
-          { src: 'assets/images/m2l-staff-tutor-portal.webp', alt: "The tutor's own portal: Hi, Daniel!, their students, subs, sessions and hours a week, their week, and their availability" },
-          { src: 'assets/images/m2l-staff-tutor-portal-availability.webp', alt: "The tutor's availability in their portal, the same orange and yellow grid, with their students and details below" },
-          { src: 'assets/images/m2l-staff-apply.webp', alt: "The public Apply page for Part-Time Tutor: the role, what you'll do and what we're looking for, beside a form with subjects to pick" },
-          { src: 'assets/images/m2l-staff-apply-availability.webp', alt: "Further down the Apply page: an empty week grid to click or drag the hours you're free, then hours a week, travel time and how you heard about us" },
-          { src: 'assets/images/m2l-staff-booking.webp', alt: "The applicant's private booking page: Hi Alex, let's find a time, a choice of virtual or in person, a calendar to pick a day, and a summary with a Book interview button" },
-          { src: 'assets/images/m2l-staff-booked.webp', alt: "Booked: See you Saturday, Alex!, the day, time and Google Meet details, with buttons to pick a different time or cancel" },
-          { src: 'assets/images/m2l-staff-phone-dashboard.webp', alt: "The dashboard on a phone: the greeting, the leadership team, the counts stacked, and the graph" },
-          { src: 'assets/images/m2l-staff-phone-applications.webp', alt: "Applications on a phone: the totals two by two, then each applicant as a card with a View button and a status picker" },
-          { src: 'assets/images/m2l-staff-phone-tutor-portal.webp', alt: "The tutor portal on a phone: Hi, Daniel!, the counts two by two, and their week as a list of days" },
-          { src: 'assets/images/m2l-staff-phone-booking.webp', alt: "The booking page on a phone: Hi Alex, let's find a time, and the virtual and in person choices stacked" },
-          { src: 'assets/images/m2l-staff-phone-apply.webp', alt: "The Apply page on a phone: Part-Time Tutor, where, how and the pay, and About the role" }
-        ] }
-    }
-  },
   { title: "LUMNOS", role: "Lead Designer", year: "2024–2026", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A creative studio site built around light: a 3D studio room you look into, a gold glow that follows the cursor, and a star that turns as you scroll past the services.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
     styleGuide: {
       fonts: [
@@ -353,8 +313,16 @@ export const PROJECTS = [
   { title: "FELINE", role: "Designer", year: "2023–2026", url: "https://epiclegionstudio.github.io/Feline/", desc: "A tiny pixel-art planet of cats. Spin the world to find 46 cats where their breeds come from, then click one to meet it: its story, its real coat colors and a fun fact.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp',
     caseStudy: {
       // PROBLEM: the first version, as it stood in October 2023 (cut off above the footer)
-      overview:  { text: [], images: [''] },
-      problem:   { text: [], images: [
+      overview:  { text: [
+          "Feline is a website for learning about cat breeds, because I really love cats. It's a tiny 3D planet where 46 cats stand where their breeds come from, each with a card about its story, its coat colors and a fun fact.",
+          "It's also the project I've redesigned the most: from my very first website in 2023, to a Figma redesign in 2024, to the planet in 2026."
+        ], images: [
+          { src: 'assets/images/fe-final-planet.webp', alt: "The planet: a pixel-art Earth in space with cat name tags like Maine Coon, Manx and Norwegian Forest Cat, the sun glowing behind, and the Library of 46 cats on the left" }
+        ] },
+      problem:   { text: [
+          "The 2023 version was the first website I ever designed, and I coded it myself. I didn't know how to design yet. I was testing the waters, and figuring out how to make a website is how I got into design.",
+          "It was pink and purple, the pages didn't hold together, and on phones the layout fell apart."
+        ], images: [
           { src: 'assets/images/fe-old-index.webp', alt: "The 2023 home page: a pixel-art banner of a cat on a window ledge looking out over a purple night city under a full moon, titled Shiny's Website, above a counter, a dice roll and test forms in plain browser styling" },
           { src: 'assets/images/fe-old-progress.webp', alt: "The 2023 Progress page: Explore My Life, Games, and Cat-tastic Memories, an HTML/CSS tag, and cards for Day 1 to Day 9 of learning web development, still filled with placeholder text" },
           { src: 'assets/images/fe-old-song.webp', alt: "The 2023 About Me page, My Favorite Songs: the lyrics to Wavy Gravy by Okey Dokey in a purple box beside a yellow cover, with page numbers below" },
@@ -363,7 +331,10 @@ export const PROJECTS = [
           { src: 'assets/images/fe-old-phone-song.webp', alt: "The 2023 song page on a phone: the lyrics squeezed into a column a few words wide" }
         ] },
       // PROCESS: the 2024 Figma redesign, a guide to cat breeds: the whole home page, then section by section
-      process:   { text: [], images: [
+      process:   { text: [
+          "In 2024 I started meeting developers, and we turned Feline into an ultimate guide to cat breeds, just for fun and practice. This orange design came out of learning to work together.",
+          "Then, like most of my projects, it sat for two years. When I came back to build my portfolio, I kept the idea, learning about cat breeds, and redesigned it from scratch as a 3D planet."
+        ], images: [
           { src: 'assets/images/fe-v2-home.webp', alt: "The 2024 Figma redesign of the whole Feline home page, a guide to cat breeds in light gray, black and orange, from the hero down to the newsletter footer" },
           { src: 'assets/images/fe-v2-hero.webp', alt: "The hero: WELCOME TO FELINE in heavy black capitals with FELINE in orange, Your Ultimate Guide to Cat Breeds, a Learn More button, and an orange cat asleep in a white arch" },
           { src: 'assets/images/fe-v2-discover.webp', alt: "Discover the World of Cats: a kitten on a scratching post in a tall rounded frame, beside a paragraph about the site and an Explore Database button" },
@@ -372,7 +343,15 @@ export const PROJECTS = [
           { src: 'assets/images/fe-v2-about.webp', alt: "About Us: three overlapping photos of cats and kittens beside the mission, to give reliable information on every cat breed" },
           { src: 'assets/images/fe-v2-newsletter.webp', alt: "Join Our Newsletter: an email field above an orange curve, and a cat in a round orange frame" }
         ] },
-      decisions: { text: [], images: ['', ''] },
+      decisions: { text: [
+          "A planet to explore. Instead of a list, the breeds live on a world you spin, each standing where it comes from, so learning about a cat starts with where it's from.",
+          "Low-poly and pixelated on purpose. I love the look of old video games, with blocky shapes and chunky pixels, and the cats look cute in it: fun, cute and adorable.",
+          "Cats you can play with. You can pet each cat and switch between its real coat colors, so learning about breeds feels like playing.",
+          "Short and fun to read. Each card keeps it light: a few stats, a short description and a fun fact."
+        ], images: [
+          { src: 'assets/images/fe-final-planet-asia.webp', alt: "The planet spun round to Asia, with tags for the Siberian, Persian, Birman, Burmese, Singapura and Japanese Bobtail where their breeds come from" },
+          { src: 'assets/images/fe-final-cat-pet.webp', alt: "A cream tabby Scottish Fold being petted, its eyes closed in a happy smile, standing on a grassy cliff" }
+        ] },
       // FINAL DESIGN: the live site, December 2026, on a laptop: loading, the planet, search, then the cats; then a big screen, a tablet and a phone
       design:    { text: [
           "The live site is one 3D planet. A pixel-art loading screen leads to the world, with a Library of all 46 cats on the left. You drag to spin the planet, scroll to zoom, and each cat stands in the place its breed comes from.",
@@ -397,7 +376,12 @@ export const PROJECTS = [
           { src: 'assets/images/fe-final-phone-cat.webp', alt: "A Scottish Fold on a phone, with the top of its card: origin, lifespan, weight, personality and coat colors" },
           { src: 'assets/images/fe-final-phone-cat-end.webp', alt: "The same card scrolled down on a phone: the fun fact, sources, and the Prev, Pet and Next buttons" }
         ] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [
+          "It's normal to switch ideas and take years-long breaks on a project. What matters is coming back and finishing it.",
+          "I'm a much better designer now than I was in 2023 or 2024, and you can see it side by side: the same love of cats, designed three times, each one better than the last."
+        ], images: [
+          { src: 'assets/images/fe-final-cat-maine-coon.webp', alt: "A Maine Coon standing in a pine forest under the moon, beside its card" }
+        ] }
     }
   },
   { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
@@ -464,6 +448,46 @@ export const PROJECTS = [
           "Next time, I'll set those rules before designing a single page, instead of discovering them halfway through."
         ], images: [
           { src: 'assets/images/el-picker-old-new.webp', alt: "The modpack picker, old and new: the old one navy with tabs, a rounded screenshot, and a long paragraph; the new one off-white with a stacked list in Helina, a shorter description, and a sharp-edged stack of screenshots" }
+        ] }
+    }
+  },
+  { title: "MINDSET2LEARN STAFF", role: "Internal web app", year: "2026", desc: "The staff site behind Mindset2Learn Tutoring. Applications, family inquiries, interviews, clients and tutors in one place, with a weekly availability grid, a tutor map, and pages where applicants apply and book their own interviews.", tags: ["Web App", "Dashboard", "Scheduling"], cover: 'assets/images/project-m2l-staff.webp',
+    caseStudy: {
+      // Every person and detail in these pictures is made up, except Shining's own name; the office address and email are the public ones from mindset2learn.com
+      overview:  { text: [], images: [
+          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" }
+        ] },
+      // FINAL DESIGN: the staff pages in the menu's order, the tutor's own portal, the applicant's pages, then the phone layout
+      design:    { text: [
+          "The staff site has a page for each part of running the company: a dashboard with tutor and client numbers over time, notifications, applications, family inquiries, interviews, clients, tutors and a tutor map. Every list can be searched and filtered, and a row opens in place to show its details.",
+          "Tutors get their own portal with their week, their students and their availability. Applicants see the public side: the Apply page with an availability grid, then a private page to book their interview, virtual or in person.",
+          "On phones, the menu folds away and the tables turn into cards.",
+          "It's in real use: the team sends applicants the link, and they apply and book their interviews through it."
+        ], images: [
+          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" },
+          { src: 'assets/images/m2l-staff-notifications.webp', alt: "Notifications: a feed of new applications, availability changes, booked interviews, family inquiries and tutor requests, each with its time" },
+          { src: 'assets/images/m2l-staff-applications.webp', alt: "Applications: totals for all, in progress, hired and not selected, above a table of applicants with role, grades, hours a week, travel time, resume and a status picker" },
+          { src: 'assets/images/m2l-staff-application-open.webp', alt: "An application opened in place: contact details, subjects and grades, hours and travel, interview status, notes, and the applicant's free hours on Monday, Wednesday and Thursday as orange bars" },
+          { src: 'assets/images/m2l-staff-inquiries.webp', alt: "Inquiries: families who asked about tutoring, with totals for new, called and became clients, and each family's message, a status and a Call button" },
+          { src: 'assets/images/m2l-staff-interviews.webp', alt: "Interviews: a form to invite an applicant by email, then upcoming interviews with who hosts and who takes notes, and buttons to reschedule, change who or cancel" },
+          { src: 'assets/images/m2l-staff-interviews-everyone.webp', alt: "Everyone's times: a week view of when each leader is free to interview, one color per person, with booked interviews in black" },
+          { src: 'assets/images/m2l-staff-clients.webp', alt: "Clients: totals for current clients, tutors teaching, missing info and old clients, above a table of clients with grade, subjects, tutor, days and times, and location" },
+          { src: 'assets/images/m2l-staff-client-open.webp', alt: "A client opened in place: the parent's contact details, the sessions, the tutor and sub tutor, notes for the whole team, and buttons to edit, move to old clients or close" },
+          { src: 'assets/images/m2l-staff-tutors.webp', alt: "Tutors: totals for current tutors, teaching now and can take more, above a table of tutors with their clients, open hours, subjects, grades and phone" },
+          { src: 'assets/images/m2l-staff-tutor-profile.webp', alt: "A tutor's profile: their clients, subs, sessions and hours a week, their week from Sunday to Saturday, and the start of their availability" },
+          { src: 'assets/images/m2l-staff-tutor-availability.webp', alt: "A tutor's availability grid by half hour: orange when they're free, yellow for their sessions, and gray for the 30 minutes of driving before and after in-person sessions" },
+          { src: 'assets/images/m2l-staff-tutor-map.webp', alt: "Tutor Map: a map of the Fairfax area with a pin for each tutor's home and the office, above cards with each tutor's address, phone and email" },
+          { src: 'assets/images/m2l-staff-tutor-portal.webp', alt: "The tutor's own portal: Hi, Daniel!, their students, subs, sessions and hours a week, their week, and their availability" },
+          { src: 'assets/images/m2l-staff-tutor-portal-availability.webp', alt: "The tutor's availability in their portal, the same orange and yellow grid, with their students and details below" },
+          { src: 'assets/images/m2l-staff-apply.webp', alt: "The public Apply page for Part-Time Tutor: the role, what you'll do and what we're looking for, beside a form with subjects to pick" },
+          { src: 'assets/images/m2l-staff-apply-availability.webp', alt: "Further down the Apply page: an empty week grid to click or drag the hours you're free, then hours a week, travel time and how you heard about us" },
+          { src: 'assets/images/m2l-staff-booking.webp', alt: "The applicant's private booking page: Hi Alex, let's find a time, a choice of virtual or in person, a calendar to pick a day, and a summary with a Book interview button" },
+          { src: 'assets/images/m2l-staff-booked.webp', alt: "Booked: See you Saturday, Alex!, the day, time and Google Meet details, with buttons to pick a different time or cancel" },
+          { src: 'assets/images/m2l-staff-phone-dashboard.webp', alt: "The dashboard on a phone: the greeting, the leadership team, the counts stacked, and the graph" },
+          { src: 'assets/images/m2l-staff-phone-applications.webp', alt: "Applications on a phone: the totals two by two, then each applicant as a card with a View button and a status picker" },
+          { src: 'assets/images/m2l-staff-phone-tutor-portal.webp', alt: "The tutor portal on a phone: Hi, Daniel!, the counts two by two, and their week as a list of days" },
+          { src: 'assets/images/m2l-staff-phone-booking.webp', alt: "The booking page on a phone: Hi Alex, let's find a time, and the virtual and in person choices stacked" },
+          { src: 'assets/images/m2l-staff-phone-apply.webp', alt: "The Apply page on a phone: Part-Time Tutor, where, how and the pay, and About the role" }
         ] }
     }
   },
