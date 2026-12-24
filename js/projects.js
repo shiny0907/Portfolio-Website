@@ -58,7 +58,8 @@ export const PROJECTS = [
           { src: 'assets/images/m2l-figma-how-it-works.webp', alt: "The How It Works page in Figma, with a dashed path linking the three steps" },
           { src: 'assets/images/m2l-figma-tutoring.webp', alt: "The Tutoring page and the Building strong foundations page for grades Pre-K to 5 in Figma" },
           { src: 'assets/images/m2l-figma-careers.webp', alt: "The Careers page and the Part-Time Tutor application in Figma" },
-          { src: 'assets/images/m2l-figma-about.webp', alt: "The About Us page in Figma" }
+          { src: 'assets/images/m2l-figma-about.webp', alt: "The About Us page in Figma" },
+          { src: 'assets/images/m2l-google-sitelinks.webp', alt: "Google's result for Mindset2Learn Tutoring, with sitelinks for Tutoring, About Us, Book a Free Assessment, College Tutoring, and Learning Support" }
         ]
       },
       decisions: {
@@ -108,9 +109,7 @@ export const PROJECTS = [
           "Owning the launch end to end taught me that going live is only half the job. Getting Google to index the new pages and drop the old ones was its own project: Search Console, a sitemap, and an updated Business Profile.",
           "Next time, I'll archive the old site before switching the domain. A full backup keeps a record of where the project started and makes the before and after easy to show."
         ],
-        images: [
-          { src: 'assets/images/m2l-google-sitelinks.webp', alt: "Google's result for Mindset2Learn Tutoring, with sitelinks for Tutoring, About Us, Book a Free Assessment, College Tutoring, and Learning Support" }
-        ]
+        images: []
       }
     }
   },
@@ -221,9 +220,7 @@ export const PROJECTS = [
           "New tools changed what I can design. 3D shapes, and even whole 3D rooms, were out of reach in 2024. Now I can bring them to life, so ideas don't have to stay in the drawer.",
           "It was also my first time putting live recordings of my other websites into a portfolio, and I pushed past safe choices, like the star that turns as you scroll.",
           "Next time, I'll make sure I can change every piece of a design myself, so one asset I can't edit never holds the whole project back."
-        ], images: [
-          { src: 'assets/images/lm-final-home-closing.webp', alt: "The closing section: Designing brilliance, illuminating brands. beside a black 3D diamond with gold edges" }
-        ] }
+        ], images: [] }
     }
   },
   { title: "LOREN PIERCE", role: "Designer", year: "2024–2026", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
@@ -305,9 +302,7 @@ export const PROJECTS = [
           "This was my first design built around so many photos. The challenge was fitting them all together without the page feeling crowded, which is why the rows, the white space and the black and white frame matter so much.",
           "It also got a design out of my Figma files and onto the web, where people can scroll it, open the photos and see the motion.",
           "Next time, I want to push it further and try something more radical, now that I know the clean version works."
-        ], images: [
-          { src: 'assets/images/lp-final-work.webp', alt: "The Work page: one row of photos per place, starting with PRAGUE, 15 photos, at different heights along one straight top edge" }
-        ] }
+        ], images: [] }
     }
   },
   { title: "FELINE", role: "Designer", year: "2023–2026", url: "https://epiclegionstudio.github.io/Feline/", desc: "A tiny pixel-art planet of cats. Spin the world to find 46 cats where their breeds come from, then click one to meet it: its story, its real coat colors and a fun fact.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp',
@@ -379,9 +374,7 @@ export const PROJECTS = [
       learned:   { text: [
           "It's normal to switch ideas and take years-long breaks on a project. What matters is coming back and finishing it.",
           "I'm a much better designer now than I was in 2023 or 2024, and you can see it side by side: the same love of cats, designed three times, each one better than the last."
-        ], images: [
-          { src: 'assets/images/fe-final-cat-maine-coon.webp', alt: "A Maine Coon standing in a pine forest under the moon, beside its card" }
-        ] }
+        ], images: [] }
     }
   },
   { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
@@ -428,6 +421,7 @@ export const PROJECTS = [
           "Transitions that fit Minecraft. Sections change with a blocky pixel wipe instead of smooth, rounded reveals, and the night sections got a starfield of square stars, with shooting stars you can click to make a wish.",
           "Sharp edges everywhere. I removed the rounded corners from pictures and panels, so every shape matches the blocks."
         ], images: [
+          { src: 'assets/images/el-picker-old-new.webp', alt: "The modpack picker, old and new: the old one navy with tabs, a rounded screenshot, and a long paragraph; the new one off-white with a stacked list in Helina, a shorter description, and a sharp-edged stack of screenshots" },
           { src: 'assets/images/el-new-transition.webp', alt: "A blocky pixel transition: black blocks rise over the modpack picker as the page moves into the next section" }
         ] },
       design:    { text: [
@@ -446,9 +440,7 @@ export const PROJECTS = [
           "Redoing my first design taught me to let one theme drive every choice. Once I committed to Minecraft's blocks, the typeface, the corners, and the transitions all had a clear answer, and the site finally felt like one system.",
           "I also learned that less does more. Fewer colors let navy stand out, shorter text let the pictures speak, and removing the navigation bar cost nothing.",
           "Next time, I'll set those rules before designing a single page, instead of discovering them halfway through."
-        ], images: [
-          { src: 'assets/images/el-picker-old-new.webp', alt: "The modpack picker, old and new: the old one navy with tabs, a rounded screenshot, and a long paragraph; the new one off-white with a stacked list in Helina, a shorter description, and a sharp-edged stack of screenshots" }
-        ] }
+        ], images: [] }
     }
   },
   { title: "MINDSET2LEARN STAFF", role: "Internal web app", year: "2026", desc: "The staff site behind Mindset2Learn Tutoring. Applications, family inquiries, interviews, clients and tutors in one place, with a weekly availability grid, a tutor map, and pages where applicants apply and book their own interviews.", tags: ["Web App", "Dashboard", "Scheduling"], cover: 'assets/images/project-m2l-staff.webp',
@@ -488,7 +480,8 @@ export const PROJECTS = [
           { src: 'assets/images/m2l-staff-phone-tutor-portal.webp', alt: "The tutor portal on a phone: Hi, Daniel!, the counts two by two, and their week as a list of days" },
           { src: 'assets/images/m2l-staff-phone-booking.webp', alt: "The booking page on a phone: Hi Alex, let's find a time, and the virtual and in person choices stacked" },
           { src: 'assets/images/m2l-staff-phone-apply.webp', alt: "The Apply page on a phone: Part-Time Tutor, where, how and the pay, and About the role" }
-        ] }
+        ] },
+      learned:   { text: [], images: [] }
     }
   },
   { title: "MAPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp',
@@ -498,7 +491,7 @@ export const PROJECTS = [
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [], images: [] }
     }
   },
   { title: "GENRETRADE", role: "Landing page design", year: "", desc: "A waitlist page for a platform that turns music genres into tradable assets. Vinyl photography, a lime accent, and an expandable feature list.", tags: ["Figma", "Fintech", "Waitlist"], cover: 'assets/images/project-genretrade.webp',
@@ -508,7 +501,7 @@ export const PROJECTS = [
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [], images: [] }
     }
   },
   { title: "INDESIGN", role: "Landing page design", year: "", desc: "A bridal fashion storefront with elegant serif headlines, arched photo crops, and small image pills set right into the copy.", tags: ["Figma", "E-commerce", "Fashion"], cover: 'assets/images/project-indesign.webp',
@@ -518,7 +511,7 @@ export const PROJECTS = [
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [], images: [] }
     }
   },
   { title: "ACURA", role: "Landing page design", year: "", desc: "A Dutch real estate site with a search bar over the hero, handpicked listings, a category grid, and an FAQ.", tags: ["Figma", "Real Estate", "Search"], cover: 'assets/images/project-acura.webp',
@@ -538,7 +531,7 @@ export const PROJECTS = [
         ] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [], images: [] }
     }
   },
   { title: "JOSHUA EDWARDS", role: "Client website", year: "", desc: "A personal site for a math tutor: his name set huge, one strong photo, reviews from students, and oversized contact links that are impossible to miss.", tags: ["Figma", "Client", "Personal Brand"], cover: 'assets/images/project-joshua-edwards.webp',
@@ -548,7 +541,7 @@ export const PROJECTS = [
       process:   { text: [], images: ['', '', ''] },
       decisions: { text: [], images: ['', ''] },
       design:    { text: [], images: ['', '', ''] },
-      learned:   { text: [], images: [''] }
+      learned:   { text: [], images: [] }
     }
   },
   { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2026", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, then redesigned the whole app around it in 2026.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp',
@@ -558,65 +551,83 @@ export const PROJECTS = [
           { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with", ratio: 16 / 10 }
         ] },
       problem:   { text: [], images: [] },
-      // PROCESS: every frame in the Figma file. Wireframes and the explorations set aside (the Graveyard page), then
-      // earlier versions of screens that changed, then the finished Figma design.
+      // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the finished
+      // Figma design comes first (its sign up and setup last), then earlier versions of screens that changed, then the
+      // explorations set aside (the Graveyard page), and the wireframes last, on the outskirts.
       process:   { text: [
           "I designed Colliseam in Figma first, from 2024 to 2025, back when it was called Nexus. Every frame from that file is here.",
           "First the wireframes, and the landing pages and screens we tried and set aside. Then earlier versions of the screens that changed, and then the finished Figma design, from the landing page and sign up to the project workspace."
         ], images: [
-          { src: 'assets/images/colliseam-wire-hero-01.webp', alt: "Landing hero wireframe: LEARN CREATE EXPLORE in big type" },
-          { src: 'assets/images/colliseam-wire-hero-02.webp', alt: "Landing hero wireframe: the three words stacked tighter, with an image box" },
-          { src: 'assets/images/colliseam-wire-hero-03.webp', alt: "Landing hero wireframe: LEARN. CREATE. EXPLORE. as a list" },
-          { src: 'assets/images/colliseam-wire-hero-04.webp', alt: "Landing hero wireframe: a home for developers, market for recruiters, with an image on the right" },
-          { src: 'assets/images/colliseam-wire-hero-05.webp', alt: "Landing hero wireframe: the headline centred over a wide image" },
-          { src: 'assets/images/colliseam-wire-hero-06.webp', alt: "Landing hero wireframe: LEARN.CREATE.EXPLORE. on one line" },
-          { src: 'assets/images/colliseam-wire-hero-07.webp', alt: "Landing hero wireframe: the three words beside a tilted image" },
-          { src: 'assets/images/colliseam-wire-hero-08.webp', alt: "Landing hero wireframe: a small headline in the corner, image on the right" },
-          { src: 'assets/images/colliseam-wire-hero-09.webp', alt: "Landing hero wireframe: the three words in big type with a short line below" },
-          { src: 'assets/images/colliseam-wire-hero-10.webp', alt: "Landing hero wireframe: the headline beside an empty screen" },
-          { src: 'assets/images/colliseam-wire-hero-11.webp', alt: "Landing hero wireframe: the headline beside a grid of images" },
-          { src: 'assets/images/colliseam-wire-hero-12.webp', alt: "Landing hero wireframe: the headline beside one tall image" },
-          { src: 'assets/images/colliseam-wire-hero-13.webp', alt: "Landing hero wireframe: the headline with a tall image on the right" },
-          { src: 'assets/images/colliseam-wire-hero-14.webp', alt: "Landing hero wireframe: A HOME FOR DEVELOPERS, MARKET FOR RECRUITERS in capitals" },
-          { src: 'assets/images/colliseam-wire-hero-15.webp', alt: "Learn section wireframe: Solo Learn, Dynamic Courses and Collaboration along a line" },
-          { src: 'assets/images/colliseam-wire-hero-16.webp', alt: "Learn section wireframe: the same three ideas, rearranged" },
-          { src: 'assets/images/colliseam-gy-learn-courses.webp', alt: "Wireframe: a Learn page with filters and course tiles" },
-          { src: 'assets/images/colliseam-gy-learn-solo.webp', alt: "Wireframe: a solo JavaScript lesson" },
-          { src: 'assets/images/colliseam-gy-profile-wire.webp', alt: "Wireframe: a profile with a picture, @username and About" },
-          { src: 'assets/images/colliseam-gy-landing-wire-video.webp', alt: "Landing wireframe: a video or demo block" },
-          { src: 'assets/images/colliseam-gy-landing-wire-how.webp', alt: "Landing wireframe: a How It Works carousel" },
-          { src: 'assets/images/colliseam-gy-landing-wire-contact.webp', alt: "Landing wireframe: Let's Make Something Happen, with a contact button" },
-          { src: 'assets/images/colliseam-gy-landing-wire-cta.webp', alt: "Landing wireframe: a call to action with Get Started" },
-          { src: 'assets/images/colliseam-gy-landing-wire-media.webp', alt: "Landing wireframe: a large media block" },
-          { src: 'assets/images/colliseam-gy-landing-wire-cta-blue.webp', alt: "Landing wireframe: the call to action in blue" },
-          { src: 'assets/images/colliseam-gy-landing-navy-hero.webp', alt: "Landing hero in navy: a home for developers, market for recruiters" },
-          { src: 'assets/images/colliseam-gy-landing-navy-features.webp', alt: "Landing: Our Features beside a phone illustration" },
-          { src: 'assets/images/colliseam-gy-landing-navy-audience.webp', alt: "Landing: Developers and Recruiters cards on navy" },
-          { src: 'assets/images/colliseam-gy-landing-navy-cards.webp', alt: "Landing: Learn, Freelance and Tools cards on navy" },
-          { src: 'assets/images/colliseam-gy-hero-1.webp', alt: "Landing hero, when the app was called Nexus: the name over a blue wave" },
-          { src: 'assets/images/colliseam-gy-hero-2.webp', alt: "Landing hero: the name over the wave, another take" },
-          { src: 'assets/images/colliseam-gy-hero-3.webp', alt: "Landing hero: a home for developers and designers, over the wave" },
-          { src: 'assets/images/colliseam-gy-hero-4.webp', alt: "Landing hero in light: a home for developers, market for recruiters" },
-          { src: 'assets/images/colliseam-gy-hero-5.webp', alt: "Landing hero in dark: a home for developers, market for recruiters" },
-          { src: 'assets/images/colliseam-gy-features-1.webp', alt: "Feature cards: Learn, Freelance and Tools, on white" },
-          { src: 'assets/images/colliseam-gy-features-2.webp', alt: "Feature cards on beige" },
-          { src: 'assets/images/colliseam-gy-features-3.webp', alt: "Feature cards in light blue" },
-          { src: 'assets/images/colliseam-gy-features-moodboard.webp', alt: "A moodboard for the feature cards" },
-          { src: 'assets/images/colliseam-gy-how-dark.webp', alt: "How It Works carousel, dark" },
-          { src: 'assets/images/colliseam-gy-how-light.webp', alt: "How It Works carousel, light" },
-          { src: 'assets/images/colliseam-gy-steps-1.webp', alt: "Our Features: a phone illustration beside Community, Productivity, User safety and Giving back" },
-          { src: 'assets/images/colliseam-gy-steps-2.webp', alt: "Our Features in blue and white" },
-          { src: 'assets/images/colliseam-gy-audience.webp', alt: "Become a Developer or Recruiter: two cards beside a globe" },
-          { src: 'assets/images/colliseam-gy-footer-1.webp', alt: "Footer: About, Resources, Partners, Legal and a newsletter field" },
-          { src: 'assets/images/colliseam-gy-footer-2.webp', alt: "A slimmer footer" },
-          { src: 'assets/images/colliseam-gy-landing-dark-full.webp', alt: "An early dark landing page, the whole scroll" },
-          { src: 'assets/images/colliseam-gy-landing-dark-full-2.webp', alt: "Another dark landing page, the whole scroll" },
-          { src: 'assets/images/colliseam-gy-sign-up-1.webp', alt: "Sign up: Join Us beside a clipboard illustration" },
-          { src: 'assets/images/colliseam-gy-sign-up-2.webp', alt: "Sign up in dark, with Google and GitHub" },
-          { src: 'assets/images/colliseam-gy-sign-up-3.webp', alt: "Sign up beside a blue gradient" },
-          { src: 'assets/images/colliseam-gy-setup-picture.webp', alt: "Profile setup: add a picture, with the profile it fills in beside it" },
-          { src: 'assets/images/colliseam-gy-setup-crop.webp', alt: "Profile setup: cropping your picture" },
-          { src: 'assets/images/colliseam-gy-404.webp', alt: "Page not found, with a 404 illustration" },
+          { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity" },
+          { src: 'assets/images/colliseam-project-chat.webp', alt: "A project's chat: channels on the left, members by role on the right" },
+          { src: 'assets/images/colliseam-community.webp', alt: "Community: posts with code and pictures, trending tags and people to follow" },
+          { src: 'assets/images/colliseam-kanban.webp', alt: "The project's Kanban board: To Do, In Progress and Done" },
+          { src: 'assets/images/colliseam-kanban-task.webp', alt: "A task opened: description, pictures, subtasks, status, priority, assignee and due date" },
+          { src: 'assets/images/colliseam-messages-chat.webp', alt: "A conversation with replies and files" },
+          { src: 'assets/images/colliseam-profile-self.webp', alt: "Your own profile: banner, bio, skills, medals and your feed" },
+          { src: 'assets/images/colliseam-find-projects.webp', alt: "Find Your Projects: a grid of projects with filters" },
+          { src: 'assets/images/colliseam-sticky-notes.webp', alt: "Sticky notes: a canvas of notes, tools at the bottom, members on the right" },
+          { src: 'assets/images/colliseam-search.webp', alt: "Search for React: All, Tags, Users and Projects, tags to follow, and posts with React" },
+          { src: 'assets/images/colliseam-discussions.webp', alt: "Project discussions: a list of topics" },
+          { src: 'assets/images/colliseam-discussion-open.webp', alt: "A discussion opened, with its replies" },
+          { src: 'assets/images/colliseam-announcements.webp', alt: "Project announcements" },
+          { src: 'assets/images/colliseam-tag.webp', alt: "A tag's posts with Projects for You beside them" },
+          { src: 'assets/images/colliseam-post-reply.webp', alt: "Replying to a post" },
+          { src: 'assets/images/colliseam-quickfind.webp', alt: "QuickFind: turn your GitHub repositories into projects" },
+          { src: 'assets/images/colliseam-create-1.webp', alt: "The dashboard with the Create menu open: a post or a project" },
+          { src: 'assets/images/colliseam-create-2.webp', alt: "Create Project in a panel over the dashboard" },
+          { src: 'assets/images/colliseam-create-3.webp', alt: "Create Project: tags and questions for people who want to join" },
+          { src: 'assets/images/colliseam-create-4.webp', alt: "Create Project: the last step" },
+          { src: 'assets/images/colliseam-kanban-new-task.webp', alt: "Creating a task with a picture and subtasks" },
+          { src: 'assets/images/colliseam-sticky-notes-edit.webp', alt: "Sticky notes with one selected and the text tools above it" },
+          { src: 'assets/images/colliseam-project-settings.webp', alt: "Project settings: general, members, roles, privacy, questions, and deleting the project" },
+          { src: 'assets/images/colliseam-messages-reply.webp', alt: "Replying to a message in a conversation" },
+          { src: 'assets/images/colliseam-messages-chat-2.webp', alt: "A longer conversation" },
+          { src: 'assets/images/colliseam-messages-chat-3.webp', alt: "A conversation with the people list narrowed" },
+          { src: 'assets/images/colliseam-messages-request.webp', alt: "A message request from someone new" },
+          { src: 'assets/images/colliseam-messages-empty.webp', alt: "Messages with nothing open" },
+          { src: 'assets/images/colliseam-notifications.webp', alt: "The notifications panel: follows, upvotes, join requests and replies" },
+          { src: 'assets/images/colliseam-profile-projects.webp', alt: "Someone else's profile, Projects tab" },
+          { src: 'assets/images/colliseam-profile-repos.webp', alt: "Someone else's profile, Repositories tab" },
+          { src: 'assets/images/colliseam-discussion-new.webp', alt: "Starting a new discussion" },
+          { src: 'assets/images/colliseam-app-settings.webp', alt: "App settings: your account, picture, name, username, profession and biography" },
+          { src: 'assets/images/colliseam-landing.webp', alt: "The landing page, the whole scroll" },
+          { src: 'assets/images/colliseam-landing-alt.webp', alt: "Another landing page layout, the whole scroll" },
+          { src: 'assets/images/colliseam-not-found.webp', alt: "Page not found" },
+          { src: 'assets/images/colliseam-sign-up.webp', alt: "Sign up: the Join Us form beside a blue gradient" },
+          { src: 'assets/images/colliseam-setup-preview-1.webp', alt: "Profile setup with a live preview of your profile beside it: your picture" },
+          { src: 'assets/images/colliseam-setup-preview-2.webp', alt: "The live preview while you fill in your username and display name" },
+          { src: 'assets/images/colliseam-setup-preview-3.webp', alt: "The live preview while you write your biography" },
+          { src: 'assets/images/colliseam-setup-preview-4.webp', alt: "The live preview while you add your profession and experience" },
+          { src: 'assets/images/colliseam-setup-preview-5.webp', alt: "The live preview while you add your skills" },
+          { src: 'assets/images/colliseam-setup-profile.webp', alt: "Profile setup: your picture, username and display name" },
+          { src: 'assets/images/colliseam-setup-role.webp', alt: "Profile setup: are you a developer or a designer?" },
+          { src: 'assets/images/colliseam-setup-describes.webp', alt: "Profile setup: what describes you best" },
+          { src: 'assets/images/colliseam-setup-describes-2.webp', alt: "Profile setup: what describes you best, as a designer" },
+          { src: 'assets/images/colliseam-setup-experience.webp', alt: "Profile setup: years of experience" },
+          { src: 'assets/images/colliseam-setup-project.webp', alt: "Profile setup: are you here for a project? Create one or join one" },
+          { src: 'assets/images/colliseam-setup-pick-projects.webp', alt: "Profile setup: pick projects to join" },
+          { src: 'assets/images/colliseam-setup-done.webp', alt: "Profile setup: everything set" },
+          { src: 'assets/images/colliseam-project-v1.webp', alt: "A project page before you join, an earlier version: about, tags, members and the feed" },
+          { src: 'assets/images/colliseam-project-v2.webp', alt: "The same project page, a second version" },
+          { src: 'assets/images/colliseam-project-v3.webp', alt: "The project page with a member's profile card open" },
+          { src: 'assets/images/colliseam-messages-v1.webp', alt: "Messages, an earlier version, with a menu open" },
+          { src: 'assets/images/colliseam-messages-v2.webp', alt: "Messages with nothing open, an earlier version" },
+          { src: 'assets/images/colliseam-messages-v3.webp', alt: "Messages with nothing open, another earlier version" },
+          { src: 'assets/images/colliseam-search-v1.webp', alt: "Search results for React, an earlier version" },
+          { src: 'assets/images/colliseam-search-v2.webp', alt: "Search results, a second earlier version" },
+          { src: 'assets/images/colliseam-search-v3.webp', alt: "Search results, a third earlier version" },
+          { src: 'assets/images/colliseam-search-v4.webp', alt: "Search results grouped into tags, users and projects, with You Might Like below" },
+          { src: 'assets/images/colliseam-find-v1.webp', alt: "Find Your Project: the QuickFind menu and project cards with Join buttons" },
+          { src: 'assets/images/colliseam-find-v2.webp', alt: "Find Your Project with a person's card" },
+          { src: 'assets/images/colliseam-find-v3.webp', alt: "Find Your Project before GitHub is connected" },
+          { src: 'assets/images/colliseam-find-v4.webp', alt: "Find Your Project with the Add a Project panel open" },
+          { src: 'assets/images/colliseam-dashboard-v1.webp', alt: "The dashboard, an earlier version: your projects, tasks and announcements" },
+          { src: 'assets/images/colliseam-composer-4.webp', alt: "The post composer, empty" },
+          { src: 'assets/images/colliseam-composer-3.webp', alt: "The post composer with words and two pictures, before tags" },
+          { src: 'assets/images/colliseam-composer-2.webp', alt: "The post composer: adding tags, with React chosen and more suggested" },
+          { src: 'assets/images/colliseam-composer-1.webp', alt: "The post composer with React and NextJS tags and a note on the word limit" },
+          { src: 'assets/images/colliseam-feed-post-light.webp', alt: "A post with code in the feed, in light" },
           { src: 'assets/images/colliseam-gy-home-01.webp', alt: "An early Home: a profile card, the feed, Trending and Communities" },
           { src: 'assets/images/colliseam-gy-home-02.webp', alt: "Home with Trending and Jobs beside the feed" },
           { src: 'assets/images/colliseam-gy-home-03.webp', alt: "Home with 25 new posts, Trending and Jobs" },
@@ -686,76 +697,59 @@ export const PROJECTS = [
           { src: 'assets/images/colliseam-gy-confirm-delete.webp', alt: "Are you sure? Deleting a post" },
           { src: 'assets/images/colliseam-gy-style-guide.webp', alt: "An early style guide: colors and icons" },
           { src: 'assets/images/colliseam-gy-branding.webp', alt: "Early logos, when the app was called Nexus" },
-          { src: 'assets/images/colliseam-project-v1.webp', alt: "A project page before you join, an earlier version: about, tags, members and the feed" },
-          { src: 'assets/images/colliseam-project-v2.webp', alt: "The same project page, a second version" },
-          { src: 'assets/images/colliseam-project-v3.webp', alt: "The project page with a member's profile card open" },
-          { src: 'assets/images/colliseam-messages-v1.webp', alt: "Messages, an earlier version, with a menu open" },
-          { src: 'assets/images/colliseam-messages-v2.webp', alt: "Messages with nothing open, an earlier version" },
-          { src: 'assets/images/colliseam-messages-v3.webp', alt: "Messages with nothing open, another earlier version" },
-          { src: 'assets/images/colliseam-search-v1.webp', alt: "Search results for React, an earlier version" },
-          { src: 'assets/images/colliseam-search-v2.webp', alt: "Search results, a second earlier version" },
-          { src: 'assets/images/colliseam-search-v3.webp', alt: "Search results, a third earlier version" },
-          { src: 'assets/images/colliseam-search-v4.webp', alt: "Search results grouped into tags, users and projects, with You Might Like below" },
-          { src: 'assets/images/colliseam-find-v1.webp', alt: "Find Your Project: the QuickFind menu and project cards with Join buttons" },
-          { src: 'assets/images/colliseam-find-v2.webp', alt: "Find Your Project with a person's card" },
-          { src: 'assets/images/colliseam-find-v3.webp', alt: "Find Your Project before GitHub is connected" },
-          { src: 'assets/images/colliseam-find-v4.webp', alt: "Find Your Project with the Add a Project panel open" },
-          { src: 'assets/images/colliseam-dashboard-v1.webp', alt: "The dashboard, an earlier version: your projects, tasks and announcements" },
-          { src: 'assets/images/colliseam-composer-4.webp', alt: "The post composer, empty" },
-          { src: 'assets/images/colliseam-composer-3.webp', alt: "The post composer with words and two pictures, before tags" },
-          { src: 'assets/images/colliseam-composer-2.webp', alt: "The post composer: adding tags, with React chosen and more suggested" },
-          { src: 'assets/images/colliseam-composer-1.webp', alt: "The post composer with React and NextJS tags and a note on the word limit" },
-          { src: 'assets/images/colliseam-feed-post-light.webp', alt: "A post with code in the feed, in light" },
-          { src: 'assets/images/colliseam-search.webp', alt: "Search for React: All, Tags, Users and Projects, tags to follow, and posts with React" },
-          { src: 'assets/images/colliseam-project-chat.webp', alt: "A project's chat: channels on the left, members by role on the right" },
-          { src: 'assets/images/colliseam-landing.webp', alt: "The landing page, the whole scroll" },
-          { src: 'assets/images/colliseam-landing-alt.webp', alt: "Another landing page layout, the whole scroll" },
-          { src: 'assets/images/colliseam-sign-up.webp', alt: "Sign up: the Join Us form beside a blue gradient" },
-          { src: 'assets/images/colliseam-setup-profile.webp', alt: "Profile setup: your picture, username and display name" },
-          { src: 'assets/images/colliseam-setup-role.webp', alt: "Profile setup: are you a developer or a designer?" },
-          { src: 'assets/images/colliseam-setup-describes.webp', alt: "Profile setup: what describes you best" },
-          { src: 'assets/images/colliseam-setup-describes-2.webp', alt: "Profile setup: what describes you best, as a designer" },
-          { src: 'assets/images/colliseam-setup-experience.webp', alt: "Profile setup: years of experience" },
-          { src: 'assets/images/colliseam-setup-project.webp', alt: "Profile setup: are you here for a project? Create one or join one" },
-          { src: 'assets/images/colliseam-setup-pick-projects.webp', alt: "Profile setup: pick projects to join" },
-          { src: 'assets/images/colliseam-setup-done.webp', alt: "Profile setup: everything set" },
-          { src: 'assets/images/colliseam-setup-preview-1.webp', alt: "Profile setup with a live preview of your profile beside it: your picture" },
-          { src: 'assets/images/colliseam-setup-preview-2.webp', alt: "The live preview while you fill in your username and display name" },
-          { src: 'assets/images/colliseam-setup-preview-3.webp', alt: "The live preview while you write your biography" },
-          { src: 'assets/images/colliseam-setup-preview-4.webp', alt: "The live preview while you add your profession and experience" },
-          { src: 'assets/images/colliseam-setup-preview-5.webp', alt: "The live preview while you add your skills" },
-          { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity" },
-          { src: 'assets/images/colliseam-community.webp', alt: "Community: posts with code and pictures, trending tags and people to follow" },
-          { src: 'assets/images/colliseam-post-reply.webp', alt: "Replying to a post" },
-          { src: 'assets/images/colliseam-tag.webp', alt: "A tag's posts with Projects for You beside them" },
-          { src: 'assets/images/colliseam-find-projects.webp', alt: "Find Your Projects: a grid of projects with filters" },
-          { src: 'assets/images/colliseam-quickfind.webp', alt: "QuickFind: turn your GitHub repositories into projects" },
-          { src: 'assets/images/colliseam-create-1.webp', alt: "The dashboard with the Create menu open: a post or a project" },
-          { src: 'assets/images/colliseam-create-2.webp', alt: "Create Project in a panel over the dashboard" },
-          { src: 'assets/images/colliseam-create-3.webp', alt: "Create Project: tags and questions for people who want to join" },
-          { src: 'assets/images/colliseam-create-4.webp', alt: "Create Project: the last step" },
-          { src: 'assets/images/colliseam-announcements.webp', alt: "Project announcements" },
-          { src: 'assets/images/colliseam-discussions.webp', alt: "Project discussions: a list of topics" },
-          { src: 'assets/images/colliseam-discussion-new.webp', alt: "Starting a new discussion" },
-          { src: 'assets/images/colliseam-discussion-open.webp', alt: "A discussion opened, with its replies" },
-          { src: 'assets/images/colliseam-kanban.webp', alt: "The project's Kanban board: To Do, In Progress and Done" },
-          { src: 'assets/images/colliseam-kanban-task.webp', alt: "A task opened: description, pictures, subtasks, status, priority, assignee and due date" },
-          { src: 'assets/images/colliseam-kanban-new-task.webp', alt: "Creating a task with a picture and subtasks" },
-          { src: 'assets/images/colliseam-sticky-notes.webp', alt: "Sticky notes: a canvas of notes, tools at the bottom, members on the right" },
-          { src: 'assets/images/colliseam-sticky-notes-edit.webp', alt: "Sticky notes with one selected and the text tools above it" },
-          { src: 'assets/images/colliseam-project-settings.webp', alt: "Project settings: general, members, roles, privacy, questions, and deleting the project" },
-          { src: 'assets/images/colliseam-messages-empty.webp', alt: "Messages with nothing open" },
-          { src: 'assets/images/colliseam-messages-request.webp', alt: "A message request from someone new" },
-          { src: 'assets/images/colliseam-messages-chat.webp', alt: "A conversation with replies and files" },
-          { src: 'assets/images/colliseam-messages-reply.webp', alt: "Replying to a message in a conversation" },
-          { src: 'assets/images/colliseam-messages-chat-2.webp', alt: "A longer conversation" },
-          { src: 'assets/images/colliseam-messages-chat-3.webp', alt: "A conversation with the people list narrowed" },
-          { src: 'assets/images/colliseam-notifications.webp', alt: "The notifications panel: follows, upvotes, join requests and replies" },
-          { src: 'assets/images/colliseam-profile-self.webp', alt: "Your own profile: banner, bio, skills, medals and your feed" },
-          { src: 'assets/images/colliseam-profile-projects.webp', alt: "Someone else's profile, Projects tab" },
-          { src: 'assets/images/colliseam-profile-repos.webp', alt: "Someone else's profile, Repositories tab" },
-          { src: 'assets/images/colliseam-app-settings.webp', alt: "App settings: your account, picture, name, username, profession and biography" },
-          { src: 'assets/images/colliseam-not-found.webp', alt: "Page not found" }
+          { src: 'assets/images/colliseam-gy-landing-wire-video.webp', alt: "Landing wireframe: a video or demo block" },
+          { src: 'assets/images/colliseam-gy-landing-wire-how.webp', alt: "Landing wireframe: a How It Works carousel" },
+          { src: 'assets/images/colliseam-gy-landing-wire-contact.webp', alt: "Landing wireframe: Let's Make Something Happen, with a contact button" },
+          { src: 'assets/images/colliseam-gy-landing-wire-cta.webp', alt: "Landing wireframe: a call to action with Get Started" },
+          { src: 'assets/images/colliseam-gy-landing-wire-media.webp', alt: "Landing wireframe: a large media block" },
+          { src: 'assets/images/colliseam-gy-landing-wire-cta-blue.webp', alt: "Landing wireframe: the call to action in blue" },
+          { src: 'assets/images/colliseam-gy-landing-navy-hero.webp', alt: "Landing hero in navy: a home for developers, market for recruiters" },
+          { src: 'assets/images/colliseam-gy-landing-navy-features.webp', alt: "Landing: Our Features beside a phone illustration" },
+          { src: 'assets/images/colliseam-gy-landing-navy-audience.webp', alt: "Landing: Developers and Recruiters cards on navy" },
+          { src: 'assets/images/colliseam-gy-landing-navy-cards.webp', alt: "Landing: Learn, Freelance and Tools cards on navy" },
+          { src: 'assets/images/colliseam-gy-hero-1.webp', alt: "Landing hero, when the app was called Nexus: the name over a blue wave" },
+          { src: 'assets/images/colliseam-gy-hero-2.webp', alt: "Landing hero: the name over the wave, another take" },
+          { src: 'assets/images/colliseam-gy-hero-3.webp', alt: "Landing hero: a home for developers and designers, over the wave" },
+          { src: 'assets/images/colliseam-gy-hero-4.webp', alt: "Landing hero in light: a home for developers, market for recruiters" },
+          { src: 'assets/images/colliseam-gy-hero-5.webp', alt: "Landing hero in dark: a home for developers, market for recruiters" },
+          { src: 'assets/images/colliseam-gy-features-1.webp', alt: "Feature cards: Learn, Freelance and Tools, on white" },
+          { src: 'assets/images/colliseam-gy-features-2.webp', alt: "Feature cards on beige" },
+          { src: 'assets/images/colliseam-gy-features-3.webp', alt: "Feature cards in light blue" },
+          { src: 'assets/images/colliseam-gy-features-moodboard.webp', alt: "A moodboard for the feature cards" },
+          { src: 'assets/images/colliseam-gy-how-dark.webp', alt: "How It Works carousel, dark" },
+          { src: 'assets/images/colliseam-gy-how-light.webp', alt: "How It Works carousel, light" },
+          { src: 'assets/images/colliseam-gy-steps-1.webp', alt: "Our Features: a phone illustration beside Community, Productivity, User safety and Giving back" },
+          { src: 'assets/images/colliseam-gy-steps-2.webp', alt: "Our Features in blue and white" },
+          { src: 'assets/images/colliseam-gy-audience.webp', alt: "Become a Developer or Recruiter: two cards beside a globe" },
+          { src: 'assets/images/colliseam-gy-footer-1.webp', alt: "Footer: About, Resources, Partners, Legal and a newsletter field" },
+          { src: 'assets/images/colliseam-gy-footer-2.webp', alt: "A slimmer footer" },
+          { src: 'assets/images/colliseam-gy-landing-dark-full.webp', alt: "An early dark landing page, the whole scroll" },
+          { src: 'assets/images/colliseam-gy-landing-dark-full-2.webp', alt: "Another dark landing page, the whole scroll" },
+          { src: 'assets/images/colliseam-gy-sign-up-1.webp', alt: "Sign up: Join Us beside a clipboard illustration" },
+          { src: 'assets/images/colliseam-gy-sign-up-2.webp', alt: "Sign up in dark, with Google and GitHub" },
+          { src: 'assets/images/colliseam-gy-sign-up-3.webp', alt: "Sign up beside a blue gradient" },
+          { src: 'assets/images/colliseam-gy-setup-picture.webp', alt: "Profile setup: add a picture, with the profile it fills in beside it" },
+          { src: 'assets/images/colliseam-gy-setup-crop.webp', alt: "Profile setup: cropping your picture" },
+          { src: 'assets/images/colliseam-gy-404.webp', alt: "Page not found, with a 404 illustration" },
+          { src: 'assets/images/colliseam-gy-learn-courses.webp', alt: "Wireframe: a Learn page with filters and course tiles" },
+          { src: 'assets/images/colliseam-gy-learn-solo.webp', alt: "Wireframe: a solo JavaScript lesson" },
+          { src: 'assets/images/colliseam-gy-profile-wire.webp', alt: "Wireframe: a profile with a picture, @username and About" },
+          { src: 'assets/images/colliseam-wire-hero-01.webp', alt: "Landing hero wireframe: LEARN CREATE EXPLORE in big type" },
+          { src: 'assets/images/colliseam-wire-hero-02.webp', alt: "Landing hero wireframe: the three words stacked tighter, with an image box" },
+          { src: 'assets/images/colliseam-wire-hero-03.webp', alt: "Landing hero wireframe: LEARN. CREATE. EXPLORE. as a list" },
+          { src: 'assets/images/colliseam-wire-hero-04.webp', alt: "Landing hero wireframe: a home for developers, market for recruiters, with an image on the right" },
+          { src: 'assets/images/colliseam-wire-hero-05.webp', alt: "Landing hero wireframe: the headline centred over a wide image" },
+          { src: 'assets/images/colliseam-wire-hero-06.webp', alt: "Landing hero wireframe: LEARN.CREATE.EXPLORE. on one line" },
+          { src: 'assets/images/colliseam-wire-hero-07.webp', alt: "Landing hero wireframe: the three words beside a tilted image" },
+          { src: 'assets/images/colliseam-wire-hero-08.webp', alt: "Landing hero wireframe: a small headline in the corner, image on the right" },
+          { src: 'assets/images/colliseam-wire-hero-09.webp', alt: "Landing hero wireframe: the three words in big type with a short line below" },
+          { src: 'assets/images/colliseam-wire-hero-10.webp', alt: "Landing hero wireframe: the headline beside an empty screen" },
+          { src: 'assets/images/colliseam-wire-hero-11.webp', alt: "Landing hero wireframe: the headline beside a grid of images" },
+          { src: 'assets/images/colliseam-wire-hero-12.webp', alt: "Landing hero wireframe: the headline beside one tall image" },
+          { src: 'assets/images/colliseam-wire-hero-13.webp', alt: "Landing hero wireframe: the headline with a tall image on the right" },
+          { src: 'assets/images/colliseam-wire-hero-14.webp', alt: "Landing hero wireframe: A HOME FOR DEVELOPERS, MARKET FOR RECRUITERS in capitals" },
+          { src: 'assets/images/colliseam-wire-hero-15.webp', alt: "Learn section wireframe: Solo Learn, Dynamic Courses and Collaboration along a line" },
+          { src: 'assets/images/colliseam-wire-hero-16.webp', alt: "Learn section wireframe: the same three ideas, rearranged" }
         ] },
       decisions: { text: [
           "One logo in a few colors, a style guide and an icon set, and pieces used all over the app: member menus that change with your role, project cards, notification cards, sticky notes and the post composer."
@@ -780,8 +774,8 @@ export const PROJECTS = [
           { src: 'assets/images/colliseam-sticky-note-states.webp', alt: "Sticky notes in every color, with their menus for edit, color, pin and delete" },
           { src: 'assets/images/colliseam-sticky-note-add.webp', alt: "A single sticky note: For Task Reminders" }
         ] },
-      // FINAL DESIGN: the app today. A project's workspace and page lead the strip; then signed out, profile setup, the main pages, a project's workspace, then messages,
-      // notifications, profile and settings, and the phone layout.
+      // FINAL DESIGN: the app today. The core of the app comes first, so it sits in the middle of the playground and
+      // leads the strip; signing in, signing up and setup come last, on the outskirts.
       design:    { text: [
           "The final design is the app as it runs today. In 2026 I redesigned every page past the landing page around one design system: one set of buttons, inputs and icons, and one way to show each state, everywhere.",
           "You sign up, tell it what you do and how much time you have, and it shows you teams that need you. Home puts what needs you first: join requests to review, tasks that are late, and each project's next task.",
@@ -790,38 +784,38 @@ export const PROJECTS = [
         ], images: [
           { src: 'assets/images/colliseam-live-workspace.webp', alt: "A project's workspace: open tasks, what's due, what's late, and members by role" },
           { src: 'assets/images/colliseam-live-project-page.webp', alt: "A project's page before you join: who's on the team, what it's looking for, and Ask to join" },
-          { src: 'assets/images/colliseam-live-sign-in.webp', alt: "Sign in: email and password, or Google and GitHub, beside a blue gradient" },
-          { src: 'assets/images/colliseam-live-sign-up.webp', alt: "Create your account, with the password rules checked as you type" },
-          { src: 'assets/images/colliseam-live-check-email.webp', alt: "Check your email, with a button that opens your inbox" },
-          { src: 'assets/images/colliseam-live-setup-1.webp', alt: "Profile setup, step 1: your picture, name and username" },
-          { src: 'assets/images/colliseam-live-setup-2.webp', alt: "Step 2: what you do, your specialty and how long you've done it" },
-          { src: 'assets/images/colliseam-live-setup-3.webp', alt: "Step 3: start a project, join a team, or both, and the time you can give" },
-          { src: 'assets/images/colliseam-live-setup-4.webp', alt: "Step 4: teams looking for people, the ones that need what you do first" },
-          { src: 'assets/images/colliseam-live-setup-5.webp', alt: "Step 5: what you're good at, with suggestions for your role" },
           { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with" },
+          { src: 'assets/images/colliseam-live-tasks.webp', alt: "The task board: To Do and In Progress, with priority, due date and who it's for" },
+          { src: 'assets/images/colliseam-live-messages.webp', alt: "Messages: who's active, conversations and a chat" },
+          { src: 'assets/images/colliseam-live-discover.webp', alt: "Explore projects: filters by topic, role and time, and a project preview" },
           { src: 'assets/images/colliseam-live-community.webp', alt: "Community: posts by For You, Following and Explore, with trending tags" },
+          { src: 'assets/images/colliseam-live-profile.webp', alt: "Your profile: role, bio, posts, projects, stats and skills" },
+          { src: 'assets/images/colliseam-live-sticky-notes.webp', alt: "Sticky notes: the team's moodboard" },
+          { src: 'assets/images/colliseam-live-channel.webp', alt: "A project's chat channel" },
+          { src: 'assets/images/colliseam-live-calendar.webp', alt: "The project calendar: every task with a due date" },
+          { src: 'assets/images/colliseam-live-discussion.webp', alt: "A design discussion with replies" },
+          { src: 'assets/images/colliseam-live-requests.webp', alt: "Requests to join: each person's answers, with Accept and Decline" },
+          { src: 'assets/images/colliseam-live-finished-project.webp', alt: "A finished project, with a card to vouch for the people you built it with" },
+          { src: 'assets/images/colliseam-live-notifications.webp', alt: "Notifications: follows, likes, replies, join requests and tasks" },
           { src: 'assets/images/colliseam-live-post.webp', alt: "A post asking for feedback, with pictures and replies" },
           { src: 'assets/images/colliseam-live-search.webp', alt: "Search for React: tags, people, projects and posts" },
-          { src: 'assets/images/colliseam-live-discover.webp', alt: "Explore projects: filters by topic, role and time, and a project preview" },
           { src: 'assets/images/colliseam-live-people.webp', alt: "Explore people: who's open to projects, by role, skill and time" },
-          { src: 'assets/images/colliseam-live-requests.webp', alt: "Requests to join: each person's answers, with Accept and Decline" },
-          { src: 'assets/images/colliseam-live-channel.webp', alt: "A project's chat channel" },
-          { src: 'assets/images/colliseam-live-tasks.webp', alt: "The task board: To Do and In Progress, with priority, due date and who it's for" },
-          { src: 'assets/images/colliseam-live-sticky-notes.webp', alt: "Sticky notes: the team's moodboard" },
-          { src: 'assets/images/colliseam-live-calendar.webp', alt: "The project calendar: every task with a due date" },
           { src: 'assets/images/colliseam-live-announcements.webp', alt: "Announcements for the whole team" },
-          { src: 'assets/images/colliseam-live-discussion.webp', alt: "A design discussion with replies" },
           { src: 'assets/images/colliseam-live-project-settings.webp', alt: "Project settings: pictures, name and about, members, roles and requests" },
-          { src: 'assets/images/colliseam-live-finished-project.webp', alt: "A finished project, with a card to vouch for the people you built it with" },
-          { src: 'assets/images/colliseam-live-messages.webp', alt: "Messages: who's active, conversations and a chat" },
-          { src: 'assets/images/colliseam-live-notifications.webp', alt: "Notifications: follows, likes, replies, join requests and tasks" },
-          { src: 'assets/images/colliseam-live-profile.webp', alt: "Your profile: role, bio, posts, projects, stats and skills" },
-          { src: 'assets/images/colliseam-live-settings.webp', alt: "Settings: your pictures, name, role, focus and bio" },
           { src: 'assets/images/colliseam-live-phone-home.webp', alt: "Home on a phone, with the tab bar at the bottom" },
-          { src: 'assets/images/colliseam-live-phone-project.webp', alt: "A project's page on a phone" },
           { src: 'assets/images/colliseam-live-phone-workspace.webp', alt: "A project's workspace on a phone" },
+          { src: 'assets/images/colliseam-live-phone-project.webp', alt: "A project's page on a phone" },
           { src: 'assets/images/colliseam-live-phone-messages.webp', alt: "Messages on a phone" },
-          { src: 'assets/images/colliseam-live-phone-profile.webp', alt: "A profile on a phone" }
+          { src: 'assets/images/colliseam-live-phone-profile.webp', alt: "A profile on a phone" },
+          { src: 'assets/images/colliseam-live-settings.webp', alt: "Settings: your pictures, name, role, focus and bio" },
+          { src: 'assets/images/colliseam-live-setup-4.webp', alt: "Step 4: teams looking for people, the ones that need what you do first" },
+          { src: 'assets/images/colliseam-live-setup-2.webp', alt: "Step 2: what you do, your specialty and how long you've done it" },
+          { src: 'assets/images/colliseam-live-setup-3.webp', alt: "Step 3: start a project, join a team, or both, and the time you can give" },
+          { src: 'assets/images/colliseam-live-setup-5.webp', alt: "Step 5: what you're good at, with suggestions for your role" },
+          { src: 'assets/images/colliseam-live-setup-1.webp', alt: "Profile setup, step 1: your picture, name and username" },
+          { src: 'assets/images/colliseam-live-check-email.webp', alt: "Check your email, with a button that opens your inbox" },
+          { src: 'assets/images/colliseam-live-sign-up.webp', alt: "Create your account, with the password rules checked as you type" },
+          { src: 'assets/images/colliseam-live-sign-in.webp', alt: "Sign in: email and password, or Google and GitHub, beside a blue gradient" }
         ] },
       learned:   { text: [], images: [] }
     }
