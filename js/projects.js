@@ -18,33 +18,32 @@
 //   colors: { name, hex }.
 export const PROJECTS = [
   { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2026", url: "https://shiny0907.github.io/Colliseam/", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, then redesigned the whole app around it in 2026.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp',
+    // The 2026 design system the app runs on now, not the old Nexus colors
+    styleGuide: {
+      fonts: [
+        { name: "Inter", use: "Headings, body text and labels", weights: "400 to 700", sample: "Build something real together.", sampleWeight: 700, google: "Inter:wght@400;500;600;700" }
+      ],
+      colors: [
+        { name: "Blue", hex: "#4178E6" }, { name: "Link blue", hex: "#8FB4FF" }, { name: "Background", hex: "#111111" },
+        { name: "Card", hex: "#151515" }, { name: "Field", hex: "#222222" }, { name: "Line", hex: "#333333" },
+        { name: "White", hex: "#FFFFFF" }
+      ]
+    },
     caseStudy: {
       // OVERVIEW and FINAL DESIGN are the app as it runs now. Every Figma frame is in PROCESS.
       overview:  { text: [], images: [
           { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with", ratio: 16 / 10 }
         ] },
       problem:   { text: [], images: [] },
-      // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the old Nexus
-      // logo (its moodboard first, then the logo frames, wordmarks and first sketch) comes first, then the finished
-      // Figma design (its sign up and setup last), then earlier versions of screens that changed, then the
+      // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the finished
+      // Figma design comes first (its sign up and setup last), then the old Nexus logo (its moodboard first, then the
+      // logo frames, wordmarks and first sketch), then earlier versions of screens that changed, then the
       // explorations set aside (the Graveyard page), and the wireframes last, on the outskirts.
       process:   { text: [
           "I designed Colliseam in Figma first, from 2024 to 2025, back when it was called Nexus. Every frame from that file is here.",
           "First the wireframes, and the landing pages and screens we tried and set aside. Then earlier versions of the screens that changed, and then the finished Figma design, from the landing page and sign up to the project workspace.",
           "The old name had its own logo. I started from a moodboard of atoms, orbits and wireframe globes, for people connecting around one center, then tried the Nexus wordmark with a globe in place of a letter, and drew the mark as a globe of orbits, first with a graduation cap and then without."
         ], images: [
-          { src: 'assets/images/colliseam-nexus-moodboard.webp', alt: "The moodboard for the old Nexus logo: atoms and orbits, a wireframe globe, a glowing sphere and other logos built on orbits" },
-          { src: 'assets/images/colliseam-nexus-logo-1.webp', alt: "The Nexus logo: a globe of orbits with blue points in a dark rounded square, above NEXUS with a blue E" },
-          { src: 'assets/images/colliseam-nexus-logo-2.webp', alt: "The Nexus globe with a blue orbit around it, above NEXUS" },
-          { src: 'assets/images/colliseam-nexus-logo-3.webp', alt: "The Nexus globe with a blue graduation cap in a dark rounded square, above NEXUS" },
-          { src: 'assets/images/colliseam-nexus-logo-4.webp', alt: "The graduation cap version with thinner orbits" },
-          { src: 'assets/images/colliseam-nexus-logo-5.webp', alt: "The graduation cap version with the points moved" },
-          { src: 'assets/images/colliseam-nexus-logo-6.webp', alt: "The graduation cap version with lighter points" },
-          { src: 'assets/images/colliseam-nexus-logo-7.webp', alt: "The first Nexus mark: a black globe of orbits with a graduation cap, above NEXUS" },
-          { src: 'assets/images/colliseam-nexus-logo-8.webp', alt: "The Nexus wordmark with the small globe and cap beside it" },
-          { src: 'assets/images/colliseam-nexus-logo-9.webp', alt: "The same wordmark, a second version" },
-          { src: 'assets/images/colliseam-nexus-wordmarks.webp', alt: "Wordmark tries: Nexus with a molecule for the N, a wireframe globe, and Nexus with a globe in place of the x or the e" },
-          { src: 'assets/images/colliseam-nexus-sketch.webp', alt: "The first sketch: a globe of orbits inside a search icon, then on its own with a graduation cap" },
           { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity" },
           { src: 'assets/images/colliseam-project-chat.webp', alt: "A project's chat: channels on the left, members by role on the right" },
           { src: 'assets/images/colliseam-community.webp', alt: "Community: posts with code and pictures, trending tags and people to follow" },
@@ -95,6 +94,18 @@ export const PROJECTS = [
           { src: 'assets/images/colliseam-setup-project.webp', alt: "Profile setup: are you here for a project? Create one or join one" },
           { src: 'assets/images/colliseam-setup-pick-projects.webp', alt: "Profile setup: pick projects to join" },
           { src: 'assets/images/colliseam-setup-done.webp', alt: "Profile setup: everything set" },
+          { src: 'assets/images/colliseam-nexus-moodboard.webp', alt: "The moodboard for the old Nexus logo: atoms and orbits, a wireframe globe, a glowing sphere and other logos built on orbits" },
+          { src: 'assets/images/colliseam-nexus-logo-1.webp', alt: "The Nexus logo: a globe of orbits with blue points in a dark rounded square, above NEXUS with a blue E" },
+          { src: 'assets/images/colliseam-nexus-logo-2.webp', alt: "The Nexus globe with a blue orbit around it, above NEXUS" },
+          { src: 'assets/images/colliseam-nexus-logo-3.webp', alt: "The Nexus globe with a blue graduation cap in a dark rounded square, above NEXUS" },
+          { src: 'assets/images/colliseam-nexus-logo-4.webp', alt: "The graduation cap version with thinner orbits" },
+          { src: 'assets/images/colliseam-nexus-logo-5.webp', alt: "The graduation cap version with the points moved" },
+          { src: 'assets/images/colliseam-nexus-logo-6.webp', alt: "The graduation cap version with lighter points" },
+          { src: 'assets/images/colliseam-nexus-logo-7.webp', alt: "The first Nexus mark: a black globe of orbits with a graduation cap, above NEXUS" },
+          { src: 'assets/images/colliseam-nexus-logo-8.webp', alt: "The Nexus wordmark with the small globe and cap beside it" },
+          { src: 'assets/images/colliseam-nexus-logo-9.webp', alt: "The same wordmark, a second version" },
+          { src: 'assets/images/colliseam-nexus-wordmarks.webp', alt: "Wordmark tries: Nexus with a molecule for the N, a wireframe globe, and Nexus with a globe in place of the x or the e" },
+          { src: 'assets/images/colliseam-nexus-sketch.webp', alt: "The first sketch: a globe of orbits inside a search icon, then on its own with a graduation cap" },
           { src: 'assets/images/colliseam-project-v1.webp', alt: "A project page before you join, an earlier version: about, tags, members and the feed" },
           { src: 'assets/images/colliseam-project-v2.webp', alt: "The same project page, a second version" },
           { src: 'assets/images/colliseam-project-v3.webp', alt: "The project page with a member's profile card open" },
@@ -596,6 +607,16 @@ export const PROJECTS = [
     }
   },
   { title: "FELINE", role: "Designer", year: "2023–2026", url: "https://epiclegionstudio.github.io/Feline/", desc: "A tiny pixel-art planet of cats. Spin the world to find 46 cats where their breeds come from, then click one to meet it: its story, its real coat colors and a fun fact.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp',
+    styleGuide: {
+      fonts: [
+        { name: "Press Start 2P", use: "Titles and headings", sample: "FELINE", fallback: "monospace", google: "Press+Start+2P" },
+        { name: "VT323", use: "Body text", sample: "Spin the world to find 46 cats.", fallback: "monospace", google: "VT323" }
+      ],
+      colors: [
+        { name: "Night", hex: "#140B07" }, { name: "Cream", hex: "#FBE9CF" }, { name: "Gold", hex: "#FFCF7A" },
+        { name: "Sand", hex: "#C8A888" }, { name: "Brown", hex: "#6B3D22" }, { name: "Red", hex: "#C8402E" }
+      ]
+    },
     caseStudy: {
       // PROBLEM: the first version, as it stood in October 2023 (cut off above the footer)
       overview:  { text: [
@@ -734,6 +755,17 @@ export const PROJECTS = [
     }
   },
   { title: "MINDSET2LEARN STAFF", role: "Internal web app", year: "2026", desc: "The staff site behind Mindset2Learn Tutoring. Applications, family inquiries, interviews, clients and tutors in one place, with a weekly availability grid, a tutor map, and pages where applicants apply and book their own interviews.", tags: ["Web App", "Dashboard", "Scheduling"], cover: 'assets/images/project-m2l-staff.webp',
+    styleGuide: {
+      fonts: [
+        { name: "Geist", use: "Headings, tables and body text", weights: "400 to 700", sample: "Good evening, Shining", sampleWeight: 700, google: "Geist:wght@400;500;600;700" },
+        { name: "Libre Baskerville", italic: true, fallback: "Georgia, serif", use: "The accent word on the Apply and interview pages", sample: "tutor", google: "Libre+Baskerville:ital@1" }
+      ],
+      colors: [
+        { name: "Orange", hex: "#F26A1B" }, { name: "Yellow", hex: "#F1B41C" }, { name: "Peach", hex: "#FDF0E7" },
+        { name: "Cream", hex: "#FFFEF9" }, { name: "Warm gray", hex: "#F6F5EF" }, { name: "Ink", hex: "#1C1B18" },
+        { name: "Muted", hex: "#5F5D56" }, { name: "Green", hex: "#2F7A3E" }, { name: "Red", hex: "#C2331B" }
+      ]
+    },
     caseStudy: {
       // Every person and detail in these pictures is made up, except Shining's own name; the office address and email are the public ones from mindset2learn.com
       overview:  { text: [], images: [
