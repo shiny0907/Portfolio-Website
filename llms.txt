@@ -8,7 +8,7 @@ LinkedIn: https://www.linkedin.com/in/shiningyu
 
 ## About
 
-- Lead Designer and Project Manager on Colliseam (2024 to 2025), a community platform for junior developers and designers. Led a team of 7 from discovery through delivery and built the full design system in Figma.
+- Lead Designer and Project Manager on Colliseam (2024 to 2026), a community platform for junior developers and designers. Led a team of 7 from discovery through delivery, built the full design system in Figma, then redesigned the whole app around it in 2026.
 - Lead Designer and Manager on Mark's Modpacks (2023 to 2026), the site for a Minecraft modpack creator: designed it in 2023 for a team of five, then redesigned it from the ground up in 2026.
 - Lead Designer on Lumnos (2024 to 2026), a design studio site: designed the original in 2024 and the redesign in 2026.
 - Google UX Design Certificate.
@@ -43,7 +43,7 @@ Every project below is Shining's own design, in the order the portfolio shows th
 - Indesign: storefront for a bridal fashion brand
 - Acura: Dutch real estate site
 - Joshua Edwards: client website for a math tutor
-- Colliseam (Lead Designer and Project Manager, 2024 to 2025): community platform for junior developers and designers, team of 7, full design system in Figma
+- Colliseam (Lead Designer and Project Manager, 2024 to 2026): community platform for junior developers and designers, team of 7, full design system in Figma, whole app redesigned in 2026
 
 ## Links
 
