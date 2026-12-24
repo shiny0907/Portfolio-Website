@@ -284,7 +284,7 @@ export const PROJECTS = [
           "Each project gets a workspace with chat, announcements, discussions, a task board, sticky notes and a calendar, with members listed by role. When a project is finished, the team vouches for each other, and it shows on their profiles.",
           "Every page works on a phone too, with a tab bar at the bottom."
         ], images: [
-          { src: 'assets/images/colliseam-live-workspace.webp', alt: "A project's workspace: open tasks, what's due, what's late, and members by role" },
+          { src: 'assets/images/colliseam-live-workspace.webp', alt: "A project's workspace: how much is done, what's open, due this week or late, your tasks, and members by role" },
           { src: 'assets/images/colliseam-live-project-page.webp', alt: "A project's page before you join: who's on the team, what it's looking for, and Ask to join" },
           { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with" },
           { src: 'assets/images/colliseam-live-tasks.webp', alt: "The task board: To Do and In Progress, with priority, due date and who it's for" },
