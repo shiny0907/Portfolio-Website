@@ -459,8 +459,8 @@ export const IMAGE_SIZES = {
 };
 // Each cover's and video's fingerprint: fresh(src) is its address with it, so a changed file loads at once
 export const ASSET_VERSIONS = {
-  "assets/images/project-colliseam.webp": "712bf101",
-  "assets/videos/colliseam-app.webm": "1ba59ff9",
+  "assets/images/project-colliseam.webp": "b819dece",
+  "assets/videos/colliseam-app.webm": "51806c8a",
   "assets/images/project-mindset2learn.webp": "c7e4d127",
   "assets/videos/m2l-landing.webm": "2a38ffc7",
   "assets/images/project-lumnos.webp": "8b296715",
