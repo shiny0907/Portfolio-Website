@@ -293,9 +293,9 @@ function renderLaps(n) {
   lay.laps = Array.prototype.slice.call(track.children);
   heads = [];
   lay.laps.forEach(function (lap, c) {
-    lap.querySelectorAll('canvas').forEach(function (cv) {
+    lap.querySelectorAll('canvas').forEach(function (cv, j) {
       const title = cv.classList.contains('cs-name');
-      heads.push({ cv: cv, lap: c, item: cv.closest('.cs-item'), text: title ? PROJECTS[built].title : cv.dataset.text, title: title, scr: null, drawn: false });
+      heads.push({ cv: cv, lap: c, idx: j, item: cv.closest('.cs-item'), text: title ? PROJECTS[built].title : cv.dataset.text, title: title, scr: null, drawn: false });
     });
     // A picture's own shape, once it has loaded (unless projects.js fixed one)
     lap.querySelectorAll('img').forEach(function (img) {
@@ -572,13 +572,19 @@ function updateStrip(t) {
     stepBtns.forEach(function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
 
-  // Pixel type comes in letter by letter as it scrolls into view, and again on the next time round
+  // Pixel type comes in letter by letter as it scrolls into view, and again on the next time round.
+  // When the strip wraps (one lap hands over to the next, an identical copy at the same spot on screen) the copy
+  // carries on its twin's letters instead of starting over: its twin still has them, as it's only now moving away.
   const d = grid.dpr || 1, hp = Math.max(1, Math.round(2 * d));
   heads.forEach(function (h) {
     const it = h.item;
     const x0 = h.lap * L + (parseFloat(it.style.left) || 0) - shift, x1 = x0 + (parseFloat(it.style.width) || 0);
     if (x0 < vw && x1 > 0) {
-      if (!h.scr) { h.scr = makeReveal(h.text.length, t + (h.title ? 0 : 0.1)); h.drawn = false; }
+      if (!h.scr) {
+        const twin = heads.find(function (o) { return o.idx === h.idx && o.lap !== h.lap && o.scr; });
+        h.scr = twin ? twin.scr : makeReveal(h.text.length, t + (h.title ? 0 : 0.1));
+        h.drawn = false;
+      }
     } else if (h.scr && (x0 > vw * 1.5 || x1 < -vw * 0.5)) {
       h.scr = null; h.drawn = false;
       h.cv.getContext('2d').clearRect(0, 0, h.cv.width, h.cv.height);
