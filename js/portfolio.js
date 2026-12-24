@@ -59,20 +59,17 @@ function drawCardArt(k) {
   }
   drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
 }
-// The selected card plays its project's recording (video in projects.js) once the carousel
-// has settled on it, drawn into the card's canvas under the brackets. It fades in over the cover; when the carousel
-// moves on, it keeps playing while it fades back to the cover (no cut), and picks up where it left off if you come
-// back. Every video stops when a case study opens or the page changes. Never with reduced motion or data saving on.
+// The selected card plays its project's recording (video in projects.js) once the carousel has settled on it, drawn
+// into the card's canvas under the brackets. Its first frame is the cover, so it starts without a seam. There are no
+// fades: when the carousel moves on, the video stops where it is and the card keeps that frame, and coming back picks
+// up from there. Every video pauses when a case study opens or the page changes. Never with reduced motion or data
+// saving on.
 const CARD_VIDEO_OK = !reduceMotion && !(navigator.connection && navigator.connection.saveData);
-const FADE_IN = 0.4, FADE_OUT = 0.7, DWELL = 0.15;
-const cardVids = {};   // by project: { v, a (how much of the video shows), drawnAt }
+const DWELL = 0.15;
+const cardVids = {};   // by project: { v, drawnAt (the video time last drawn on the card) }
 let dwell = 0;
 function stopCardVideos() {
-  Object.keys(cardVids).forEach(function (k) {
-    const o = cardVids[k];
-    if (!o.v.paused) o.v.pause();
-    if (o.a > 0) { o.a = 0; pfCards[k].shown = -1; }   // back to the cover
-  });
+  Object.keys(cardVids).forEach(function (k) { if (!cardVids[k].v.paused) cardVids[k].v.pause(); });
 }
 function updateCardVideos(dt, live) {
   const k = car.cur, pr = PROJECTS[k];
@@ -83,31 +80,24 @@ function updateCardVideos(dt, live) {
   if (want >= 0 && !cardVids[want]) {
     const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
     v.src = fresh(PROJECTS[want].video);
-    cardVids[want] = { v: v, a: 0, drawnAt: -1 };
+    cardVids[want] = { v: v, drawnAt: -1 };
   }
   Object.keys(cardVids).forEach(function (key) {
-    const o = cardVids[key], i = +key, v = o.v, on = i === want;
-    if (!on && o.a <= 0) { if (!v.paused) v.pause(); return; }
-    if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the cover stays */ }); }
-    if (v.readyState < 2) return;
-    const a0 = o.a;
-    o.a = on ? Math.min(1, o.a + dt / FADE_IN) : Math.max(0, o.a - dt / FADE_OUT);
-    const c = pfCards[i];
-    if (!c.art) return;
-    if (o.a <= 0) { v.pause(); c.shown = -1; return; }   // faded out: the cover again
-    if (v.currentTime === o.drawnAt && o.a === a0) return;   // nothing new to draw
+    const o = cardVids[key], i = +key, v = o.v, c = pfCards[i];
+    if (i === want) {
+      if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the cover stays */ }); }
+    } else if (!v.paused) v.pause();
+    if (v.readyState < 2 || !c.art) return;
+    if (c.shown === 2 && v.currentTime === o.drawnAt) return;   // nothing new to draw (a paused card keeps its frame)
     o.drawnAt = v.currentTime;
     const g = c.cv.getContext('2d'), dpr = grid.dpr;
     if (c.cv.width !== c.art.width || c.cv.height !== c.art.height) { c.cv.width = c.art.width; c.cv.height = c.art.height; }
     const W = c.cv.width, H = c.cv.height;
-    g.globalAlpha = 1;
     g.drawImage(c.art, 0, 0);
-    g.globalAlpha = o.a;
     g.imageSmoothingQuality = 'high';
     g.drawImage(v, 0, 0, W, Math.min(H, W * v.videoHeight / v.videoWidth));
-    g.globalAlpha = 1;
     drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
-    c.shown = 2;   // showing the video: once it's faded out, showCard puts the cover back
+    c.shown = 2;   // showing the video's frame (drawCardArt resets this when the card is redrawn; the frame is then drawn again)
   });
 }
 // Copy a card's art to its visible canvas (once per redraw of the art)
