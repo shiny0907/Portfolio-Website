@@ -461,8 +461,8 @@ export const IMAGE_SIZES = {
 export const ASSET_VERSIONS = {
   "assets/images/project-colliseam-sm.webp": "e82b9f13",
   "assets/images/project-colliseam.webp": "b819dece",
-  "assets/videos/colliseam-app-sm.webm": "8ddeb0bc",
-  "assets/videos/colliseam-app.webm": "f4343c1e",
+  "assets/videos/colliseam-app-sm.webm": "7c7321bf",
+  "assets/videos/colliseam-app.webm": "ed006165",
   "assets/images/project-mindset2learn-sm.webp": "b329851a",
   "assets/images/project-mindset2learn.webp": "c7e4d127",
   "assets/videos/m2l-landing-sm.webm": "c1e0855b",
