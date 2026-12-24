@@ -64,7 +64,7 @@ function drawCardArt(k) {
 // moves on, it keeps playing while it fades back to the cover (no cut), and picks up where it left off if you come
 // back. Every video stops when a case study opens or the page changes. Never with reduced motion or data saving on.
 const CARD_VIDEO_OK = !reduceMotion && !(navigator.connection && navigator.connection.saveData);
-const FADE_IN = 0.4, FADE_OUT = 0.7, DWELL = 0.35;
+const FADE_IN = 0.4, FADE_OUT = 0.7, DWELL = 0.15;
 const cardVids = {};   // by project: { v, a (how much of the video shows), drawnAt }
 let dwell = 0;
 function stopCardVideos() {
