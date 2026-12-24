@@ -32,9 +32,9 @@ const pfCards = PROJECTS.map(function (pr, k) {
 PROJECTS.forEach(function (pr, k) {
   pr.img = new Image();
   pr.img.onload = function () {
-    // Every cover is 1024x576 (16:9), the cards' own shape, so each one fills its card whole
+    // Every cover is 16:9, the cards' own shape, so each one fills its card whole
     if (Math.abs(pr.img.naturalWidth / pr.img.naturalHeight - 16 / 9) > 0.01) {
-      console.warn(pr.cover + ' is ' + pr.img.naturalWidth + 'x' + pr.img.naturalHeight + '; covers should be 1024x576 (16:9)');
+      console.warn(pr.cover + ' is ' + pr.img.naturalWidth + 'x' + pr.img.naturalHeight + '; covers should be 16:9 (1600x900)');
     }
     if (car.w0) drawCardArt(k);
   };
@@ -58,7 +58,7 @@ function drawCardArt(k) {
   }
   drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
 }
-// The selected card plays its project's recording (video in projects.js, the small 960-wide copy) once the carousel
+// The selected card plays its project's recording (video in projects.js) once the carousel
 // has settled on it, drawn into the card's canvas under the brackets. It fades in over the cover; when the carousel
 // moves on, it keeps playing while it fades back to the cover (no cut), and picks up where it left off if you come
 // back. Every video stops when a case study opens or the page changes. Never with reduced motion or data saving on.
@@ -66,7 +66,6 @@ const CARD_VIDEO_OK = !reduceMotion && !(navigator.connection && navigator.conne
 const FADE_IN = 0.4, FADE_OUT = 0.7, DWELL = 0.35;
 const cardVids = {};   // by project: { v, a (how much of the video shows), drawnAt }
 let dwell = 0;
-function smallVideo(src) { return src.replace(/\.webm$/, '-sm.webm'); }
 function stopCardVideos() {
   Object.keys(cardVids).forEach(function (k) {
     const o = cardVids[k];
@@ -82,7 +81,7 @@ function updateCardVideos(dt, live) {
   const want = dwell >= DWELL ? k : -1;   // a moment on the card first, so flicking past doesn't load every video
   if (want >= 0 && !cardVids[want]) {
     const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
-    v.src = smallVideo(PROJECTS[want].video);
+    v.src = PROJECTS[want].video;
     cardVids[want] = { v: v, a: 0, drawnAt: -1 };
   }
   Object.keys(cardVids).forEach(function (key) {

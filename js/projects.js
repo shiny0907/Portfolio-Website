@@ -1,9 +1,10 @@
 // Best work first. Covers are the top of each design at full width, as a 16:9 browser window shows it (WebP,
-// 1024x576). Keep every cover that size: the Portfolio cards and the case study show it whole, so they all match.
+// 1600x900): the Portfolio cards and the case study show it whole, so they all match. With a video, the cover is
+// the video's own first frame as Chrome draws it, so nothing shifts when the video fades in over it.
 // url (optional): the live site, shown as a VISIT SITE button next to VIEW CASE STUDY.
-// video (optional): a muted recording of the site in use, starting where the cover is (WebM, 1600x900, plus a
-// 960-wide copy named x-sm.webm for the Portfolio card). It plays over the cover once the card is selected and
-// at the start of the case study; the cover stays with reduced motion or data saving on.
+// video (optional): a muted recording of the site in use (WebM, 1600x900), starting where the cover is. It plays
+// over the cover once the Portfolio card is selected and at the start of the case study; the cover stays with
+// reduced motion or data saving on.
 // caseStudy: the case study, one entry per section (the keys match CASE_SECTIONS in case.js):
 //   text:   the paragraphs, in order: ["First paragraph.", "Second paragraph."]. Empty: a COMING SOON placeholder
 //           (OVERVIEW shows the description above instead).
