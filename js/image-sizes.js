@@ -457,3 +457,26 @@ export const IMAGE_SIZES = {
   "assets/images/ac-v1-discover.webp": [1280, 1244],
   "assets/images/ac-v1-contact.webp": [1280, 1096]
 };
+// Each cover's and video's fingerprint: fresh(src) is its address with it, so a changed file loads at once
+export const ASSET_VERSIONS = {
+  "assets/images/project-colliseam.webp": "6a17b509",
+  "assets/videos/colliseam-app.webm": "4b6fc04d",
+  "assets/images/project-mindset2learn.webp": "c7e4d127",
+  "assets/videos/m2l-landing.webm": "2a38ffc7",
+  "assets/images/project-lumnos.webp": "8b296715",
+  "assets/videos/lm-landing.webm": "3b8a5352",
+  "assets/images/project-loren-pierce.webp": "30652dff",
+  "assets/videos/lp-landing.webm": "4a2678f2",
+  "assets/images/project-feline.webp": "890384fe",
+  "assets/videos/fe-planet.webm": "4d78614d",
+  "assets/images/project-epic-legion.webp": "093f6203",
+  "assets/videos/el-landing.webm": "14638465",
+  "assets/images/project-m2l-staff.webp": "ecc17abe",
+  "assets/videos/m2l-staff-walk.webm": "dd440775",
+  "assets/images/project-mapalo.webp": "3c80ea18",
+  "assets/images/project-genretrade.webp": "9729eaf4",
+  "assets/images/project-indesign.webp": "9edf0f44",
+  "assets/images/project-acura.webp": "8b5cbf25",
+  "assets/images/project-joshua-edwards.webp": "f63b69fa"
+};
+export function fresh(src) { return ASSET_VERSIONS[src] ? src + '?v=' + ASSET_VERSIONS[src] : src; }

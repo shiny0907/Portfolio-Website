@@ -6,6 +6,7 @@ import { grid, drawBrackets } from './grid/grid.js';
 import { labelGeo, LABEL_Z } from './grid/labels.js';
 import { PARK_X } from './layout.js';
 import { PROJECTS } from './projects.js';
+import { fresh } from './image-sizes.js';
 import { openCase, caseActive } from './case.js';
 import { trackpadSwipes, restingIndex } from './trackpad.js';
 
@@ -38,7 +39,7 @@ PROJECTS.forEach(function (pr, k) {
     }
     if (car.w0) drawCardArt(k);
   };
-  pr.img.src = pr.cover;
+  pr.img.src = fresh(pr.cover);
 });
 function drawCardArt(k) {
   const c = pfCards[k], dpr = grid.dpr, pr = PROJECTS[k];
@@ -81,7 +82,7 @@ function updateCardVideos(dt, live) {
   const want = dwell >= DWELL ? k : -1;   // a moment on the card first, so flicking past doesn't load every video
   if (want >= 0 && !cardVids[want]) {
     const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
-    v.src = PROJECTS[want].video;
+    v.src = fresh(PROJECTS[want].video);
     cardVids[want] = { v: v, a: 0, drawnAt: -1 };
   }
   Object.keys(cardVids).forEach(function (key) {

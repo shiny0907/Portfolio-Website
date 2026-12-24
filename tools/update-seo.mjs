@@ -1,10 +1,11 @@
 // Brings the SEO in line with js/projects.js: run `node tools/update-seo.mjs` after any change to the projects.
 // - index.html: the structured data's list of work (order, names, roles, years, descriptions, covers, live links)
 // - sitemap.xml: today's date, and every image worth finding (the photo, the link preview, each project's cover)
-// - js/image-sizes.js: each case study picture's width and height
+// - js/image-sizes.js: each case study picture's width and height, and a fingerprint of each cover and video
 // (then run tools/make-thumbs.mjs, for the smaller copies of new or changed pictures)
 // llms.txt and the meta descriptions are prose: check them by hand.
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
@@ -80,9 +81,23 @@ PROJECTS.forEach(function (p) {
     });
   });
 });
+// A fingerprint of each cover and video (the start of a hash of the file), added to its address so a changed file
+// is fetched again at once, instead of an old copy kept by the browser or GitHub's cache
+const versions = {};
+PROJECTS.forEach(function (p) {
+  [p.cover, p.video].forEach(function (src) {
+    if (!src) return;
+    const full = path.join(root, src);
+    if (!fs.existsSync(full)) throw new Error('Missing file: ' + src);
+    versions[src] = crypto.createHash('sha1').update(fs.readFileSync(full)).digest('hex').slice(0, 8);
+  });
+});
 fs.writeFileSync(path.join(root, 'js/image-sizes.js'),
   '// Made by tools/update-seo.mjs from the pictures in js/projects.js: [width, height] of each. Don\'t edit by hand.\n' +
-  'export const IMAGE_SIZES = {\n' + Object.keys(sizes).map(function (k) { return '  ' + JSON.stringify(k) + ': [' + sizes[k].join(', ') + ']'; }).join(',\n') + '\n};\n');
+  'export const IMAGE_SIZES = {\n' + Object.keys(sizes).map(function (k) { return '  ' + JSON.stringify(k) + ': [' + sizes[k].join(', ') + ']'; }).join(',\n') + '\n};\n' +
+  '// Each cover\'s and video\'s fingerprint: fresh(src) is its address with it, so a changed file loads at once\n' +
+  'export const ASSET_VERSIONS = {\n' + Object.keys(versions).map(function (k) { return '  ' + JSON.stringify(k) + ': ' + JSON.stringify(versions[k]); }).join(',\n') + '\n};\n' +
+  'export function fresh(src) { return ASSET_VERSIONS[src] ? src + \'?v=\' + ASSET_VERSIONS[src] : src; }\n');
 console.log('Image sizes: ' + Object.keys(sizes).length + ' pictures');
 
 // Every one of those pictures needs its smaller copies (js/thumbs.js): tools/make-thumbs.mjs makes them
