@@ -17,6 +17,7 @@ import { cornerBand } from './grid/corners.js';
 import { PROJECTS } from './projects.js';
 import { pfEl, showProject } from './portfolio.js';
 import { IMAGE_SIZES } from './image-sizes.js';
+import { thumb, stripThumb } from './thumbs.js';
 import { openPlayground, playgroundOpen, updatePlayground, shutPlayground } from './playground.js';
 
 const caseEl = document.getElementById('case');
@@ -227,7 +228,7 @@ function lapHTML(k, copy) {
       const at = real.indexOf(im);
       html += '<figure class="cs-item cs-img" data-kind="img" data-ratio="' + r + '"' + (im.ratio || im.nat ? ' data-fixed' : '') + '>' +
         (im.src
-          ? '<img src="' + esc(im.src) + '" alt="' + (copy ? '' : esc(im.alt)) + '" draggable="false" loading="lazy">' +
+          ? '<img src="' + esc(stripThumb(im.src)) + '" alt="' + (copy ? '' : esc(im.alt)) + '" draggable="false" loading="lazy" decoding="async">' +
             '<button class="cs-open" type="button" data-pg="' + si + ',' + at + '" data-cursor="VIEW"' +
               (copy ? ' tabindex="-1"' : ' aria-label="' + esc('See larger' + (im.alt ? ': ' + im.alt : '')) + '"') + '></button>'
           : '<span class="cs-ph">IMAGE ' + two(n) + (im.alt ? '<em>' + esc(im.alt) + '</em>' : '') + '</span>') +
@@ -238,7 +239,7 @@ function lapHTML(k, copy) {
       html += '<figure class="cs-item cs-img cs-set" data-kind="img" data-ratio="' + 4 / 3 + '" data-fixed>' +
         '<span class="cs-set-cloud" aria-hidden="true">' + real.slice(STRIP_SHOWN, STRIP_SHOWN + CLOUD.length).map(function (im, j) {
           const c = CLOUD[j], sp = CLOUD_SPREAD[j];
-          return '<img src="' + esc(im.src) + '" alt="" draggable="false" loading="lazy" style="left:' + c[0] + '%;top:' + c[1] + '%;width:' + c[2] + '%;--sx:' + sp[0] + ';--sy:' + sp[1] + '">';
+          return '<img src="' + esc(thumb(im.src, 's')) + '" alt="" draggable="false" loading="lazy" decoding="async" style="left:' + c[0] + '%;top:' + c[1] + '%;width:' + c[2] + '%;--sx:' + sp[0] + ';--sy:' + sp[1] + '">';
         }).join('') + '</span>' +
         '<span class="cs-set-k" aria-hidden="true"><b>' + real.length + '</b>PICTURES</span>' +
         '<span class="cs-set-go" aria-hidden="true">EXPLORE ALL</span>' +

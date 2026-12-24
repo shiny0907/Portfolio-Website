@@ -421,14 +421,22 @@
   .pg[hidden] { display: none; }
   .pg.is-in { opacity: 1; }
   .pg { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  .pg-view {
-    position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab;
-    /* (playground.js sets the four stops from where the bar and the caption are) */
-    -webkit-mask-image: linear-gradient(to bottom, transparent var(--fade-top, 90px), #000 var(--clear-top, 130px), #000 calc(100% - var(--clear-bottom, 130px)), transparent calc(100% - var(--fade-bottom, 100px)));
-    mask-image: linear-gradient(to bottom, transparent var(--fade-top, 90px), #000 var(--clear-top, 130px), #000 calc(100% - var(--clear-bottom, 130px)), transparent calc(100% - var(--fade-bottom, 100px)));
+  .pg-view { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+  /* The pictures fade out under the bar and the caption: two bands in the background color over them (cheaper to
+     move under than a mask; playground.js sets the stops from where the bar and the caption are) */
+  .pg-view::before, .pg-view::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+  .pg-view::before {
+    top: 0; height: var(--clear-top, 130px);
+    background: linear-gradient(to bottom, rgb(20, 20, 20) var(--fade-top, 90px), rgba(20, 20, 20, 0));
+  }
+  .pg-view::after {
+    bottom: 0; height: var(--clear-bottom, 130px);
+    background: linear-gradient(to top, rgb(20, 20, 20) var(--fade-bottom, 100px), rgba(20, 20, 20, 0));
   }
   .pg.is-dragging .pg-view { cursor: grabbing; }
   .pg-world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+  /* While it moves, the browser scales what it has drawn instead of drawing every picture again each frame */
+  .pg.is-moving .pg-world { will-change: transform; }
   .pg-fig {
     position: absolute; display: block; margin: 0; padding: 0; overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(20, 20, 20, 0.8);

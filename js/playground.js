@@ -4,8 +4,12 @@
 // to the one before or after. SEE ALL zooms out over the whole set. Clicking empty space, Escape, BACK TO CASE
 // STUDY or the browser's back button closes it (from a large picture, the first of those goes back to roaming).
 // case.js opens it (openPlayground) from a picture on the strip, or from a section's EXPLORE ALL card.
+// It stays light with a lot of pictures (a section can hold 200): each shows as a small copy (js/thumbs.js), a
+// sharper one once it's on screen and large enough to need it, and the original only when it's opened large. While
+// the view moves, the browser scales what it has already drawn (is-moving), and draws it again sharp when it stops.
 import { reduceMotion, clamp } from './core.js';
 import { cornerBand } from './grid/corners.js';
+import { thumb, THUMB_W } from './thumbs.js';
 
 const root = document.getElementById('playground');
 const viewEl = root.querySelector('.pg-view');
@@ -38,17 +42,19 @@ export function openPlayground(title, items, start) {
   pg.focus = -1;
   pg.returnFocus = document.activeElement;
   world.innerHTML = items.map(function (it, i) {
+    // Each starts as its smallest copy (loaded as you come near it); refreshTiers sharpens the ones that need it
+    const small = thumb(it.src, 's');
     return '<button class="pg-fig" type="button" data-i="' + i + '" data-cursor="VIEW" aria-label="' + esc(it.alt || 'Picture ' + (i + 1)) + '">' +
-      // (loaded as you come near them: a section can hold many full-page shots)
-      '<img src="' + esc(it.src) + '" alt="" draggable="false" decoding="async"' + (i === start ? '' : ' loading="lazy"') + '></button>';
+      '<img src="' + esc(small) + '" data-tier="' + (small === it.src ? 'full' : 's') + '" alt="" draggable="false" decoding="async"' + (i === start ? '' : ' loading="lazy"') + '></button>';
   }).join('');
   pg.figs = Array.prototype.slice.call(world.children);
   pg.figs.forEach(function (f, i) {
     f.style.transitionDelay = reduceMotion ? '' : Math.min(i * 30, 420) + 'ms';
-    // The real shape, once it has loaded (projects.js may not say)
+    // The real shape, once the original has loaded (only a picture without copies needs this: image-sizes.js
+    // knows the rest)
     const img = f.querySelector('img');
     img.addEventListener('load', function () {
-      if (!img.naturalWidth) return;
+      if (!img.naturalWidth || img.dataset.tier !== 'full') return;
       const r = img.naturalWidth / img.naturalHeight;
       pg.items[i].nw = img.naturalWidth;
       if (!pg.items[i].ratio || Math.abs(r - pg.items[i].ratio) > 0.01) { pg.items[i].ratio = r; relayout(); }
@@ -60,11 +66,15 @@ export function openPlayground(title, items, start) {
   const c0 = start >= 0 ? centreOf(start) : { x: 0, y: 0 };
   pg.cam = { x: c0.x, y: c0.y, z: reduceMotion ? 1 : 0.82 };
   pg.tgt = { x: c0.x, y: c0.y, z: 1 };
-  if (start >= 0) setFocus(start); else showCaption();
+  if (start >= 0) setFocus(start); else { showCaption(); refreshTiers(); }
   apply();
+  // Only the pictures on screen fade and grow in: the rest (most of them, in a big set) simply appear, so opening
+  // doesn't animate two hundred pictures nobody can see
+  const near = viewBox(0.25);
+  pg.figs.forEach(function (f, i) { if (!inBox(pg.rects[i], near)) f.style.transition = 'none'; });
   void root.offsetWidth;   // so the pictures fade and grow in
   root.classList.add('is-in');
-  setTimeout(function () { pg.figs.forEach(function (f) { f.style.transitionDelay = ''; }); }, 900);
+  setTimeout(function () { pg.figs.forEach(function (f) { f.style.transitionDelay = ''; f.style.transition = ''; }); }, 900);
   try { history.pushState({ page: 'case', pg: true }, '', location.hash); pg.pushed = true; } catch (err) { pg.pushed = false; }
   try { backBtn.focus({ preventScroll: true }); } catch (err) { /* focus is a nicety */ }
 }
@@ -78,6 +88,7 @@ function closePlayground(fromHistory) {
   root.hidden = true;
   world.innerHTML = '';
   pg.figs = [];
+  setMoving(false);
   const f = pg.returnFocus;
   if (f && f.focus && document.contains(f)) try { f.focus({ preventScroll: true }); } catch (err) { /* nicety */ }
 }
@@ -128,22 +139,47 @@ function layout() {
   const ex = Math.sqrt(narrow ? 0.85 : clamp(a.w / a.h, 1, 2.2));
   const rand = rng(pg.items.length * 7919 + 17);
   const rects = [];
+  // The pictures placed so far, filed in a grid of cells, so each try checks only the ones near it
+  const CELL = U * 1.5, cells = new Map();
+  const key = function (cx, cy) { return (cx + 30000) * 60000 + cy + 30000; };
   const hits = function (x, y, w, h) {
-    for (let k = 0; k < rects.length; k++) {
-      const o = rects[k];
-      if (x < o.x + o.w + gap && x + w + gap > o.x && y < o.y + o.h + gap && y + h + gap > o.y) return true;
+    const cx1 = Math.floor((x + w + gap) / CELL), cy0 = Math.floor((y - gap) / CELL), cy1 = Math.floor((y + h + gap) / CELL);
+    for (let cx = Math.floor((x - gap) / CELL); cx <= cx1; cx++) {
+      for (let cy = cy0; cy <= cy1; cy++) {
+        const list = cells.get(key(cx, cy));
+        if (!list) continue;
+        for (let k = 0; k < list.length; k++) {
+          const o = list[k];
+          if (x < o.x + o.w + gap && x + w + gap > o.x && y < o.y + o.h + gap && y + h + gap > o.y) return true;
+        }
+      }
     }
     return false;
   };
+  const file = function (o) {
+    for (let cx = Math.floor((o.x - gap) / CELL); cx <= Math.floor((o.x + o.w + gap) / CELL); cx++) {
+      for (let cy = Math.floor((o.y - gap) / CELL); cy <= Math.floor((o.y + o.h + gap) / CELL); cy++) {
+        const k = key(cx, cy);
+        if (!cells.has(k)) cells.set(k, []);
+        cells.get(k).push(o);
+      }
+    }
+  };
+  // Each ring remembers the smallest picture that found no room on it: one at least as wide and as tall goes
+  // straight past it (the rings fill from the middle out, so without this each picture would try them all again)
+  const full = [];
   pg.items.forEach(function (it) {
     const r = it.ratio || 4 / 3, phone = r < 0.7 && (it.nw || 9999) <= 800;
-    let w, h, full;
-    if (r < 0.7) { w = U * (phone ? 0.46 : 0.8); h = w / Math.max(r, phone ? 0.46 : 0.62); full = w / r; }
-    else { w = U * Math.sqrt(r); h = w / r; if (w > U * 2.1) { w = U * 2.1; h = w / r; } full = h; }
-    w = Math.round(w); h = Math.round(h); full = Math.round(full);
+    let w, h, whole;
+    if (r < 0.7) { w = U * (phone ? 0.46 : 0.8); h = w / Math.max(r, phone ? 0.46 : 0.62); whole = w / r; }
+    else { w = U * Math.sqrt(r); h = w / r; if (w > U * 2.1) { w = U * 2.1; h = w / r; } whole = h; }
+    w = Math.round(w); h = Math.round(h); whole = Math.round(whole);
     let at = null;
     if (!rects.length) at = { x: -w / 2, y: -h / 2 };
-    for (let rad = U * 0.4; !at && rad < U * 60; rad += U * 0.1) {
+    for (let ring = 0; !at && ring < 596; ring++) {
+      const no = full[ring];
+      if (no && no.some(function (f) { return w >= f[0] && h >= f[1]; })) continue;
+      const rad = U * (0.4 + ring * 0.1);
       const steps = Math.max(8, Math.round(2 * Math.PI * rad / (U * 0.12)));
       const a0 = rand() * Math.PI * 2, ok = [];
       for (let s = 0; s < steps; s++) {
@@ -152,8 +188,11 @@ function layout() {
         if (!hits(x, y, w, h)) ok.push({ x: x, y: y });
       }
       if (ok.length) at = ok[Math.floor(rand() * ok.length)];
+      else (full[ring] = full[ring] || []).push([w, h]);
     }
-    rects.push({ x: Math.round(at.x), y: Math.round(at.y), w: w, h: h, full: full });
+    const o = { x: Math.round(at.x), y: Math.round(at.y), w: w, h: h, full: whole };
+    rects.push(o);
+    file(o);
   });
   pg.rects = rects;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -173,6 +212,7 @@ function relayout() {
   layout();
   if (pg.focus >= 0) { const f = frameOf(pg.focus); pg.tgt = f; pg.cam = { x: f.x, y: f.y, z: f.z }; }
   else if (keep >= 0) { const c = centreOf(keep); pg.tgt.x = pg.cam.x = c.x; pg.tgt.y = pg.cam.y = c.y; }
+  refreshTiers();
 }
 new ResizeObserver(function () { if (pg.open && (root.clientWidth !== pg.vw || root.clientHeight !== pg.vh)) relayout(); }).observe(root);
 
@@ -214,6 +254,57 @@ function setFocus(i, stay) {
   root.classList.toggle('is-focus', i >= 0);
   if (i >= 0 && !stay) pg.tgt = frameOf(i);
   showCaption();
+  refreshTiers();
+}
+
+// ---- Which copy each picture shows ----
+// The one opened large: the original. The rest: the small copy, or the sharper one once it's on screen and shown
+// wider than the small one can fill. A new copy is decoded before it goes in, so nothing flashes.
+const UP = THUMB_W.s * 1.15, DOWN = THUMB_W.s * 0.8;
+function setTier(i, tier) {
+  const f = pg.figs[i], img = f && f.querySelector('img');
+  if (!img || img.dataset.want === tier || (!img.dataset.want && img.dataset.tier === tier)) return;
+  const src = pg.items[i].src, url = tier === 'full' ? src : thumb(src, tier);
+  img.dataset.want = tier;
+  if (url === img.getAttribute('src')) { img.dataset.tier = tier; return; }
+  const pre = new Image();
+  pre.src = url;
+  const swap = function () {
+    if (!pg.open || pg.figs[i] !== f || img.dataset.want !== tier) return;
+    img.src = url;
+    img.dataset.tier = tier;
+  };
+  (pre.decode ? pre.decode() : Promise.resolve()).then(swap, swap);
+}
+// What's on screen, in the world's units, with that much of a screen to spare round it
+function viewBox(spare) {
+  const a = area(), s = toScreen(a), c = pg.cam, hw = a.vw / c.z * spare, hh = a.vh / c.z * spare;
+  return { x0: c.x - s.cx / c.z - hw, x1: c.x + (a.vw - s.cx) / c.z + hw, y0: c.y - s.cy / c.z - hh, y1: c.y + (a.vh - s.cy) / c.z + hh };
+}
+function inBox(o, b) { return o.x < b.x1 && o.x + o.w > b.x0 && o.y < b.y1 && o.y + o.h > b.y0; }
+function refreshTiers() {
+  if (!pg.open || !pg.rects.length) return;
+  const c = pg.cam, dpr = Math.min(window.devicePixelRatio || 1, 2), seenBox = viewBox(0.5);
+  pg.rects.forEach(function (o, i) {
+    const img = pg.figs[i] && pg.figs[i].querySelector('img');
+    if (!img) return;
+    const now = img.dataset.want || img.dataset.tier;
+    if (thumb(pg.items[i].src, 's') === pg.items[i].src) return;   // no copies: always the original
+    if (i === pg.focus) { setTier(i, 'full'); return; }
+    const seen = inBox(o, seenBox);
+    const need = o.w * c.z * dpr;
+    let tier = now === 'full' ? 'c' : now;
+    if (need > UP && seen) tier = 'c';
+    else if (need < DOWN) tier = 's';
+    setTier(i, tier);
+  });
+}
+// While the view moves, the pictures are scaled as drawn (fast), then drawn again sharp when it stops
+function setMoving(on) {
+  if (pg.moving === on) return;
+  pg.moving = on;
+  root.classList.toggle('is-moving', on);
+  if (!on) refreshTiers();
 }
 function unfocus() {
   if (pg.focus < 0) return;
@@ -438,5 +529,8 @@ export function updatePlayground() {
       if (Math.abs(t.x - c.x) < 0.05 && Math.abs(t.y - c.y) < 0.05 && Math.abs(t.z - c.z) < 0.0005) { c.x = t.x; c.y = t.y; c.z = t.z; }
     }
   }
+  const t = pg.tgt, c = pg.cam;
+  // (a slow glide's last stretch counts as still, so the pictures sharpen as it lands)
+  setMoving(!!(pg.drag && pg.moved) || !!pg.pinch || Math.abs(t.x - c.x) * c.z > 2 || Math.abs(t.y - c.y) * c.z > 2 || Math.abs(Math.log(t.z / c.z)) > 0.004);
   apply();
 }

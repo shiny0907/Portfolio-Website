@@ -2,6 +2,7 @@
 // - index.html: the structured data's list of work (order, names, roles, years, descriptions, covers, live links)
 // - sitemap.xml: today's date, and every image worth finding (the photo, the link preview, each project's cover)
 // - js/image-sizes.js: each case study picture's width and height
+// (then run tools/make-thumbs.mjs, for the smaller copies of new or changed pictures)
 // llms.txt and the meta descriptions are prose: check them by hand.
 import fs from 'fs';
 import path from 'path';
@@ -83,3 +84,8 @@ fs.writeFileSync(path.join(root, 'js/image-sizes.js'),
   '// Made by tools/update-seo.mjs from the pictures in js/projects.js: [width, height] of each. Don\'t edit by hand.\n' +
   'export const IMAGE_SIZES = {\n' + Object.keys(sizes).map(function (k) { return '  ' + JSON.stringify(k) + ': [' + sizes[k].join(', ') + ']'; }).join(',\n') + '\n};\n');
 console.log('Image sizes: ' + Object.keys(sizes).length + ' pictures');
+
+// Every one of those pictures needs its smaller copies (js/thumbs.js): tools/make-thumbs.mjs makes them
+const { thumb } = await import(pathToFileURL(path.join(root, 'js/thumbs.js')).href + '?' + Date.now());
+const noThumb = Object.keys(sizes).filter(function (src) { return !fs.existsSync(path.join(root, thumb(src, 's'))); });
+if (noThumb.length) console.warn('Missing small copies for ' + noThumb.length + ' pictures: run `node tools/make-thumbs.mjs`');
