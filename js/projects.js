@@ -9,6 +9,10 @@
 //           { src: 'assets/images/mindset2learn-wireframes.webp', alt: 'Early wireframes of the home page' }.
 //           A picture keeps its own shape; add ratio (width / height, e.g. 16 / 9) to force one (it's cut down
 //           from the bottom and sides, keeping its top).
+//           Add video to play a recording over it: { src, video: 'assets/videos/x.webm', alt }. src is the still shown
+//           until it plays, and always with reduced motion or data saving on. start: the second src was taken at, so
+//           the video picks up right where the still is. OVERVIEW is a recording of the live site,
+//           so it never repeats the cover.
 //           Add or remove entries to change how many pictures a section has.
 // styleGuide (optional): the typefaces and colors, shown as a card after KEY DECISIONS' words:
 //   fonts:  { name, use, weights, sample, italic, sampleWeight, sampleWidth, fallback, google or url }. google is the family as
@@ -32,7 +36,7 @@ export const PROJECTS = [
     caseStudy: {
       // OVERVIEW and FINAL DESIGN are the app as it runs now. Every Figma frame is in PROCESS.
       overview:  { text: [], images: [
-          { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with", ratio: 16 / 10 }
+          { src: 'assets/images/colliseam-overview.webp', video: 'assets/videos/colliseam-overview.webm', start: 7.5, alt: "A recording of the app: Home with what needs you, the StudySync workspace and its task board, then Explore", ratio: 16 / 9 }
         ] },
       problem:   { text: [], images: [] },
       // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the finished
@@ -336,7 +340,7 @@ export const PROJECTS = [
           "I was the only designer and developer: I designed it in Figma, coded it, hosted it on GitHub Pages, and moved the domain over through Cloudflare. I started in October 2026 and the new site went live on mindset2learn.com on November 11, 2026."
         ],
         images: [
-          { src: 'assets/images/m2l-home-hero.webp', ratio: 1440 / 851, alt: "The Mindset2Learn homepage on desktop: the headline Tutoring that builds confidence, not just grades, beside a photo of a tutor working with a student" }
+          { src: 'assets/images/m2l-overview.webp', video: 'assets/videos/m2l-overview.webm', start: 4.5, alt: "A recording of the home page scrolling: the hero photos changing, then the support for every stage of school, SOL prep and testimonials", ratio: 16 / 9 }
         ]
       },
       problem: {
@@ -431,7 +435,7 @@ export const PROJECTS = [
           "Lumnos is the website for a creative studio, built around the idea of light: the studio's work, services, and team, all in one place.",
           "I started it with friends in 2024 as a project for fun, as Lead Designer. A friend handled development; the design, from the first concepts to the final site, was all mine. After a two-year break, I came back in 2026 and redesigned the whole site."
         ], images: [
-          { src: 'assets/images/lm-final-home-hero.webp', alt: "The redesigned home page: a 3D studio room at night in a rounded frame, with LUMNOS in huge off-white capitals and Dream Big. We'll Design it. below" }
+          { src: 'assets/images/lm-overview.webp', video: 'assets/videos/lm-overview.webm', start: 9, alt: "A recording of the home page: the gold glow following the cursor through the 3D studio, then the star turning beside the services", ratio: 16 / 9 }
         ] },
       problem:   { text: [
           "In 2024, none of us knew how to make 3D. I bought a pack of 3D shapes online, licensed for commercial use. It came with Blender and Figma files, but the shapes were red, not the color I wanted, and without 3D skills we couldn't change them.",
@@ -539,7 +543,7 @@ export const PROJECTS = [
           "Loren Pierce is a portfolio for my best friend Loren, a new travel and street photographer. It shows his photos from Prague, Berlin, New York, Japan and the Philippines across three pages: Home, Work and Services.",
           "It started from a photography design I made two years earlier. When Loren came back from his trips with a camera full of photos, it was the perfect fit."
         ], images: [
-          { src: 'assets/images/lp-final-home-hero.webp', alt: "The home page: LOREN PIERCE* in huge black condensed type across the top, a photo of Prague Castle above the river, and a short intro about the photographer" }
+          { src: 'assets/images/lp-overview.webp', video: 'assets/videos/lp-overview.webm', start: 9, alt: "A recording of the home page scrolling: the hero photo changing, what Loren shoots, how he works and the five places so far", ratio: 16 / 9 }
         ] },
       // PROBLEM: the original Figma design from two years earlier, whole and then section by section
       problem:   { text: [
@@ -623,7 +627,7 @@ export const PROJECTS = [
           "Feline is a website for learning about cat breeds, because I really love cats. It's a tiny 3D planet where 46 cats stand where their breeds come from, each with a card about its story, its coat colors and a fun fact.",
           "It's also the project I've redesigned the most: from my very first website in 2023, to a Figma redesign in 2024, to the planet in 2026."
         ], images: [
-          { src: 'assets/images/fe-final-planet.webp', alt: "The planet: a pixel-art Earth in space with cat name tags like Maine Coon, Manx and Norwegian Forest Cat, the sun glowing behind, and the Library of 46 cats on the left" }
+          { src: 'assets/images/fe-overview.webp', video: 'assets/videos/fe-overview.webm', start: 7.5, alt: "A recording of the planet: spinning it, zooming in, then flying down to the Bengal and opening its card", ratio: 16 / 9 }
         ] },
       problem:   { text: [
           "The 2023 version was the first website I ever designed, and I coded it myself. I didn't know how to design yet. I was testing the waters, and figuring out how to make a website is how I got into design.",
@@ -705,7 +709,7 @@ export const PROJECTS = [
           "I first designed it in 2023 as Lead Designer and Manager for a team of five friends. It was my first ever website. In 2026 I came back to it and redesigned it from the ground up.",
           "Mark's packs were already popular, with players downloading them on CurseForge and Modrinth. The site gave his work a home of its own."
         ], images: [
-          { src: 'assets/images/el-new-hero.webp', alt: "The redesigned home page: MARK'S MODPACKS in large type over a foggy night forest with a glowing green block" }
+          { src: 'assets/images/el-overview.webp', video: 'assets/videos/el-overview.webm', start: 7.5, alt: "A recording of the site: the hero block breaking apart, the modpack picker switching between packs, then the starry ending", ratio: 16 / 9 }
         ] },
       problem:   { text: [
           "When I came back to my first design, nothing was broken, but the interface looked dated and no longer matched how I design now.",
@@ -769,7 +773,7 @@ export const PROJECTS = [
     caseStudy: {
       // Every person and detail in these pictures is made up, except Shining's own name; the office address and email are the public ones from mindset2learn.com
       overview:  { text: [], images: [
-          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" }
+          { src: 'assets/images/m2l-staff-overview.webp', video: 'assets/videos/m2l-staff-overview.webm', start: 6, alt: "A recording of the staff site: the dashboard, Applications with one opened, Tutors, then the tutor map", ratio: 16 / 9 }
         ] },
       // FINAL DESIGN: the staff pages in the menu's order, the tutor's own portal, the applicant's pages, then the phone layout
       design:    { text: [
