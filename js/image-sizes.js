@@ -1,6 +1,18 @@
 // Made by tools/update-seo.mjs from the pictures in js/projects.js: [width, height] of each. Don't edit by hand.
 export const IMAGE_SIZES = {
   "assets/images/colliseam-live-home.webp": [1920, 1200],
+  "assets/images/colliseam-nexus-moodboard.webp": [1920, 1313],
+  "assets/images/colliseam-nexus-logo-1.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-2.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-3.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-4.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-5.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-6.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-7.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-8.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-logo-9.webp": [1398, 1178],
+  "assets/images/colliseam-nexus-wordmarks.webp": [1400, 1653],
+  "assets/images/colliseam-nexus-sketch.webp": [1920, 921],
   "assets/images/colliseam-home-full.webp": [1920, 2675],
   "assets/images/colliseam-project-chat.webp": [1920, 1080],
   "assets/images/colliseam-community.webp": [1920, 2606],

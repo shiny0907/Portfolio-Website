@@ -24,13 +24,27 @@ export const PROJECTS = [
           { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with", ratio: 16 / 10 }
         ] },
       problem:   { text: [], images: [] },
-      // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the finished
-      // Figma design comes first (its sign up and setup last), then earlier versions of screens that changed, then the
+      // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the old Nexus
+      // logo (its moodboard first, then the logo frames, wordmarks and first sketch) comes first, then the finished
+      // Figma design (its sign up and setup last), then earlier versions of screens that changed, then the
       // explorations set aside (the Graveyard page), and the wireframes last, on the outskirts.
       process:   { text: [
           "I designed Colliseam in Figma first, from 2024 to 2025, back when it was called Nexus. Every frame from that file is here.",
-          "First the wireframes, and the landing pages and screens we tried and set aside. Then earlier versions of the screens that changed, and then the finished Figma design, from the landing page and sign up to the project workspace."
+          "First the wireframes, and the landing pages and screens we tried and set aside. Then earlier versions of the screens that changed, and then the finished Figma design, from the landing page and sign up to the project workspace.",
+          "The old name had its own logo. I started from a moodboard of atoms, orbits and wireframe globes, for people connecting around one center, then tried the Nexus wordmark with a globe in place of a letter, and drew the mark as a globe of orbits, first with a graduation cap and then without."
         ], images: [
+          { src: 'assets/images/colliseam-nexus-moodboard.webp', alt: "The moodboard for the old Nexus logo: atoms and orbits, a wireframe globe, a glowing sphere and other logos built on orbits" },
+          { src: 'assets/images/colliseam-nexus-logo-1.webp', alt: "The Nexus logo: a globe of orbits with blue points in a dark rounded square, above NEXUS with a blue E" },
+          { src: 'assets/images/colliseam-nexus-logo-2.webp', alt: "The Nexus globe with a blue orbit around it, above NEXUS" },
+          { src: 'assets/images/colliseam-nexus-logo-3.webp', alt: "The Nexus globe with a blue graduation cap in a dark rounded square, above NEXUS" },
+          { src: 'assets/images/colliseam-nexus-logo-4.webp', alt: "The graduation cap version with thinner orbits" },
+          { src: 'assets/images/colliseam-nexus-logo-5.webp', alt: "The graduation cap version with the points moved" },
+          { src: 'assets/images/colliseam-nexus-logo-6.webp', alt: "The graduation cap version with lighter points" },
+          { src: 'assets/images/colliseam-nexus-logo-7.webp', alt: "The first Nexus mark: a black globe of orbits with a graduation cap, above NEXUS" },
+          { src: 'assets/images/colliseam-nexus-logo-8.webp', alt: "The Nexus wordmark with the small globe and cap beside it" },
+          { src: 'assets/images/colliseam-nexus-logo-9.webp', alt: "The same wordmark, a second version" },
+          { src: 'assets/images/colliseam-nexus-wordmarks.webp', alt: "Wordmark tries: Nexus with a molecule for the N, a wireframe globe, and Nexus with a globe in place of the x or the e" },
+          { src: 'assets/images/colliseam-nexus-sketch.webp', alt: "The first sketch: a globe of orbits inside a search icon, then on its own with a graduation cap" },
           { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity" },
           { src: 'assets/images/colliseam-project-chat.webp', alt: "A project's chat: channels on the left, members by role on the right" },
           { src: 'assets/images/colliseam-community.webp', alt: "Community: posts with code and pictures, trending tags and people to follow" },
