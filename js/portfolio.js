@@ -58,9 +58,61 @@ function drawCardArt(k) {
   }
   drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
 }
+// The selected card plays its project's recording (video in projects.js, the small 960-wide copy) once the carousel
+// has settled on it, drawn into the card's canvas under the brackets. It fades in over the cover; when the carousel
+// moves on, it keeps playing while it fades back to the cover (no cut), and picks up where it left off if you come
+// back. Every video stops when a case study opens or the page changes. Never with reduced motion or data saving on.
+const CARD_VIDEO_OK = !reduceMotion && !(navigator.connection && navigator.connection.saveData);
+const FADE_IN = 0.4, FADE_OUT = 0.7, DWELL = 0.35;
+const cardVids = {};   // by project: { v, a (how much of the video shows), drawnAt }
+let dwell = 0;
+function smallVideo(src) { return src.replace(/\.webm$/, '-sm.webm'); }
+function stopCardVideos() {
+  Object.keys(cardVids).forEach(function (k) {
+    const o = cardVids[k];
+    if (!o.v.paused) o.v.pause();
+    if (o.a > 0) { o.a = 0; pfCards[k].shown = -1; }   // back to the cover
+  });
+}
+function updateCardVideos(dt, live) {
+  const k = car.cur, pr = PROJECTS[k];
+  const settled = live && CARD_VIDEO_OK && !document.hidden && pr && pr.video &&
+    Math.abs(car.pos - car.target) < 0.01 && Math.abs(car.vel) < 0.05 && Math.abs(car.target - Math.round(car.target)) < 0.001;
+  dwell = settled ? dwell + dt : 0;
+  const want = dwell >= DWELL ? k : -1;   // a moment on the card first, so flicking past doesn't load every video
+  if (want >= 0 && !cardVids[want]) {
+    const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
+    v.src = smallVideo(PROJECTS[want].video);
+    cardVids[want] = { v: v, a: 0, drawnAt: -1 };
+  }
+  Object.keys(cardVids).forEach(function (key) {
+    const o = cardVids[key], i = +key, v = o.v, on = i === want;
+    if (!on && o.a <= 0) { if (!v.paused) v.pause(); return; }
+    if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the cover stays */ }); }
+    if (v.readyState < 2) return;
+    const a0 = o.a;
+    o.a = on ? Math.min(1, o.a + dt / FADE_IN) : Math.max(0, o.a - dt / FADE_OUT);
+    const c = pfCards[i];
+    if (!c.art) return;
+    if (o.a <= 0) { v.pause(); c.shown = -1; return; }   // faded out: the cover again
+    if (v.currentTime === o.drawnAt && o.a === a0) return;   // nothing new to draw
+    o.drawnAt = v.currentTime;
+    const g = c.cv.getContext('2d'), dpr = grid.dpr;
+    if (c.cv.width !== c.art.width || c.cv.height !== c.art.height) { c.cv.width = c.art.width; c.cv.height = c.art.height; }
+    const W = c.cv.width, H = c.cv.height;
+    g.globalAlpha = 1;
+    g.drawImage(c.art, 0, 0);
+    g.globalAlpha = o.a;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(v, 0, 0, W, Math.min(H, W * v.videoHeight / v.videoWidth));
+    g.globalAlpha = 1;
+    drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
+    c.shown = 2;   // showing the video: once it's faded out, showCard puts the cover back
+  });
+}
 // Copy a card's art to its visible canvas (once per redraw of the art)
 function showCard(c) {
-  if (c.shown === 1 || !c.art) return;
+  if (c.shown === 1 || c.shown === 2 || !c.art) return;
   c.shown = 1;
   c.cv.width = c.art.width; c.cv.height = c.art.height;
   c.cv.getContext('2d').drawImage(c.art, 0, 0);
@@ -265,7 +317,7 @@ export function updatePortfolio(t, dt) {
   pad.tick(performance.now());   // a trackpad swipe with no momentum after it ends when its events stop
   const vis = page.p < -0.001;
   pfEl.style.visibility = vis ? 'visible' : 'hidden';
-  if (!vis) return;
+  if (!vis) { stopCardVideos(); return; }
   // Rides the sweep line the same way, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
   // Carousel spring (small steps, so the stiff one stays steady at any frame rate)
@@ -282,6 +334,7 @@ export function updatePortfolio(t, dt) {
     car.cur = cur;
     pfSetDetails(cur, t);
   }
+  updateCardVideos(dt, page.target === 'portfolio' && !caseActive());
   drawTrack(t);
   drawPfTitle(t);
 }

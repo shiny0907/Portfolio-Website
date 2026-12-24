@@ -1,6 +1,9 @@
 // Best work first. Covers are the top of each design at full width, as a 16:9 browser window shows it (WebP,
 // 1024x576). Keep every cover that size: the Portfolio cards and the case study show it whole, so they all match.
 // url (optional): the live site, shown as a VISIT SITE button next to VIEW CASE STUDY.
+// video (optional): a muted recording of the site in use, starting where the cover is (WebM, 1600x900, plus a
+// 960-wide copy named x-sm.webm for the Portfolio card). It plays over the cover once the card is selected and
+// at the start of the case study; the cover stays with reduced motion or data saving on.
 // caseStudy: the case study, one entry per section (the keys match CASE_SECTIONS in case.js):
 //   text:   the paragraphs, in order: ["First paragraph.", "Second paragraph."]. Empty: a COMING SOON placeholder
 //           (OVERVIEW shows the description above instead).
@@ -9,10 +12,6 @@
 //           { src: 'assets/images/mindset2learn-wireframes.webp', alt: 'Early wireframes of the home page' }.
 //           A picture keeps its own shape; add ratio (width / height, e.g. 16 / 9) to force one (it's cut down
 //           from the bottom and sides, keeping its top).
-//           Add video to play a recording over it: { src, video: 'assets/videos/x.webm', alt }. src is the still shown
-//           until it plays, and always with reduced motion or data saving on. start: the second src was taken at, so
-//           the video picks up right where the still is. OVERVIEW is a recording of the live site,
-//           so it never repeats the cover.
 //           Add or remove entries to change how many pictures a section has.
 // styleGuide (optional): the typefaces and colors, shown as a card after KEY DECISIONS' words:
 //   fonts:  { name, use, weights, sample, italic, sampleWeight, sampleWidth, fallback, google or url }. google is the family as
@@ -21,7 +20,7 @@
 //           font's width ("80%"), for a design that narrows it (its google family must include the wdth axis).
 //   colors: { name, hex }.
 export const PROJECTS = [
-  { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2026", url: "https://shiny0907.github.io/Colliseam/", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, then redesigned the whole app around it in 2026.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp',
+  { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2026", url: "https://shiny0907.github.io/Colliseam/", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, then redesigned the whole app around it in 2026.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp', video: 'assets/videos/colliseam-app.webm',
     // The 2026 design system the app runs on now, not the old Nexus colors
     styleGuide: {
       fonts: [
@@ -36,7 +35,7 @@ export const PROJECTS = [
     caseStudy: {
       // OVERVIEW and FINAL DESIGN are the app as it runs now. Every Figma frame is in PROCESS.
       overview:  { text: [], images: [
-          { src: 'assets/images/colliseam-overview.webp', video: 'assets/videos/colliseam-overview.webm', start: 7.5, alt: "A recording of the app: Home with what needs you, the StudySync workspace and its task board, then Explore", ratio: 16 / 9 }
+          { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with", ratio: 16 / 10 }
         ] },
       problem:   { text: [], images: [] },
       // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the finished
@@ -322,7 +321,7 @@ export const PROJECTS = [
       learned:   { text: [], images: [] }
     }
   },
-  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', styleGuide: {
+  { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', video: 'assets/videos/m2l-landing.webm', styleGuide: {
       fonts: [
         { name: "Geist", use: "Headings and body", weights: "400 to 700", sample: "Tutoring that builds confidence", sampleWeight: 700, google: "Geist:wght@400;700" },
         { name: "Libre Baskerville", italic: true, fallback: "Georgia, serif", use: "The accent word in headlines", sample: "confidence", google: "Libre+Baskerville:ital@1" }
@@ -340,7 +339,7 @@ export const PROJECTS = [
           "I was the only designer and developer: I designed it in Figma, coded it, hosted it on GitHub Pages, and moved the domain over through Cloudflare. I started in October 2026 and the new site went live on mindset2learn.com on November 11, 2026."
         ],
         images: [
-          { src: 'assets/images/m2l-overview.webp', video: 'assets/videos/m2l-overview.webm', start: 4.5, alt: "A recording of the home page scrolling: the hero photos changing, then the support for every stage of school, SOL prep and testimonials", ratio: 16 / 9 }
+          { src: 'assets/images/m2l-home-hero.webp', ratio: 1440 / 851, alt: "The Mindset2Learn homepage on desktop: the headline Tutoring that builds confidence, not just grades, beside a photo of a tutor working with a student" }
         ]
       },
       problem: {
@@ -418,7 +417,7 @@ export const PROJECTS = [
       }
     }
   },
-  { title: "LUMNOS", role: "Lead Designer", year: "2024–2026", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A creative studio site built around light: a 3D studio room you look into, a gold glow that follows the cursor, and a star that turns as you scroll past the services.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp',
+  { title: "LUMNOS", role: "Lead Designer", year: "2024–2026", url: "https://epiclegionstudio.github.io/Lumnos/", desc: "A creative studio site built around light: a 3D studio room you look into, a gold glow that follows the cursor, and a star that turns as you scroll past the services.", tags: ["Figma", "Studio", "Typography"], cover: 'assets/images/project-lumnos.webp', video: 'assets/videos/lm-landing.webm',
     styleGuide: {
       fonts: [
         { name: "Montserrat", use: "Wordmarks and headings", weights: "500 to 800", sample: "LUMNOS", sampleWeight: 800, google: "Montserrat:wght@500;600;800" },
@@ -435,7 +434,7 @@ export const PROJECTS = [
           "Lumnos is the website for a creative studio, built around the idea of light: the studio's work, services, and team, all in one place.",
           "I started it with friends in 2024 as a project for fun, as Lead Designer. A friend handled development; the design, from the first concepts to the final site, was all mine. After a two-year break, I came back in 2026 and redesigned the whole site."
         ], images: [
-          { src: 'assets/images/lm-overview.webp', video: 'assets/videos/lm-overview.webm', start: 9, alt: "A recording of the home page: the gold glow following the cursor through the 3D studio, then the star turning beside the services", ratio: 16 / 9 }
+          { src: 'assets/images/lm-final-home-hero.webp', alt: "The redesigned home page: a 3D studio room at night in a rounded frame, with LUMNOS in huge off-white capitals and Dream Big. We'll Design it. below" }
         ] },
       problem:   { text: [
           "In 2024, none of us knew how to make 3D. I bought a pack of 3D shapes online, licensed for commercial use. It came with Blender and Figma files, but the shapes were red, not the color I wanted, and without 3D skills we couldn't change them.",
@@ -528,7 +527,7 @@ export const PROJECTS = [
         ], images: [] }
     }
   },
-  { title: "LOREN PIERCE", role: "Designer", year: "2024–2026", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp',
+  { title: "LOREN PIERCE", role: "Designer", year: "2024–2026", url: "https://shiny0907.github.io/Photography-Website/", desc: "A portfolio for a travel and street photographer. Oversized editorial type, a strict black and white grid, and plenty of room for the photos to breathe.", tags: ["Figma", "Editorial", "Photography"], cover: 'assets/images/project-loren-pierce.webp', video: 'assets/videos/lp-landing.webm',
     styleGuide: {
       fonts: [
         { name: "Bricolage Grotesque", use: "The name and headings", weights: "600 and 800", sample: "LOREN PIERCE*", sampleWeight: 800, sampleWidth: "80%", google: "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800" },
@@ -543,7 +542,7 @@ export const PROJECTS = [
           "Loren Pierce is a portfolio for my best friend Loren, a new travel and street photographer. It shows his photos from Prague, Berlin, New York, Japan and the Philippines across three pages: Home, Work and Services.",
           "It started from a photography design I made two years earlier. When Loren came back from his trips with a camera full of photos, it was the perfect fit."
         ], images: [
-          { src: 'assets/images/lp-overview.webp', video: 'assets/videos/lp-overview.webm', start: 9, alt: "A recording of the home page scrolling: the hero photo changing, what Loren shoots, how he works and the five places so far", ratio: 16 / 9 }
+          { src: 'assets/images/lp-final-home-hero.webp', alt: "The home page: LOREN PIERCE* in huge black condensed type across the top, a photo of Prague Castle above the river, and a short intro about the photographer" }
         ] },
       // PROBLEM: the original Figma design from two years earlier, whole and then section by section
       problem:   { text: [
@@ -610,7 +609,7 @@ export const PROJECTS = [
         ], images: [] }
     }
   },
-  { title: "FELINE", role: "Designer", year: "2023–2026", url: "https://epiclegionstudio.github.io/Feline/", desc: "A tiny pixel-art planet of cats. Spin the world to find 46 cats where their breeds come from, then click one to meet it: its story, its real coat colors and a fun fact.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp',
+  { title: "FELINE", role: "Designer", year: "2023–2026", url: "https://epiclegionstudio.github.io/Feline/", desc: "A tiny pixel-art planet of cats. Spin the world to find 46 cats where their breeds come from, then click one to meet it: its story, its real coat colors and a fun fact.", tags: ["Personal", "Pixel Art", "3D"], cover: 'assets/images/project-feline.webp', video: 'assets/videos/fe-planet.webm',
     styleGuide: {
       fonts: [
         { name: "Press Start 2P", use: "Titles and headings", sample: "FELINE", fallback: "monospace", google: "Press+Start+2P" },
@@ -627,7 +626,7 @@ export const PROJECTS = [
           "Feline is a website for learning about cat breeds, because I really love cats. It's a tiny 3D planet where 46 cats stand where their breeds come from, each with a card about its story, its coat colors and a fun fact.",
           "It's also the project I've redesigned the most: from my very first website in 2023, to a Figma redesign in 2024, to the planet in 2026."
         ], images: [
-          { src: 'assets/images/fe-overview.webp', video: 'assets/videos/fe-overview.webm', start: 7.5, alt: "A recording of the planet: spinning it, zooming in, then flying down to the Bengal and opening its card", ratio: 16 / 9 }
+          { src: 'assets/images/fe-final-planet.webp', alt: "The planet: a pixel-art Earth in space with cat name tags like Maine Coon, Manx and Norwegian Forest Cat, the sun glowing behind, and the Library of 46 cats on the left" }
         ] },
       problem:   { text: [
           "The 2023 version was the first website I ever designed, and I coded it myself. I didn't know how to design yet. I was testing the waters, and figuring out how to make a website is how I got into design.",
@@ -692,7 +691,7 @@ export const PROJECTS = [
         ], images: [] }
     }
   },
-  { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp',
+  { title: "MARK’S MODPACKS", role: "Lead Designer and Manager", year: "2023–2026", url: "https://epiclegionstudio.github.io/MarkModpacks/", desc: "A redesigned site for a Minecraft modpack creator, built with a small team. Bold condensed type, a stacked picker for the featured packs, blocky pixel transitions between sections, and a gallery of in-game builds.", tags: ["Figma", "Gaming", "Team"], cover: 'assets/images/project-epic-legion.webp', video: 'assets/videos/el-landing.webm',
     styleGuide: {
       fonts: [
         { name: "Helina", use: "Display: titles and headings", sample: "WHERE EVERY BLOCK TELLS A STORY.", url: "https://epiclegionstudio.github.io/MarkModpacks/fonts/Helina.ttf" },
@@ -709,7 +708,7 @@ export const PROJECTS = [
           "I first designed it in 2023 as Lead Designer and Manager for a team of five friends. It was my first ever website. In 2026 I came back to it and redesigned it from the ground up.",
           "Mark's packs were already popular, with players downloading them on CurseForge and Modrinth. The site gave his work a home of its own."
         ], images: [
-          { src: 'assets/images/el-overview.webp', video: 'assets/videos/el-overview.webm', start: 7.5, alt: "A recording of the site: the hero block breaking apart, the modpack picker switching between packs, then the starry ending", ratio: 16 / 9 }
+          { src: 'assets/images/el-new-hero.webp', alt: "The redesigned home page: MARK'S MODPACKS in large type over a foggy night forest with a glowing green block" }
         ] },
       problem:   { text: [
           "When I came back to my first design, nothing was broken, but the interface looked dated and no longer matched how I design now.",
@@ -758,7 +757,7 @@ export const PROJECTS = [
         ], images: [] }
     }
   },
-  { title: "MINDSET2LEARN STAFF", role: "Internal web app", year: "2026", desc: "The staff site behind Mindset2Learn Tutoring. Applications, family inquiries, interviews, clients and tutors in one place, with a weekly availability grid, a tutor map, and pages where applicants apply and book their own interviews.", tags: ["Web App", "Dashboard", "Scheduling"], cover: 'assets/images/project-m2l-staff.webp',
+  { title: "MINDSET2LEARN STAFF", role: "Internal web app", year: "2026", desc: "The staff site behind Mindset2Learn Tutoring. Applications, family inquiries, interviews, clients and tutors in one place, with a weekly availability grid, a tutor map, and pages where applicants apply and book their own interviews.", tags: ["Web App", "Dashboard", "Scheduling"], cover: 'assets/images/project-m2l-staff.webp', video: 'assets/videos/m2l-staff-walk.webm',
     styleGuide: {
       fonts: [
         { name: "Geist", use: "Headings, tables and body text", weights: "400 to 700", sample: "Good evening, Shining", sampleWeight: 700, google: "Geist:wght@400;500;600;700" },
@@ -773,7 +772,7 @@ export const PROJECTS = [
     caseStudy: {
       // Every person and detail in these pictures is made up, except Shining's own name; the office address and email are the public ones from mindset2learn.com
       overview:  { text: [], images: [
-          { src: 'assets/images/m2l-staff-overview.webp', video: 'assets/videos/m2l-staff-overview.webm', start: 6, alt: "A recording of the staff site: the dashboard, Applications with one opened, Tutors, then the tutor map", ratio: 16 / 9 }
+          { src: 'assets/images/m2l-staff-dashboard.webp', alt: "The dashboard: Good evening, Shining, counts of new applications, clients and tutors, a graph of tutors and clients over time, the latest notifications, and everyone's times this week" }
         ] },
       // FINAL DESIGN: the staff pages in the menu's order, the tutor's own portal, the applicant's pages, then the phone layout
       design:    { text: [

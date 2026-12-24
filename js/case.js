@@ -123,7 +123,7 @@ function sectionOf(p, key) {
   return {
     text: text,
     images: images.map(function (im) {
-      const o = typeof im === 'string' ? { src: im, alt: '', ratio: 0 } : { src: im.src || '', alt: im.alt || '', ratio: +im.ratio || 0, video: im.video || '', start: +im.start || 0 };
+      const o = typeof im === 'string' ? { src: im, alt: '', ratio: 0 } : { src: im.src || '', alt: im.alt || '', ratio: +im.ratio || 0, video: im.video || '' };
       const sz = IMAGE_SIZES[o.src];   // its own shape (tools/update-seo.mjs measures them)
       o.nat = sz ? sz[0] / sz[1] : 0;
       o.nw = sz ? sz[0] : 0;
@@ -138,19 +138,14 @@ const STRIP_MAX = 3, STRIP_SHOWN = 2;
 const CLOUD = [[7, 9, 34], [46, 5, 26], [76, 16, 18], [22, 49, 24], [52, 38, 30]];
 const CLOUD_SPREAD = [['-6%', '-6%'], ['0', '-10%'], ['10%', '-4%'], ['-8%', '8%'], ['8%', '6%']];
 function realImages(sec) { return sec.images.filter(function (im) { return im.src; }); }
-// A picture with a video (OVERVIEW's recording of the site) shows its still first; the video loads only once it's
+// A picture with a video (the cover, with the project's recording of its site) shows its still first; the video loads only once it's
 // near the screen, plays while it's on screen and the case study is open, and fades in over the still once it plays.
 // With reduced motion or data saving on, the still stays.
 const VIDEO_OK = !reduceMotion && !(navigator.connection && navigator.connection.saveData) && 'IntersectionObserver' in window;
 let vids = [], vidIO = null, vidsOn = false;
 function playVid(o) {
   if (o.seen && vidsOn) {
-    if (!o.v.getAttribute('src')) {
-      // From the moment the still was taken, so the still turns into the video without a jump
-      const at = +o.v.dataset.start || 0;
-      if (at) o.v.addEventListener('loadedmetadata', function () { o.v.currentTime = at; }, { once: true });
-      o.v.src = o.v.dataset.src;
-    }
+    if (!o.v.getAttribute('src')) o.v.src = o.v.dataset.src;
     const pr = o.v.play();
     if (pr && pr.catch) pr.catch(function () { /* autoplay refused: the still stays */ });
   } else if (!o.v.paused) o.v.pause();
@@ -165,10 +160,7 @@ function hookVideos() {
     });
   }, { rootMargin: '0px 25% 0px 25%' });
   track.querySelectorAll('video.cs-vid').forEach(function (v) {
-    let ready = !(+v.dataset.start);
-    const show = function () { if (ready && !v.paused) v.classList.add('on'); };
-    v.addEventListener('seeked', function () { ready = true; show(); }, { once: true });
-    v.addEventListener('playing', show);
+    v.addEventListener('playing', function () { v.classList.add('on'); });
     vids.push({ v: v, seen: false });
     vidIO.observe(v);
   });
@@ -245,7 +237,8 @@ function lapHTML(k, copy) {
     '<dl class="case-meta">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>' +
     '</div>';
   html += '<figure class="cs-item cs-img" data-kind="cover" data-ratio="' + 16 / 9 + '">' +
-    '<img src="' + esc(p.cover) + '" alt="' + (copy ? '' : esc(p.title) + ' design, top of the page') + '" draggable="false"></figure>';
+    '<img src="' + esc(p.cover) + '" alt="' + (copy ? '' : esc(p.title) + ' design, top of the page') + '" draggable="false">' +
+    (p.video && VIDEO_OK ? '<video class="cs-vid" data-src="' + esc(p.video) + '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') + '</figure>';
   CASE_SECTIONS.forEach(function (s, si) {
     const sec = sectionOf(p, s[0]);
     html += '<section class="cs-item cs-text" data-kind="text" data-sec="' + si + '">' +
@@ -264,7 +257,7 @@ function lapHTML(k, copy) {
       html += '<figure class="cs-item cs-img" data-kind="img" data-ratio="' + r + '"' + (im.ratio || im.nat ? ' data-fixed' : '') + '>' +
         (im.src
           ? '<img src="' + esc(stripThumb(im.src)) + '" alt="' + (copy ? '' : esc(im.alt)) + '" draggable="false" loading="lazy" decoding="async">' +
-            (im.video && VIDEO_OK ? '<video class="cs-vid" data-src="' + esc(im.video) + '"' + (im.start ? ' data-start="' + im.start + '"' : '') + ' muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') +
+            (im.video && VIDEO_OK ? '<video class="cs-vid" data-src="' + esc(im.video) + '"' + ' muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') +
             '<button class="cs-open" type="button" data-pg="' + si + ',' + at + '" data-cursor="VIEW"' +
               (copy ? ' tabindex="-1"' : ' aria-label="' + esc('See larger' + (im.alt ? ': ' + im.alt : '')) + '"') + '></button>'
           : '<span class="cs-ph">IMAGE ' + two(n) + (im.alt ? '<em>' + esc(im.alt) + '</em>' : '') + '</span>') +
