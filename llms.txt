@@ -32,7 +32,7 @@ LinkedIn: https://www.linkedin.com/in/shiningyu
 
 Every project below is Shining's own design, in the order the portfolio shows them.
 
-- Colliseam (Lead Designer and Project Manager, 2024 to 2026): community platform for junior developers and designers, team of 7, full design system in Figma, whole app redesigned in 2026
+- Colliseam (Lead Designer and Project Manager, 2024 to 2026): community platform for junior developers and designers, team of 7, full design system in Figma, whole app redesigned in 2026, live demo at https://shiny0907.github.io/Colliseam/
 - Mindset2Learn (client website, 2026): logo and website redesign for an in-home K-12 tutoring company, live at https://mindset2learn.com
 - Lumnos (Lead Designer, 2024 to 2026): design studio site in black and gold, live at https://epiclegionstudio.github.io/Lumnos/
 - Loren Pierce (Designer, 2024 to 2026): portfolio site for a travel and street photographer, live at https://shiny0907.github.io/Photography-Website/

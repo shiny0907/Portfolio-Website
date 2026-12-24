@@ -17,7 +17,7 @@
 //           font's width ("80%"), for a design that narrows it (its google family must include the wdth axis).
 //   colors: { name, hex }.
 export const PROJECTS = [
-  { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2026", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, then redesigned the whole app around it in 2026.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp',
+  { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2026", url: "https://shiny0907.github.io/Colliseam/", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, then redesigned the whole app around it in 2026.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp',
     caseStudy: {
       // OVERVIEW and FINAL DESIGN are the app as it runs now. Every Figma frame is in PROCESS.
       overview:  { text: [], images: [
