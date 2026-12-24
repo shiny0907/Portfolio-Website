@@ -8,7 +8,7 @@
 // OVERVIEW falls back to the project's description. A picture opens the playground (playground.js): the section's
 // pictures scattered over a space to move round in. A section with more than STRIP_MAX pictures shows two on the
 // strip, then an EXPLORE ALL card standing for the rest.
-import { reduceMotion, nowSec, clamp, smoothstep } from './core.js';
+import { reduceMotion, nowSec, clamp, smoothstep, media, watchFrame } from './core.js';
 import { makeReveal, drawText, textWidth, fitTextCanvas, LABEL_COLOR, ACCENT } from './type.js';
 import { state, dive } from './state.js';
 import { page } from './pages.js';
@@ -140,11 +140,12 @@ const CLOUD_SPREAD = [['-6%', '-6%'], ['0', '-10%'], ['10%', '-4%'], ['-8%', '8%
 function realImages(sec) { return sec.images.filter(function (im) { return im.src; }); }
 // A picture with a video (the cover, with the project's recording of its site) shows its still first; the video loads only once it's
 // near the screen, plays while it's on screen and the case study is open, and fades in over the still once it plays.
-// With reduced motion or data saving on, the still stays.
-const VIDEO_OK = !reduceMotion && !(navigator.connection && navigator.connection.saveData) && 'IntersectionObserver' in window;
-let vids = [], vidIO = null, vidsOn = false;
+// Where the device can't afford videos (media in core.js), the still stays; if it turns out too slow while one
+// plays, the video stops on its frame.
+const VIDEO_OK = media.videos && 'IntersectionObserver' in window;
+let vids = [], vidIO = null, vidsOn = false, vidT = 0;
 function playVid(o) {
-  if (o.seen && vidsOn) {
+  if (o.seen && vidsOn && media.videos) {
     if (!o.v.getAttribute('src')) o.v.src = o.v.dataset.src;
     const pr = o.v.play();
     if (pr && pr.catch) pr.catch(function () { /* autoplay refused: the still stays */ });
@@ -283,7 +284,7 @@ function lapHTML(k, copy) {
 // ---- The strip ----
 let built = -1;
 const lay = { L: 0, vw: 0, laps: [], secX: [], titlePx: 0, band: '' };
-const strip = { pos: 0, target: 0, last: 0, drag: null, cur: -2 };
+const strip = { pos: 0, target: 0, last: 0, drag: null, cur: -2, intro: false };
 let heads = [];   // every pixel-type canvas on the strip (titles and section headings, in every lap)
 
 function renderLaps(n) {
@@ -320,6 +321,7 @@ function build(k) {
   if (p.url) visitEl.href = p.url;
   nextEl.setAttribute('aria-label', 'Next project: ' + PROJECTS[(k + 1) % PROJECTS.length].title);
   strip.pos = strip.target = strip.last = 0;
+  strip.intro = false;
   strip.cur = -2;
   loadFonts(p);
   renderLaps(2);
@@ -556,7 +558,10 @@ function updateStrip(t) {
   if (built < 0 || !lay.L) return;
   if (!strip.drag) strip.pos += (strip.target - strip.pos) * (reduceMotion ? 1 : 0.12);
   if (Math.abs(strip.target - strip.pos) < 0.05) strip.pos = strip.target;
-  const L = lay.L, vw = lay.vw, shift = ((strip.pos % L) + L) % L;
+  // Gliding in from the right at the start (pos below 0), the first lap is shown with room to its left, instead of
+  // wrapping round to the copy's end: so the copy's cover video never loads and the title types in only once
+  if (strip.intro && (strip.pos >= 0 || strip.target < 0)) strip.intro = false;
+  const L = lay.L, vw = lay.vw, shift = strip.intro ? strip.pos : ((strip.pos % L) + L) % L;
   track.style.transform = 'translate3d(' + (-shift).toFixed(2) + 'px, 0, 0)';
   // Scrolling turns the shape round you a little, as if you were moving through it
   if (!reduceMotion) dive.turn += (strip.pos - strip.last) * TURN;
@@ -630,6 +635,7 @@ export function updateCase(t) {
     if ((rm || e >= IN.show) && !dive.open) {
       dive.open = true;
       strip.pos = strip.last = rm ? 0 : -lay.vw * 0.2;   // glides in from the right
+      strip.intro = !rm;
       strip.target = 0;
       heads.forEach(function (h) { h.scr = null; h.drawn = false; });
       const back = bar.querySelector('.case-back');
@@ -659,6 +665,9 @@ export function updateCase(t) {
   // Apply: the case page and the portfolio behind it (the blob reads dive itself)
   caseEl.style.visibility = dive.open ? 'visible' : 'hidden';
   if (dive.open !== vidsOn) { vidsOn = dive.open; vids.forEach(playVid); }
+  // Too slow for videos: a playing one stops on its frame, and the rest stay stills
+  if (vidsOn && media.videos) { watchFrame(t - vidT); if (!media.videos) vids.forEach(playVid); }
+  vidT = t;
   caseEl.style.opacity = show.toFixed(3);
   caseEl.setAttribute('aria-hidden', dive.open ? 'false' : 'true');
   pfEl.style.opacity = (1 - dive.fade).toFixed(3);

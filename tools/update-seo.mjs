@@ -85,8 +85,11 @@ PROJECTS.forEach(function (p) {
 // is fetched again at once, instead of an old copy kept by the browser or GitHub's cache
 const versions = {};
 PROJECTS.forEach(function (p) {
+  // with their small copies (-sm), where there are any: the Portfolio cards use them on smaller screens
   [p.cover, p.video].forEach(function (src) {
     if (!src) return;
+    const sm = src.replace(/(\.\w+)$/, '-sm$1');
+    if (fs.existsSync(path.join(root, sm))) versions[sm] = crypto.createHash('sha1').update(fs.readFileSync(path.join(root, sm))).digest('hex').slice(0, 8);
     const full = path.join(root, src);
     if (!fs.existsSync(full)) throw new Error('Missing file: ' + src);
     versions[src] = crypto.createHash('sha1').update(fs.readFileSync(full)).digest('hex').slice(0, 8);

@@ -1,4 +1,4 @@
-import { stage, reduceMotion, clamp, lerp, camBase } from './core.js';
+import { stage, reduceMotion, clamp, lerp, camBase, media, watchFrame } from './core.js';
 import { makeReveal, drawText, textWidth, fitTextCanvas, LABEL_COLOR, ACCENT } from './type.js';
 import { state } from './state.js';
 import { page } from './pages.js';
@@ -6,7 +6,7 @@ import { grid, drawBrackets } from './grid/grid.js';
 import { labelGeo, LABEL_Z } from './grid/labels.js';
 import { PARK_X } from './layout.js';
 import { PROJECTS } from './projects.js';
-import { fresh } from './image-sizes.js';
+import { fresh, ASSET_VERSIONS } from './image-sizes.js';
 import { openCase, caseActive } from './case.js';
 import { trackpadSwipes, restingIndex } from './trackpad.js';
 
@@ -29,18 +29,39 @@ const pfCards = PROJECTS.map(function (pr, k) {
   pfCarousel.appendChild(el);
   return { el: el, cv: cv };
 });
-// Card art: the project's cover image cropped to fill the card, with thin orange corner brackets
-PROJECTS.forEach(function (pr, k) {
-  pr.img = new Image();
-  pr.img.onload = function () {
-    // Every cover is 16:9, the cards' own shape, so each one fills its card whole
-    if (Math.abs(pr.img.naturalWidth / pr.img.naturalHeight - 16 / 9) > 0.01) {
-      console.warn(pr.cover + ' is ' + pr.img.naturalWidth + 'x' + pr.img.naturalHeight + '; covers should be 16:9 (1600x900)');
-    }
-    if (car.w0) drawCardArt(k);
-  };
-  pr.img.src = fresh(pr.cover);
-});
+// Card art: the project's cover image cropped to fill the card, with thin orange corner brackets.
+// Where a card is 1000 pixels wide or less (phones, and most screens that aren't high density), the cards use the
+// small copies (-sm, 960x540) of each cover and video: the small cover is the small video's own first frame, so they
+// still match. The covers load once the page has settled (or as Portfolio first shows, if the visit starts there), so the
+// first page isn't waiting on them; with data saving on, only when Portfolio opens.
+let small = null;
+function cardFile(src) {
+  if (small === null) small = car.w0 * grid.dpr <= 1000;
+  const s = src.replace(/(\.\w+)$/, '-sm$1');
+  return small && ASSET_VERSIONS[s] ? s : src;
+}
+let coversAsked = false;
+function loadCovers() {
+  if (coversAsked) return;
+  coversAsked = true;
+  PROJECTS.forEach(function (pr, k) {
+    pr.img = new Image();
+    pr.img.decoding = 'async';
+    pr.img.onload = function () {
+      // Every cover is 16:9, the cards' own shape, so each one fills its card whole
+      if (Math.abs(pr.img.naturalWidth / pr.img.naturalHeight - 16 / 9) > 0.01) {
+        console.warn(pr.cover + ' is ' + pr.img.naturalWidth + 'x' + pr.img.naturalHeight + '; covers should be 16:9 (1600x900 or 960x540)');
+      }
+      if (car.w0) drawCardArt(k);
+    };
+    pr.img.src = fresh(cardFile(pr.cover));
+  });
+}
+if (!/^#(portfolio|case\/)/.test(location.hash) && !(navigator.connection && navigator.connection.saveData)) {
+  // (this module itself loads after the page has, so the page is usually loaded already)
+  const soon = function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1500); })(loadCovers, { timeout: 4000 }); };
+  if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
+}
 function drawCardArt(k) {
   const c = pfCards[k], dpr = grid.dpr, pr = PROJECTS[k];
   const W = Math.round(car.w0 * dpr), H = Math.round(car.h0 * dpr);
@@ -62,32 +83,52 @@ function drawCardArt(k) {
 // The selected card plays its project's recording (video in projects.js) once the carousel has settled on it, drawn
 // into the card's canvas under the brackets. Its first frame is the cover, so it starts without a seam. There are no
 // fades: when the carousel moves on, the video stops where it is and the card keeps that frame, and coming back picks
-// up from there. Every video pauses when a case study opens or the page changes. Never with reduced motion or data
-// saving on.
-const CARD_VIDEO_OK = !reduceMotion && !(navigator.connection && navigator.connection.saveData);
-const DWELL = 0.15;
-const cardVids = {};   // by project: { v, drawnAt (the video time last drawn on the card) }
-let dwell = 0;
+// up from there. Every video pauses when a case study opens or the page changes. Only where the device can afford
+// videos (media in core.js); if the frame rate drops while one plays, it stops on its frame and the rest stay stills.
+// At most KEEP videos stay open (each holds memory); an older one is closed and reopened where it stopped.
+const DWELL = 0.15, KEEP = 2;
+const cardVids = {};   // by project: { v, drawnAt (the video time last drawn on the card), used, hold (seeking back) }
+const resumeAt = {};   // where a closed video stopped, by project
+let dwell = 0, frameAt = 0;
 function stopCardVideos() {
   Object.keys(cardVids).forEach(function (k) { if (!cardVids[k].v.paused) cardVids[k].v.pause(); });
 }
+function closeCardVideo(k) {
+  const o = cardVids[k];
+  resumeAt[k] = o.v.currentTime || 0;
+  o.v.pause();
+  o.v.removeAttribute('src');
+  o.v.load();   // lets the browser free the video's memory
+  delete cardVids[k];
+}
 function updateCardVideos(dt, live) {
   const k = car.cur, pr = PROJECTS[k];
-  const settled = live && CARD_VIDEO_OK && !document.hidden && pr && pr.video &&
+  const settled = live && media.videos && !document.hidden && pr && pr.video &&
     Math.abs(car.pos - car.target) < 0.01 && Math.abs(car.vel) < 0.05 && Math.abs(car.target - Math.round(car.target)) < 0.001;
   dwell = settled ? dwell + dt : 0;
   const want = dwell >= DWELL ? k : -1;   // a moment on the card first, so flicking past doesn't load every video
   if (want >= 0 && !cardVids[want]) {
     const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
-    v.src = fresh(PROJECTS[want].video);
-    cardVids[want] = { v: v, drawnAt: -1 };
+    const o = cardVids[want] = { v: v, drawnAt: -1, used: 0, hold: resumeAt[want] > 0 };
+    if (o.hold) {   // reopened: back to where it stopped before anything is drawn
+      const at = resumeAt[want];
+      v.addEventListener('loadedmetadata', function () { v.currentTime = at; }, { once: true });
+      v.addEventListener('seeked', function () { o.hold = false; }, { once: true });
+    }
+    v.src = fresh(cardFile(PROJECTS[want].video));
+    const open = Object.keys(cardVids);
+    if (open.length > KEEP) {
+      open.sort(function (a, b) { return cardVids[a].used - cardVids[b].used; });
+      open.slice(0, open.length - KEEP).forEach(function (key) { if (+key !== want) closeCardVideo(key); });
+    }
   }
   Object.keys(cardVids).forEach(function (key) {
     const o = cardVids[key], i = +key, v = o.v, c = pfCards[i];
     if (i === want) {
+      o.used = performance.now();
       if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the cover stays */ }); }
     } else if (!v.paused) v.pause();
-    if (v.readyState < 2 || !c.art) return;
+    if (v.readyState < 2 || o.hold || !c.art) return;
     if (c.shown === 2 && v.currentTime === o.drawnAt) return;   // nothing new to draw (a paused card keeps its frame)
     o.drawnAt = v.currentTime;
     const g = c.cv.getContext('2d'), dpr = grid.dpr;
@@ -99,6 +140,11 @@ function updateCardVideos(dt, live) {
     drawBrackets(g, 0, 0, W, H, Math.round(16 * dpr), Math.max(1, Math.round(1.5 * dpr)), ACCENT);
     c.shown = 2;   // showing the video's frame (drawCardArt resets this when the card is redrawn; the frame is then drawn again)
   });
+  // Too slow for videos: stop on the frame showing, and keep stills from now on
+  // (the frame's real length: the dt the page moves by is capped at 1/30 s, which would hide slow frames)
+  const now = performance.now(), real = (now - frameAt) / 1000;
+  frameAt = now;
+  if (live && media.videos) { watchFrame(real); if (!media.videos) stopCardVideos(); }
 }
 // Copy a card's art to its visible canvas (once per redraw of the art)
 function showCard(c) {
@@ -308,6 +354,7 @@ export function updatePortfolio(t, dt) {
   const vis = page.p < -0.001;
   pfEl.style.visibility = vis ? 'visible' : 'hidden';
   if (!vis) { stopCardVideos(); return; }
+  loadCovers();
   // Rides the sweep line the same way, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
   // Carousel spring (small steps, so the stiff one stays steady at any frame rate)
