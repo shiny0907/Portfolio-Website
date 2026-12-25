@@ -447,15 +447,7 @@ export const IMAGE_SIZES = {
   "assets/images/m2l-staff-phone-applications.webp": [585, 1266],
   "assets/images/m2l-staff-phone-tutor-portal.webp": [585, 1266],
   "assets/images/m2l-staff-phone-booking.webp": [585, 1266],
-  "assets/images/m2l-staff-phone-apply.webp": [585, 1266],
-  "assets/images/ac-v1-home.webp": [1280, 6091],
-  "assets/images/ac-v1-hero.webp": [1280, 733],
-  "assets/images/ac-v1-listings.webp": [1280, 964],
-  "assets/images/ac-v1-how-it-works.webp": [1280, 391],
-  "assets/images/ac-v1-about.webp": [1280, 819],
-  "assets/images/ac-v1-faq.webp": [1280, 844],
-  "assets/images/ac-v1-discover.webp": [1280, 1244],
-  "assets/images/ac-v1-contact.webp": [1280, 1096]
+  "assets/images/m2l-staff-phone-apply.webp": [585, 1266]
 };
 // Each cover's and video's fingerprint: fresh(src) is its address with it, so a changed file loads at once
 export const ASSET_VERSIONS = {
@@ -486,16 +478,6 @@ export const ASSET_VERSIONS = {
   "assets/images/project-m2l-staff-sm.webp": "63de4b66",
   "assets/images/project-m2l-staff.webp": "726995a9",
   "assets/videos/m2l-staff-walk-sm.webm": "cc72a930",
-  "assets/videos/m2l-staff-walk.webm": "b8b8cf5c",
-  "assets/images/project-mapalo-sm.webp": "d4ef637c",
-  "assets/images/project-mapalo.webp": "3c80ea18",
-  "assets/images/project-genretrade-sm.webp": "73f1c146",
-  "assets/images/project-genretrade.webp": "9729eaf4",
-  "assets/images/project-indesign-sm.webp": "ed91b240",
-  "assets/images/project-indesign.webp": "9edf0f44",
-  "assets/images/project-acura-sm.webp": "d309f9e0",
-  "assets/images/project-acura.webp": "8b5cbf25",
-  "assets/images/project-joshua-edwards-sm.webp": "031673d0",
-  "assets/images/project-joshua-edwards.webp": "f63b69fa"
+  "assets/videos/m2l-staff-walk.webm": "b8b8cf5c"
 };
 export function fresh(src) { return ASSET_VERSIONS[src] ? src + '?v=' + ASSET_VERSIONS[src] : src; }
