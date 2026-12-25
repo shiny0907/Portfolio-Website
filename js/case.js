@@ -365,7 +365,7 @@ function layout() {
   const sideRight = [0, 0];
   items.forEach(function (el) {
     const kind = el.dataset.kind;
-    let x, y, w, h;
+    let x, y, w, h, colW = 0;
     if (kind === 'style') {
       // The typefaces and colors card: centred in the strip, widened (its swatches wrap into more columns) when
       // it's too tall, and made compact (smaller samples and swatches) when that isn't enough
@@ -391,7 +391,10 @@ function layout() {
       if (kind === 'title') {
         const cw = parseFloat(heads.length ? heads[0].cv.style.width : '0') || 0;
         w = Math.ceil(Math.max(cw, Math.min(textW0, vw * 0.8)));
-      } else w = textW0;
+      } else {
+        w = textW0;
+        el.style.height = el.style.columnWidth = '';
+      }
       el.style.width = w + 'px';
       h = el.offsetHeight;
       // Long text: widen the column rather than run off the strip
@@ -399,6 +402,14 @@ function layout() {
         w = Math.round(Math.min(maxW, w * 1.35));
         el.style.width = w + 'px';
         h = el.offsetHeight;
+      }
+      // Still too tall (a phone): carry on in more columns of the same width, one swipe along
+      if (kind === 'text' && h > H) {
+        colW = w;
+        el.style.columnWidth = w + 'px';
+        el.style.height = H + 'px';
+        w = el.scrollWidth;
+        h = H;
       }
       x = prev ? right + Math.round(gap * 1.6) : startX;
       y = Math.max(0, Math.round((H - h) / 2));
@@ -436,7 +447,7 @@ function layout() {
         return;
       }
     }
-    out.push({ el: el, kind: kind, x: x, y: y, w: w, h: h });
+    out.push({ el: el, kind: kind, x: x, y: y, w: w, h: h, colW: colW });
     prev = out[out.length - 1];
     right = Math.max(right, x + w);
   });
@@ -453,7 +464,8 @@ function layout() {
       const s = kids[i].style;
       s.left = o.x + 'px'; s.top = o.y + 'px'; s.width = o.w + 'px';
       if (o.kind === 'style') kids[i].classList.toggle('compact', !!lay.styleCompact);
-      else if (o.kind !== 'title' && o.kind !== 'text') s.height = o.h + 'px';
+      else if (o.kind === 'text') { s.columnWidth = o.colW ? o.colW + 'px' : ''; s.height = o.colW ? o.h + 'px' : ''; }
+      else if (o.kind !== 'title') s.height = o.h + 'px';
     });
   });
   // Keep the same spot in the lap if its length changed

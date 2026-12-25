@@ -37,18 +37,24 @@ const ALL = [
     },
     caseStudy: {
       // OVERVIEW and FINAL DESIGN are the app as it runs now. Every Figma frame is in PROCESS.
-      overview:  { text: [], images: [
+      overview:  { text: [
+          "Colliseam is where junior developers and designers find each other and make projects together. When we started, it was called Nexus.",
+          "I started it with a friend, a developer I met online, and recruited almost everyone else through Discord until we were a team of 7. I led the team and designed the whole app. We worked on it every day for a year and a half, for free and for fun."
+        ], images: [
           { src: 'assets/images/colliseam-live-home.webp', alt: "Home: what needs you, your projects with your next task, the calendar and people to build with", ratio: 16 / 10 }
         ] },
-      problem:   { text: [], images: [] },
+      problem:   { text: [
+          "I wanted to make a real project, but I'm a designer. I needed a developer to make it with, and I had no idea where to find one.",
+          "Developers were stuck on the other side of the same problem, because they need designers too. I couldn't find a place where the two could meet, so we decided to make one."
+        ], images: [] },
       // PROCESS: every frame in the Figma file. The playground scatters pictures outward from the first, so the finished
       // Figma design comes first (its sign up and setup last), then the old Nexus logo (its moodboard first, then the
       // logo frames, wordmarks and first sketch), then earlier versions of screens that changed, then the
       // explorations set aside (the Graveyard page), and the wireframes last, on the outskirts.
       process:   { text: [
-          "I designed Colliseam in Figma first, from 2024 to 2025, back when it was called Nexus. Every frame from that file is here.",
-          "First the wireframes, and the landing pages and screens we tried and set aside. Then earlier versions of the screens that changed, and then the finished Figma design, from the landing page and sign up to the project workspace.",
-          "The old name had its own logo. I started from a moodboard of atoms, orbits and wireframe globes, for people connecting around one center, then tried the Nexus wordmark with a globe in place of a letter, and drew the mark as a globe of orbits, first with a graduation cap and then without."
+          "I gave everyone on the team a role and tasks, and we met on a call every week to go over the work. We all had different ideas, so we talked them through together, and along the way we reworked the whole project from Nexus into Colliseam. We also had testers try it out.",
+          "I designed it all in Figma first, from 2024 to 2025. Every frame from that file is here: the wireframes, the landing pages and screens we set aside, and the finished design.",
+          "The old name had its own logo. I started from a moodboard of atoms, orbits and wireframe globes, for people connecting around one center, and drew the mark as a globe of orbits."
         ], images: [
           { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity" },
           { src: 'assets/images/colliseam-project-chat.webp', alt: "A project's chat: channels on the left, members by role on the right" },
@@ -256,7 +262,8 @@ const ALL = [
           { src: 'assets/images/colliseam-wire-hero-16.webp', alt: "Learn section wireframe: the same three ideas, rearranged" }
         ] },
       decisions: { text: [
-          "One logo in a few colors, a style guide and an icon set, and pieces used all over the app: member menus that change with your role, project cards, notification cards, sticky notes and the post composer."
+          "A design system the team could follow. At first the developers didn't have the exact padding and margins, so they had to eye each component, and the screens didn't match my designs. Setting the details of every component gave them something clear to work from.",
+          "One set of parts for the whole app. One logo in a few colors, a style guide and an icon set, and pieces used all over the app: member menus that change with your role, project cards, notification cards, sticky notes and the post composer."
         ], images: [
           { src: 'assets/images/colliseam-logo-blue.webp', alt: "The logo mark in blue and white on black" },
           { src: 'assets/images/colliseam-style-guide.webp', alt: "The style guide: colors, type, buttons and inputs" },
@@ -281,8 +288,8 @@ const ALL = [
       // FINAL DESIGN: the app today. The core of the app comes first, so it sits in the middle of the playground and
       // leads the strip; signing in, signing up and setup come last, on the outskirts.
       design:    { text: [
-          "The final design is the app as it runs today. In 2026 I redesigned every page past the landing page around one design system: one set of buttons, inputs and icons, and one way to show each state, everywhere.",
-          "You sign up, tell it what you do and how much time you have, and it shows you teams that need you. Home puts what needs you first: join requests to review, tasks that are late, and each project's next task.",
+          "The final design is the app as it runs today. In 2026 I redesigned every page past the landing page around one design system: one set of buttons, inputs and icons, and one way to show each state.",
+          "You sign up, tell it what you do and how much time you have, and it shows you teams that need you. Home puts what needs you first: join requests, late tasks and each project's next task.",
           "Each project gets a workspace with chat, announcements, discussions, a task board, sticky notes and a calendar, with members listed by role. When a project is finished, the team vouches for each other, and it shows on their profiles.",
           "Every page works on a phone too, with a tab bar at the bottom."
         ], images: [
@@ -321,7 +328,11 @@ const ALL = [
           { src: 'assets/images/colliseam-live-sign-up.webp', alt: "Create your account, with the password rules checked as you type" },
           { src: 'assets/images/colliseam-live-sign-in.webp', alt: "Sign in: email and password, or Google and GitHub, beside a blue gradient" }
         ] },
-      learned:   { text: [], images: [] }
+      learned:   { text: [
+          "Finding the developers was only the start. If I don't give clear instructions for each component, nobody can match what I drew. That's how I learned to make an actual design system.",
+          "This was my first time designing the unfun part: settings, dashboards, all the screens behind the landing page. I had to think about how each one works, because a single button can have a lot of different functions.",
+          "Everyone was working for free, so a big part of leading was encouraging people. And marketing is really hard. Getting people to actually use what you made is a whole other job."
+        ], images: [] }
     }
   },
   { title: "MINDSET2LEARN", role: "Client website", year: "2026", url: "https://mindset2learn.com", desc: "A live site for an in-home K-12 tutoring company. A warm cream and orange palette with a serif accent in the headline, clear paths for each stage of school, and a free assessment form that turns visits into bookings.", tags: ["Figma", "Client", "Education"], cover: 'assets/images/project-mindset2learn.webp', video: 'assets/videos/m2l-landing.webm', styleGuide: {
