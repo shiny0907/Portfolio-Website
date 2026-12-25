@@ -39,6 +39,11 @@ Every project below is Shining's own design, in the order the portfolio shows th
 - Feline (Designer, 2023 to 2026): Shining's own project, first designed in 2023 around a pixel-art cat, now a tiny pixel-art 3D planet of 46 cats to spin, search and meet, live at https://epiclegionstudio.github.io/Feline/
 - Mark's Modpacks (Lead Designer and Manager, 2023 to 2026): redesigned site for a Minecraft modpack creator, built with a small team, live at https://epiclegionstudio.github.io/MarkModpacks/
 - Mindset2Learn Staff (internal web app, 2026): the staff site behind the same tutoring company, with applications, family inquiries, interviews, clients, tutors, availability grids, a tutor map, and pages where applicants apply and book their own interviews
+- Mpalo: landing page for an AI memory product with a hand-drawn identity
+- GenreTrade: waitlist page for a music genre trading platform
+- Indesign: storefront for a bridal fashion brand
+- Acura: Dutch real estate site
+- Joshua Edwards: client website for a math tutor
 
 ## Links
 

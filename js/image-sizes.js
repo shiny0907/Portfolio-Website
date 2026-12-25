@@ -491,6 +491,16 @@ export const ASSET_VERSIONS = {
   "assets/images/project-m2l-staff-sm.webp": "63de4b66",
   "assets/images/project-m2l-staff.webp": "726995a9",
   "assets/videos/m2l-staff-walk-sm.webm": "cc72a930",
-  "assets/videos/m2l-staff-walk.webm": "b8b8cf5c"
+  "assets/videos/m2l-staff-walk.webm": "b8b8cf5c",
+  "assets/images/project-mapalo-sm.webp": "d4ef637c",
+  "assets/images/project-mapalo.webp": "3c80ea18",
+  "assets/images/project-genretrade-sm.webp": "73f1c146",
+  "assets/images/project-genretrade.webp": "9729eaf4",
+  "assets/images/project-indesign-sm.webp": "ed91b240",
+  "assets/images/project-indesign.webp": "9edf0f44",
+  "assets/images/project-acura-sm.webp": "d309f9e0",
+  "assets/images/project-acura.webp": "8b5cbf25",
+  "assets/images/project-joshua-edwards-sm.webp": "031673d0",
+  "assets/images/project-joshua-edwards.webp": "f63b69fa"
 };
 export function fresh(src) { return ASSET_VERSIONS[src] ? src + '?v=' + ASSET_VERSIONS[src] : src; }

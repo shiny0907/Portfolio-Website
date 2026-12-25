@@ -14,7 +14,7 @@ import { state, dive } from './state.js';
 import { page } from './pages.js';
 import { grid } from './grid/grid.js';
 import { cornerBand } from './grid/corners.js';
-import { PROJECTS } from './projects.js';
+import { PROJECTS, CASES } from './projects.js';
 import { pfEl, showProject } from './portfolio.js';
 import { IMAGE_SIZES, fresh } from './image-sizes.js';
 import { thumb, stripThumb } from './thumbs.js';
@@ -39,7 +39,7 @@ const RATIOS = [16 / 10, 4 / 5, 1, 3 / 2, 4 / 3, 3 / 4];
 const slugOf = function (p) { return p.title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
 const two = function (n) { return (n < 10 ? '0' : '') + n; };
 function caseIndexOf(slug) {
-  for (let k = 0; k < PROJECTS.length; k++) if (slugOf(PROJECTS[k]) === slug) return k;
+  for (let k = 0; k < CASES.length; k++) if (slugOf(CASES[k]) === slug) return k;
   return -1;
 }
 
@@ -55,7 +55,7 @@ export function caseOverlay() { return dive.open || page.p > 0.001 ? veilCtx : n
 
 // ---- Opening and closing ----
 export function openCase(k) {
-  if (caseActive() || page.target !== 'portfolio' || page.moving) return;
+  if (k >= CASES.length || caseActive() || page.target !== 'portfolio' || page.moving) return;
   try { history.pushState({ page: 'case' }, '', '#case/' + slugOf(PROJECTS[k])); dive.pushed = true; } catch (err) { dive.pushed = false; }
   startIn(k);
 }
@@ -103,7 +103,7 @@ let swapTurn = 0;
 
 // ---- The fixed controls: back, visit, next, and the section steps along the bottom ----
 bar.querySelector('.case-back').addEventListener('click', closeCase);
-nextEl.addEventListener('click', function () { swapTo((dive.idx + 1) % PROJECTS.length); });
+nextEl.addEventListener('click', function () { swapTo((dive.idx + 1) % CASES.length); });
 stepsEl.innerHTML = CASE_SECTIONS.map(function (s, i) {
   return '<button type="button" data-nofire data-cursor="STEP" data-step="' + i + '"><span>' + s[1] + '</span></button>';
 }).join('');
@@ -232,7 +232,7 @@ function lapHTML(k, copy) {
   const meta = [['ROLE', p.role], p.year ? ['WHEN', p.year] : null, ['FOCUS', p.tags.join(' / ')]].filter(Boolean);
   let n = 0, html = '';
   html += '<div class="cs-item cs-title" data-kind="title">' +
-    '<p class="cs-kicker">CASE STUDY ' + two(k + 1) + ' / ' + two(PROJECTS.length) + '</p>' +
+    '<p class="cs-kicker">CASE STUDY ' + two(k + 1) + ' / ' + two(CASES.length) + '</p>' +
     '<canvas class="cs-name" aria-hidden="true"></canvas>' +
     (copy ? '' : '<h2 class="sr-only">' + esc(p.title) + ' case study</h2>') +
     '<dl class="case-meta">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>' +
@@ -319,7 +319,7 @@ function build(k) {
   const p = PROJECTS[k];
   visitEl.hidden = !p.url;
   if (p.url) visitEl.href = p.url;
-  nextEl.setAttribute('aria-label', 'Next project: ' + PROJECTS[(k + 1) % PROJECTS.length].title);
+  nextEl.setAttribute('aria-label', 'Next project: ' + CASES[(k + 1) % CASES.length].title);
   strip.pos = strip.target = strip.last = 0;
   strip.intro = false;
   strip.cur = -2;

@@ -239,10 +239,14 @@
   .pf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
   .pf-actions .pf-case { margin-top: 0; text-decoration: none; }
   .pf-actions .pf-case[hidden] { display: none; }
+  .pf.is-picture .pf-actions { display: none; }   /* no case study to open */
   .pf-note { margin: 10px 0 0; min-height: 1.2em; font-size: 0.8125rem; color: var(--accent); letter-spacing: 0.08em; }
   /* Phones, either way up: the pictures come first. The description is left to the case study, and the words are smaller */
   .pf.is-phone.is-narrow .pf-inner { grid-template-rows: minmax(0, 1fr) 11rem; row-gap: 12px; padding-bottom: calc(var(--edge) + 44px); }
-  .pf.is-phone .pf-desc { display: none; }
+  .pf.is-phone:not(.is-picture) .pf-desc { display: none; }
+  .pf.is-phone .pf-desc { margin: 8px 0 0; font-size: 0.8125rem; line-height: 1.5; }
+  .pf.is-phone .pf-details { max-width: none; }
+  .pf.is-phone .pf-note:empty { display: none; }
   .pf.is-phone .pf-count { margin-bottom: 10px; font-size: 0.75rem; }
   .pf.is-phone .pf-title { margin-bottom: 10px; }
   .pf.is-phone .pf-meta { margin-bottom: 0; font-size: 0.8125rem; }
@@ -250,9 +254,14 @@
   .pf.is-phone .tags span { padding: 4px 8px; font-size: 0.75rem; }
   .pf.is-phone .pf-actions { gap: 8px; margin-top: 16px; }
   .pf.is-phone .pf-actions .pf-case { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 8px; gap: 8px; font-size: 0.75rem; letter-spacing: 0.06em; white-space: nowrap; }
+  @media (max-width: 340px) { .pf.is-phone.is-narrow .pf-inner { grid-template-rows: minmax(0, 1fr) 11.75rem; } }
   /* Sideways, the details sit beside the carousel, so both have to fit the short screen */
   .pf.is-phone:not(.is-narrow) .pf-inner { grid-template-rows: minmax(0, 1fr); padding-bottom: calc(var(--edge) + 28px); }
   .pf.is-phone:not(.is-narrow) .pf-carousel { overflow: hidden; }
+  @media (max-width: 799px) {   /* the count above the title does the number rail's job, so the picture gets its room */
+    .pf.is-phone:not(.is-narrow) .pf-inner { grid-template-columns: minmax(0, 1.2fr) minmax(200px, 1fr); }
+    .pf.is-phone:not(.is-narrow) .pf-track { display: none; }
+  }
   /* ---------- Contact page (above the hero) ---------- */
   .contact {
     position: fixed; inset: 0;
@@ -302,6 +311,7 @@
   }
   html.narrow-ui .contact-inner { padding-top: calc(var(--edge) + 96px); }
   .pf-track { position: relative; height: 62%; align-self: center; }
+  .pf.is-phone .pf-track { height: 100%; }   /* room for every number on a short screen */
   /* ---------- Case study (opened from Portfolio) ---------- */
   /* Inside the centerpiece: no background of its own, so the shape shows round the strip. The controls are fixed
      (top bar, section steps along the bottom); the strip between them scrolls sideways and loops (case.js lays it out). */

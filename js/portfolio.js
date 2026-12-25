@@ -168,7 +168,7 @@ export function layoutPortfolio() {
   const cw = pfCarousel.clientWidth || 400, ch = pfCarousel.clientHeight || 600;
   // Every card is 16:9 at every window size, and the centre card grows with the screen
   const ar = 16 / 9;
-  car.h0 = Math.max(110, Math.min(ch * (narrow ? 0.78 : phone ? 0.62 : 0.46), cw * (narrow ? 1 : 0.94) / ar));
+  car.h0 = Math.max(phone ? 70 : 110, Math.min(ch * (narrow ? 0.78 : phone ? 0.62 : 0.46), cw * (narrow ? 1 : 0.94) / ar));
   car.w0 = car.h0 * ar;
   pfCards.forEach(function (c, k) {
     c.el.style.width = car.w0 + 'px';
@@ -194,9 +194,14 @@ function pfSetDetails(k, t) {
   const visit = document.getElementById('pfVisit');
   visit.hidden = !pr.url;
   if (pr.url) { visit.href = pr.url; visit.setAttribute('aria-label', 'Visit the live ' + pr.title.toLowerCase() + ' site (opens in a new tab)'); }
+  // Without a case study there's nothing to open: no button, and the centre card isn't one either
+  pfEl.classList.toggle('is-picture', !!pr.pictureOnly);
   car.titleScr = makeReveal(pr.title.length, t);
   car.titleText = pr.title;
-  pfCards.forEach(function (c, i) { c.el.classList.toggle('is-current', i === k); });
+  pfCards.forEach(function (c, i) { 
+    c.el.classList.toggle('is-current', i === k);
+    if (i === k && pr.pictureOnly) delete c.el.dataset.click; else c.el.dataset.click = 'card';
+  });
 }
 // Every title shares one size, sized so the longest one still fits the details column
 const pfDetails = pfTitle.parentElement;

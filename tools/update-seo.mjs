@@ -10,12 +10,12 @@ import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { PROJECTS } = await import(pathToFileURL(path.join(root, 'js/projects.js')).href);
+const { PROJECTS, CASES } = await import(pathToFileURL(path.join(root, 'js/projects.js')).href);
 const SITE = 'https://shiningyu.com/';
 // How each project's name is written in running text (projects.js keeps them in capitals for the canvas type)
 const NAMES = {
   'MINDSET2LEARN': 'Mindset2Learn', 'LOREN PIERCE': 'Loren Pierce', 'LUMNOS': 'Lumnos', 'MARK’S MODPACKS': "Mark's Modpacks",
-  'MAPALO': 'Mapalo', 'GENRETRADE': 'GenreTrade', 'INDESIGN': 'Indesign', 'ACURA': 'Acura', 'JOSHUA EDWARDS': 'Joshua Edwards',
+  'MPALO': 'Mpalo', 'GENRETRADE': 'GenreTrade', 'INDESIGN': 'Indesign', 'ACURA': 'Acura', 'JOSHUA EDWARDS': 'Joshua Edwards',
   'COLLISEAM': 'Colliseam', 'FELINE': 'Feline', 'MINDSET2LEARN STAFF': 'Mindset2Learn Staff'
 };
 
@@ -69,7 +69,7 @@ function webpSize(file) {
   return null;
 }
 const sizes = {};
-PROJECTS.forEach(function (p) {
+CASES.forEach(function (p) {
   Object.values(p.caseStudy || {}).forEach(function (sec) {
     ((sec && sec.images) || []).forEach(function (im) {
       const src = typeof im === 'string' ? im : im && im.src;

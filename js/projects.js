@@ -21,7 +21,9 @@
 //           font's width ("80%"), for a design that narrows it (its google family must include the wdth axis).
 //   colors: { name, hex }.
 // hidden (optional): true keeps a project off the site everywhere (the Portfolio page, its case study, search engines) without
-//   deleting it: the ones still waiting for a case study. Take it out and run tools/update-seo.mjs to bring one back.
+//   deleting it: Take it out and run tools/update-seo.mjs to bring one back.
+// pictureOnly (optional): true shows the project on the Portfolio page as its picture and words, with no way into its
+//   case study: the ones still waiting for one. These go last in the list. Take it out once the case study is written.
 const ALL = [
   { title: "COLLISEAM", role: "Lead Designer and Project Manager", year: "2024–2026", url: "https://shiny0907.github.io/Colliseam/", desc: "A community platform for junior developers and designers. I led a team of 7 and built the full design system in Figma, then redesigned the whole app around it in 2026.", tags: ["Figma", "Design System", "Team of 7"], cover: 'assets/images/project-colliseam.webp', video: 'assets/videos/colliseam-app.webm',
     // The 2026 design system the app runs on now, not the old Nexus colors
@@ -836,7 +838,7 @@ const ALL = [
       learned:   { text: [], images: [] }
     }
   },
-  { hidden: true, title: "MAPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp',
+  { pictureOnly: true, title: "MPALO", role: "Landing page design", year: "", desc: "An AI memory product with a hand-drawn identity. Chalky scribble illustrations and a serif wordmark make a technical product feel calm and human.", tags: ["Figma", "Illustration", "AI Product"], cover: 'assets/images/project-mapalo.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
@@ -846,7 +848,7 @@ const ALL = [
       learned:   { text: [], images: [] }
     }
   },
-  { hidden: true, title: "GENRETRADE", role: "Landing page design", year: "", desc: "A waitlist page for a platform that turns music genres into tradable assets. Vinyl photography, a lime accent, and an expandable feature list.", tags: ["Figma", "Fintech", "Waitlist"], cover: 'assets/images/project-genretrade.webp',
+  { pictureOnly: true, title: "GENRETRADE", role: "Landing page design", year: "", desc: "A waitlist page for a platform that turns music genres into tradable assets. Vinyl photography, a lime accent, and an expandable feature list.", tags: ["Figma", "Fintech", "Waitlist"], cover: 'assets/images/project-genretrade.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
@@ -856,7 +858,7 @@ const ALL = [
       learned:   { text: [], images: [] }
     }
   },
-  { hidden: true, title: "INDESIGN", role: "Landing page design", year: "", desc: "A bridal fashion storefront with elegant serif headlines, arched photo crops, and small image pills set right into the copy.", tags: ["Figma", "E-commerce", "Fashion"], cover: 'assets/images/project-indesign.webp',
+  { pictureOnly: true, title: "INDESIGN", role: "Landing page design", year: "", desc: "A bridal fashion storefront with elegant serif headlines, arched photo crops, and small image pills set right into the copy.", tags: ["Figma", "E-commerce", "Fashion"], cover: 'assets/images/project-indesign.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
@@ -866,7 +868,7 @@ const ALL = [
       learned:   { text: [], images: [] }
     }
   },
-  { hidden: true, title: "ACURA", role: "Landing page design", year: "", desc: "A Dutch real estate site with a search bar over the hero, handpicked listings, a category grid, and an FAQ.", tags: ["Figma", "Real Estate", "Search"], cover: 'assets/images/project-acura.webp',
+  { pictureOnly: true, title: "ACURA", role: "Landing page design", year: "", desc: "A Dutch real estate site with a search bar over the hero, handpicked listings, a category grid, and an FAQ.", tags: ["Figma", "Real Estate", "Search"], cover: 'assets/images/project-acura.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
@@ -886,7 +888,7 @@ const ALL = [
       learned:   { text: [], images: [] }
     }
   },
-  { hidden: true, title: "JOSHUA EDWARDS", role: "Client website", year: "", desc: "A personal site for a math tutor: his name set huge, one strong photo, reviews from students, and oversized contact links that are impossible to miss.", tags: ["Figma", "Client", "Personal Brand"], cover: 'assets/images/project-joshua-edwards.webp',
+  { pictureOnly: true, title: "JOSHUA EDWARDS", role: "Client website", year: "", desc: "A personal site for a math tutor: his name set huge, one strong photo, reviews from students, and oversized contact links that are impossible to miss.", tags: ["Figma", "Client", "Personal Brand"], cover: 'assets/images/project-joshua-edwards.webp',
     caseStudy: {
       overview:  { text: [], images: [''] },
       problem:   { text: [], images: ['', ''] },
@@ -898,3 +900,5 @@ const ALL = [
   }
 ];
 export const PROJECTS = ALL.filter(function (p) { return !p.hidden; });
+// The ones with a case study to open (first in the list, so a project's number is the same in both)
+export const CASES = PROJECTS.filter(function (p) { return !p.pictureOnly; });
