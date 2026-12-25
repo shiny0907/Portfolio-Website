@@ -705,7 +705,7 @@ const ALL = [
       ]
     },
     caseStudy: {
-      // OVERVIEW and FINAL DESIGN: the live redesign. PROBLEM: the old design, before it.
+      // OVERVIEW and FINAL DESIGN: the live redesign, section by section, then a big screen, a tablet and a phone. PROBLEM: the old design, before it.
       overview:  { text: [
           "Mark's Modpacks is the home of Epic Legion's Minecraft modpacks: one scrolling page where players browse the featured packs and jump to CurseForge or Modrinth to download them.",
           "I first designed it in 2023 as Lead Designer and Manager for a team of five friends. It was my first ever website. In 2026 I came back to it and redesigned it from the ground up.",
@@ -747,11 +747,24 @@ const ALL = [
         ], images: [
           { src: 'assets/images/el-new-intro.webp', alt: "IMMERSE YOURSELF IN A WORLD OF ENDLESS MODS, then WHERE EVERY BLOCK TELLS A STORY darkening word by word as the page scrolls" },
           { src: 'assets/images/el-new-picker.webp', alt: "The new modpack picker: a stacked list of Dying Light, BruhPak 2, Rinthed, WILD and Epicly Galaxy beside a tilted stack of screenshots" },
+          { src: 'assets/images/el-new-pack-bruhpak.webp', alt: "The picker with BruhPak 2 open: its description unfolds in the list and its screenshots take over the stack" },
+          { src: 'assets/images/el-new-explore.webp', alt: "AND THERE ARE MANY MORE MODPACKS FOR YOU TO EXPLORE… in large type on the starry black background" },
           { src: 'assets/images/el-new-modpacks.webp', alt: "EXPLORE NEW DIMENSIONS on a starry black background, with cards for the Bruh's Shop and Optimized Forge modpacks drifting past" },
+          { src: 'assets/images/el-new-bosses.webp', alt: "Further down the stars: CONQUER POWERFUL BOSSES, with the BruhPak Lite and Farmer's Paradise cards drifting past" },
           { src: 'assets/images/el-new-gallery.webp', alt: "The gallery: tall in-game screenshots of a treehouse, a misty pink valley, and green hills" },
           { src: 'assets/images/el-new-team.webp', alt: "The OUR TEAM section: a profile for Shining, Lead Designer/Manager, beside the gallery" },
           { src: 'assets/images/el-new-stay-epic.webp', alt: "STAY EPIC in bold condensed type over a field of purple flowers" },
-          { src: 'assets/images/el-new-footer.webp', alt: "The footer: MARK'S MODPACKS with a BACK TO TOP button" }
+          { src: 'assets/images/el-new-footer.webp', alt: "The footer: MARK'S MODPACKS with a BACK TO TOP button" },
+          { src: 'assets/images/el-new-big-hero.webp', alt: "The home page on a big screen: the forest and the glowing green block stretched wide under MARK'S MODPACKS" },
+          { src: 'assets/images/el-new-big-picker.webp', alt: "The modpack picker on a big screen, with a larger stack of screenshots" },
+          { src: 'assets/images/el-new-big-stay-epic.webp', alt: "STAY EPIC on a big screen, the letters standing behind the flowers" },
+          { src: 'assets/images/el-new-tablet-hero.webp', alt: "The home page on a tablet: the title at the top and the glowing green block at the bottom right" },
+          { src: 'assets/images/el-new-tablet-picker.webp', alt: "The modpack picker on a tablet: the list beside a smaller stack of screenshots" },
+          { src: 'assets/images/el-new-tablet-team.webp', alt: "The OUR TEAM section on a tablet, beside the last gallery picture" },
+          { src: 'assets/images/el-new-phone-hero.webp', alt: "The home page on a phone: MARK'S MODPACKS over the night forest" },
+          { src: 'assets/images/el-new-phone-picker.webp', alt: "The modpack picker on a phone: the screenshots on top and the list below" },
+          { src: 'assets/images/el-new-phone-pack.webp', alt: "WILD open on a phone: the screenshots change and its description unfolds in the list" },
+          { src: 'assets/images/el-new-phone-team.webp', alt: "The OUR TEAM section on a phone" }
         ] },
       learned:   { text: [
           "Redoing my first design taught me to let one theme drive every choice. Once I committed to Minecraft's blocks, the typeface, the corners, and the transitions all had a clear answer, and the site finally felt like one system.",
