@@ -30,13 +30,13 @@ const pfCards = PROJECTS.map(function (pr, k) {
   return { el: el, cv: cv };
 });
 // Card art: the project's cover image cropped to fill the card, with thin orange corner brackets.
-// Where a card is 1000 pixels wide or less (phones, and most screens that aren't high density), the cards use the
+// On phones, and where a card is 1000 pixels wide or less (most screens that aren't high density), the cards use the
 // small copies (-sm, 960x540) of each cover and video: the small cover is the small video's own first frame, so they
 // still match. The covers load once the page has settled (or as Portfolio first shows, if the visit starts there), so the
 // first page isn't waiting on them; with data saving on, only when Portfolio opens.
-let small = null;
+let small = null, phone = false;
 function cardFile(src) {
-  if (small === null) small = car.w0 * grid.dpr <= 1000;
+  if (small === null) small = phone || car.w0 * grid.dpr <= 1000;
   const s = src.replace(/(\.\w+)$/, '-sm$1');
   return small && ASSET_VERSIONS[s] ? s : src;
 }
@@ -158,14 +158,17 @@ export function layoutPortfolio() {
   const ppuCss = labelGeo.ppu / grid.dpr;
   const left = labelGeo.cx0 / grid.dpr + (-PARK_X * (camBase.z - LABEL_Z) / camBase.z + 2.75) * ppuCss;
   const narrow = w - left < w * 0.58;
+  phone = Math.min(w, stage.clientHeight || window.innerHeight) < 600;   // either way up
   pfEl.classList.toggle('is-narrow', narrow);
+  pfEl.classList.toggle('is-phone', phone);
   pfEl.style.setProperty('--pf-left', Math.max(0, left) + 'px');
-  // Card size: the centre card takes about half the carousel's height. On phones the carousel has a band of its
-  // own above the details, and the centre card takes most of it, with the cards before and after peeking in.
+  // Card size: the centre card takes about half the carousel's height. Where the carousel has a band of its own
+  // above the details (narrow), the centre card is as wide as the page, unless the band is too short for that and
+  // for the cards before and after to peek in.
   const cw = pfCarousel.clientWidth || 400, ch = pfCarousel.clientHeight || 600;
   // Every card is 16:9 at every window size, and the centre card grows with the screen
   const ar = 16 / 9;
-  car.h0 = Math.max(110, Math.min(ch * (narrow ? 0.62 : 0.46), cw * 0.94 / ar));
+  car.h0 = Math.max(110, Math.min(ch * (narrow ? 0.78 : phone ? 0.62 : 0.46), cw * (narrow ? 1 : 0.94) / ar));
   car.w0 = car.h0 * ar;
   pfCards.forEach(function (c, k) {
     c.el.style.width = car.w0 + 'px';
@@ -204,7 +207,7 @@ function drawPfTitle(t) {
   const vw = stage.clientWidth || window.innerWidth;
   const dpr = grid.dpr;
   const fitD = Math.floor(pfDetails.clientWidth * dpr / pfTitleUnits);
-  const pxD = Math.max(2, Math.min(Math.round((vw >= 1700 ? 6 : vw >= 1300 ? 5 : 4) * dpr), fitD));
+  const pxD = Math.max(2, Math.min(Math.round((vw >= 1700 ? 6 : vw >= 1300 ? 5 : phone ? 2.5 : 4) * dpr), fitD));
   const tf = fitTextCanvas(pfTitle, car.titleText, pxD, TITLE, dpr);
   pfTitleCtx.clearRect(0, 0, pfTitle.width, pfTitle.height);
   drawText(pfTitleCtx, car.titleText, 0, tf.ext.up, pxD, function () { return LABEL_COLOR; }, car.titleScr, t, TITLE);

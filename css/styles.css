@@ -192,20 +192,22 @@
     grid-template-columns: minmax(0, 1.3fr) minmax(240px, 1fr) 58px;
     column-gap: clamp(20px, 2.2vw, 48px);
   }
-  /* Phones: the carousel gets a band of its own (its cards clipped to it, so they never run under the header or the
-     words), smaller on short screens so the details keep about 380px. The details take the rest, and the buttons
-     always show: if the words still don't fit, only the description scrolls. Both clear the BACK button and the
-     corner texts. */
+  /* Phones and upright tablets: the carousel gets a band of its own (its cards clipped to it, so they never run under
+     the header or the words) and all the height the details don't need. The details sit at the bottom, at one height
+     for every project, so the cards don't move as the words change. The buttons always show: if the words don't fit,
+     only the description scrolls. Both clear the BACK button and the corner texts. */
   .pf.is-narrow .pf-inner {
-    grid-template-columns: 1fr; grid-template-rows: minmax(0, clamp(150px, calc(100% - 380px), 44%)) minmax(0, 1fr); row-gap: 16px;
+    grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 18.25rem; row-gap: 20px;
     padding-top: calc(var(--edge) + 96px); padding-bottom: calc(var(--edge) + 36px);
   }
+  @media (max-width: 699px) { .pf.is-narrow .pf-inner { grid-template-rows: minmax(0, 1fr) 20rem; } }   /* longer descriptions take another line */
   .pf.is-narrow .pf-track { display: none; }
   .pf.is-narrow .pf-carousel { overflow: hidden; }
-  .pf.is-narrow .pf-details { display: flex; flex-direction: column; align-self: start; max-width: none; max-height: 100%; min-height: 0; overflow: hidden; }
+  .pf.is-narrow .pf-details { display: flex; flex-direction: column; align-self: end; max-width: none; max-height: 100%; min-height: 0; overflow: hidden; }
   .pf.is-narrow .pf-details > * { flex-shrink: 0; }
   .pf.is-narrow .pf-details .pf-desc { flex-shrink: 1; min-height: 3.3em; overflow-y: auto; scrollbar-width: none; }
   .pf.is-narrow .pf-desc::-webkit-scrollbar { display: none; }
+  .pf.is-narrow .pf-note:empty { display: none; }
   /* A finger on the carousel drags the cards (portfolio.js), so the browser mustn't pan or zoom there */
   .pf-carousel { position: relative; min-height: 0; touch-action: none; }
   .pf-card {
@@ -238,6 +240,19 @@
   .pf-actions .pf-case { margin-top: 0; text-decoration: none; }
   .pf-actions .pf-case[hidden] { display: none; }
   .pf-note { margin: 10px 0 0; min-height: 1.2em; font-size: 0.8125rem; color: var(--accent); letter-spacing: 0.08em; }
+  /* Phones, either way up: the pictures come first. The description is left to the case study, and the words are smaller */
+  .pf.is-phone.is-narrow .pf-inner { grid-template-rows: minmax(0, 1fr) 11rem; row-gap: 12px; padding-bottom: calc(var(--edge) + 44px); }
+  .pf.is-phone .pf-desc { display: none; }
+  .pf.is-phone .pf-count { margin-bottom: 10px; font-size: 0.75rem; }
+  .pf.is-phone .pf-title { margin-bottom: 10px; }
+  .pf.is-phone .pf-meta { margin-bottom: 0; font-size: 0.8125rem; }
+  .pf.is-phone .tags { gap: 6px; margin-top: 10px; }
+  .pf.is-phone .tags span { padding: 4px 8px; font-size: 0.75rem; }
+  .pf.is-phone .pf-actions { gap: 8px; margin-top: 16px; }
+  .pf.is-phone .pf-actions .pf-case { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 8px; gap: 8px; font-size: 0.75rem; letter-spacing: 0.06em; white-space: nowrap; }
+  /* Sideways, the details sit beside the carousel, so both have to fit the short screen */
+  .pf.is-phone:not(.is-narrow) .pf-inner { grid-template-rows: minmax(0, 1fr); padding-bottom: calc(var(--edge) + 28px); }
+  .pf.is-phone:not(.is-narrow) .pf-carousel { overflow: hidden; }
   /* ---------- Contact page (above the hero) ---------- */
   .contact {
     position: fixed; inset: 0;
