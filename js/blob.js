@@ -243,9 +243,7 @@ const hover = SIDE_LABELS.map(function () { return { amt: 0, cx: 0, cy: 0 }; });
 function sizes() {
   const vw = stage.clientWidth || window.innerWidth, vh = stage.clientHeight || window.innerHeight;
   const ring = labelGeo.R / (grid.dpr || 1);
-  let R = Math.min(clamp(Math.min(vw * 0.32, vh * 0.3), 90, 300), ring > 0 ? ring * 0.85 : Infinity);
-  // On a phone the Contact page parks it at the bottom, between OPEN TO WORK and the cursor readout: smaller there
-  if (vw < 700) R *= 1 - 0.6 * clamp(page.q, 0, 1);
+  const R = Math.min(clamp(Math.min(vw * 0.32, vh * 0.3), 90, 300), ring > 0 ? ring * 0.85 : Infinity);
   return { R: R, r0: 0.52 * R };
 }
 

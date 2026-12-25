@@ -2,7 +2,8 @@
 import { reduceMotion, clamp, hint, stage } from '../core.js';
 import { makeReveal, drawText, textWidth, LABEL_COLOR, ACCENT } from '../type.js';
 import { grid } from './grid.js';
-import { labelPx } from './labels.js';
+import { labelPx, labelGeo } from './labels.js';
+import { page } from '../pages.js';
 
 export const CLOCK_APPEAR = reduceMotion ? 0 : 1.1;
 const CT = { weight: 400, track: 0.08, tabular: true };
@@ -67,17 +68,22 @@ export function drawCorners(ctx, t) {
     const top = (hint.getBoundingClientRect().top - stage.getBoundingClientRect().top) * grid.dpr;
     by = Math.min(by, Math.round(top - 4 * cpx - 7 * cpx));
   }
-  if (t >= CLOCK_APPEAR) {
+  // On Contact the centerpiece parks at the bottom: where it would reach the label (phones, tablets), the label fades as it arrives
+  const statusEnd = margin + 9 * cpx + textWidth(CORNER_STATUS, cpx, CT);
+  const shown = statusEnd + 12 * grid.dpr > grid.w / 2 - labelGeo.R * 0.5 ? clamp(1 - page.q * 2.5, 0, 1) : 1;
+  if (t >= CLOCK_APPEAR && shown) {
     const pulse = reduceMotion ? 1 : 0.55 + 0.45 * Math.cos((t % 1) * Math.PI * 2);
-    ctx.globalAlpha = pulse;
+    ctx.globalAlpha = pulse * shown;
     ctx.fillStyle = ACCENT;
     ctx.beginPath(); ctx.arc(margin + 2.5 * cpx, by + 3.5 * cpx, 2.2 * cpx, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
   }
-  drawText(ctx, CORNER_STATUS, margin + 9 * cpx, by, cpx, function () { return LABEL_COLOR; }, scrStatus, t, CT);
+  ctx.globalAlpha = shown;
+  if (shown) drawText(ctx, CORNER_STATUS, margin + 9 * cpx, by, cpx, function () { return LABEL_COLOR; }, scrStatus, t, CT);
+  ctx.globalAlpha = 1;
   const d = grid.dpr || 1;
   cornerBand.top = (y + 7 * cpx) / d;
   cornerBand.bottom = by / d;
   cornerBand.bottomMid = (by + 3.5 * cpx) / d;
-  cornerBand.statusRight = (margin + 9 * cpx + textWidth(CORNER_STATUS, cpx, CT)) / d;
+  cornerBand.statusRight = statusEnd / d;
 }
