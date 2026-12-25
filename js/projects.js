@@ -52,7 +52,7 @@ const ALL = [
       // logo frames, wordmarks and first sketch), then earlier versions of screens that changed, then the
       // explorations set aside (the Graveyard page), and the wireframes last, on the outskirts.
       process:   { text: [
-          "I gave everyone on the team a role and tasks, and we met on a call every week to go over the work. We all had different ideas, so we talked them through together, and along the way we reworked the whole project from Nexus into Colliseam. We also had testers try it out.",
+          "I gave everyone on the team a role and tasks, and we met on a call every week to go over the work. We all had different ideas, so we talked them through, and reworked the whole project from Nexus into Colliseam. Feedback from testers helped us fix a bunch of bugs and improve things like making posts.",
           "I designed it all in Figma first, from 2024 to 2025. Every frame from that file is here: the wireframes, the landing pages and screens we set aside, and the finished design.",
           "The old name had its own logo. I started from a moodboard of atoms, orbits and wireframe globes, for people connecting around one center, and drew the mark as a globe of orbits."
         ], images: [
@@ -288,7 +288,7 @@ const ALL = [
       // FINAL DESIGN: the app today. The core of the app comes first, so it sits in the middle of the playground and
       // leads the strip; signing in, signing up and setup come last, on the outskirts.
       design:    { text: [
-          "The final design is the app as it runs today. In 2026 I redesigned every page past the landing page around one design system: one set of buttons, inputs and icons, and one way to show each state.",
+          "The team ended with a basic working version. In 2026 I revamped the whole app, the UI and how it works, around one design system for every button, input and icon.",
           "You sign up, tell it what you do and how much time you have, and it shows you teams that need you. Home puts what needs you first: join requests, late tasks and each project's next task.",
           "Each project gets a workspace with chat, announcements, discussions, a task board, sticky notes and a calendar, with members listed by role. When a project is finished, the team vouches for each other, and it shows on their profiles.",
           "Every page works on a phone too, with a tab bar at the bottom."
