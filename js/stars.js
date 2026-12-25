@@ -122,10 +122,10 @@ function build(W, H, cx, cy, R) {
 }
 
 const segDist = function (px, py, a, b) { const dx = b.x - a.x, dy = b.y - a.y, k = clamp(((px - a.x) * dx + (py - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(a.x + dx * k - px, a.y + dy * k - py); };
-// Start from the star nearest the cursor and spread along the lines
-function plan(set) {
+// Start from the star nearest the cursor (or where the ripple came from) and spread along the lines
+function plan(set, x, y) {
   const d = sky.dots; let first = 0, bd = 1e9;
-  set.idx.forEach(function (i, k) { const q = Math.hypot(d[i].x - mx, d[i].y - my); if (q < bd) { bd = q; first = k; } });
+  set.idx.forEach(function (i, k) { const q = Math.hypot(d[i].x - x, d[i].y - y); if (q < bd) { bd = q; first = k; } });
   const step = {}; step[first] = 0; set.order = []; let left = set.lines.slice(), depth = 0;
   while (left.length) {
     const hit = left.filter(function (l) { return step[l[0]] === depth || step[l[1]] === depth; });
@@ -154,6 +154,30 @@ function drift(W, H) {
   });
 }
 
+// Every so often a slow ripple crosses the home sky. Dots brighten and shift a little as it passes, and it wakes one constellation on its way
+const SPEED = 230, WIDE = 95;
+const wave = { on: false, x: 0, y: 0, r: 0, end: 1, set: -1, hold: 0, wait: 4 };
+function ripple(dt, W, H, quiet, ok) {
+  if (quiet) { wave.on = false; wave.hold = 0; wave.wait = Math.max(wave.wait, 5); return; }
+  wave.hold = Math.max(0, wave.hold - dt);
+  if (wave.on) {
+    wave.r += SPEED * dt; const s = sky.sets[wave.set];
+    if (s && !s.woken && wave.r > Math.hypot(s.cx - wave.x, s.cy - wave.y)) { s.woken = true; wave.hold = 4.2; }
+    if (wave.r > wave.end) { wave.on = false; wave.wait = 9 + Math.random() * 8; }
+    return;
+  }
+  if (wave.hold || (wave.wait -= dt) > 0) return;
+  const can = sky.sets.map(function (s, k) { return k !== wave.set && ok(s) ? k : -1; }).filter(function (k) { return k >= 0; });
+  if (!can.length) { wave.wait = 2; return; }
+  wave.set = can[Math.floor(Math.random() * can.length)]; const s = sky.sets[wave.set]; s.woken = false;
+  // It starts off to one side of the constellation, inside the window
+  let best = 1e9; const far = Math.min(W, H) * 0.42;
+  for (let k = 0; k < 24; k++) { const x = Math.random() * W, y = Math.random() * H, d = Math.abs(Math.hypot(x - s.cx, y - s.cy) - far); if (d < best) { best = d; wave.x = x; wave.y = y; } }
+  wave.r = 0; wave.end = Math.hypot(W, H) * 0.75; wave.on = true;
+}
+// How strongly the ripple is passing a point, 0 to 1: it softens as it spreads
+const passing = function (r) { const k = (r - wave.r) / WIDE; return Math.exp(-k * k) * smooth(wave.r / 140) * (1 - smooth(wave.r / wave.end)); };
+
 export function drawStars(t, dt) {
   const d = grid.dpr, W = grid.w / d, H = grid.h / d;
   if (cv.width !== grid.w || cv.height !== grid.h) { cv.width = grid.w; cv.height = grid.h; }
@@ -180,6 +204,8 @@ export function drawStars(t, dt) {
     p.near += (n - p.near) * near;
     if (!p.star && still) { p.x += dx / q * 12 * p.near; p.y += dy / q * 12 * p.near; }
     const covered = !page.moving && blocks.some(function (b) { return inBox(b, p.x, p.y); });
+    p.wave = 0;
+    if (wave.on) { const wx = p.x - wave.x, wy = p.y - wave.y, wr = Math.hypot(wx, wy) || 1; p.wave = passing(wr); p.x += wx / wr * 10 * p.wave; p.y += wy / wr * 10 * p.wave; }
     p.show += ((covered || p.lost ? 0 : p.inner ? away : 1) - p.show) * slow;
   });
 
@@ -188,14 +214,18 @@ export function drawStars(t, dt) {
   const open = function (x, y) { return !blocks.some(function (b) { return inBox(b, x, y); }); };
   const lineOpen = function (s) { return s.lines.every(function (l) { const a = sky.dots[s.idx[l[0]]], b = sky.dots[s.idx[l[1]]]; return [0.2, 0.4, 0.6, 0.8].every(function (f) { return open(lerp(a.x, b.x, f), lerp(a.y, b.y, f)); }); }); };
   const ok = function (s) { return !page.moving && !narrow && s.idx.every(function (i) { const p = sky.dots[i]; return p.show > 0.6 && p.x > 0 && p.x < W && p.y > 0 && p.y < H; }) && lineOpen(s); };
+  const home = page.target === 'hero' && !reduceMotion;
+  ripple(dt, W, H, !home || page.moving || hide || !state.booted, ok);
   let pick = -1, bd = 1e9;
   if (mouse && (canHover.matches || t - state.lastMove < 2.5)) sky.sets.forEach(function (s, k) {
     if (!ok(s)) return;
     let q = 1e9; s.lines.forEach(function (l) { q = Math.min(q, segDist(mx, my, sky.dots[s.idx[l[0]]], sky.dots[s.idx[l[1]]])); });
     if (q < (sky.on === k ? 85 : 60) && q < bd) { bd = q; pick = k; }
   });
-  else if (!canHover.matches && !reduceMotion && t > 3) { const can = sky.sets.map(function (s, k) { return ok(s) ? k : -1; }).filter(function (k) { return k >= 0; }), beat = (t - 3) / 4.5; if (can.length && beat % 1 < 0.72) pick = can[(Math.floor(beat) * 2) % can.length]; }
-  if (pick !== sky.on && pick >= 0 && sky.sets[pick].glow === 0) plan(sky.sets[pick]);
+  else if (!canHover.matches && !home && !reduceMotion && t > 3) { const can = sky.sets.map(function (s, k) { return ok(s) ? k : -1; }).filter(function (k) { return k >= 0; }), beat = (t - 3) / 4.5; if (can.length && beat % 1 < 0.72) pick = can[(Math.floor(beat) * 2) % can.length]; }
+  const woken = pick < 0 && wave.hold > 0 && (sky.on === wave.set || ok(sky.sets[wave.set]));
+  if (woken) pick = wave.set;
+  if (pick !== sky.on && pick >= 0 && sky.sets[pick].glow === 0) woken ? plan(sky.sets[pick], wave.x, wave.y) : plan(sky.sets[pick], mx, my);
   sky.on = pick;
 
   sky.sets.forEach(function (s, k) {
@@ -218,8 +248,8 @@ export function drawStars(t, dt) {
   sky.dots.forEach(function (p, i) {
     const born = reduceMotion ? 1 : smooth((t - 0.5 - ((i * 0.618) % 1) * 0.9) / 0.5), lift = p.lift || 0; p.lift = 0;
     const al = born * p.show * shown; if (al < 0.01) return;
-    g.fillStyle = INK; g.globalAlpha = al * clamp(lerp(0.16 + 0.44 * p.z, 1, Math.max(lift, p.near * 0.5)), 0, 1);
-    g.beginPath(); g.arc(p.x, p.y, 0.9 + 1.5 * p.z + 1.1 * lift + 0.4 * p.near, 0, TAU); g.fill();
+    g.fillStyle = INK; g.globalAlpha = al * clamp(lerp(0.16 + 0.44 * p.z, 1, Math.max(lift, p.near * 0.5, p.wave * 0.85)), 0, 1);
+    g.beginPath(); g.arc(p.x, p.y, 0.9 + 1.5 * p.z + 1.1 * lift + 0.4 * p.near + 0.7 * p.wave, 0, TAU); g.fill();
     if (lift > 0.01) { g.globalAlpha = al * lift; g.fillStyle = ACCENT; g.fill(); }
   });
   g.globalAlpha = 1;
