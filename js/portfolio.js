@@ -349,6 +349,9 @@ function fingerUp(e) {
 }
 window.addEventListener('pointerup', fingerUp);
 window.addEventListener('pointercancel', fingerUp);
+// Where the list is, in projects: it keeps counting past the last one (the stars drift along with it)
+export function carouselPos() { return car.pos; }
+
 export function updatePortfolio(t, dt) {
   pad.tick(performance.now());   // a trackpad swipe with no momentum after it ends when its events stop
   const vis = page.p < -0.001;

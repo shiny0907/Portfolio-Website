@@ -4,6 +4,7 @@ import { updateGrid } from './grid/grid.js';
 import { page, updatePage, updateTravel } from './pages.js';
 import { resize } from './layout.js';
 import './input.js';
+import { drawStars } from './stars.js';
 import { updateBlob } from './blob.js';
 import { updateAbout } from './about.js';
 import { updatePortfolio } from './portfolio.js';
@@ -28,6 +29,7 @@ function frame() {
 
   updateGrid(t, dt);
   updateBlob(t);
+  drawStars(t, dt);
   updateAbout(t);
   hint.style.visibility = Math.abs(page.p) > 0.01 || page.q > 0.01 ? 'hidden' : '';
   updatePortfolio(t, dt);

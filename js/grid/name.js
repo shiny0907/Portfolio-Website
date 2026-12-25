@@ -34,6 +34,12 @@ export function namePx() {
   return Math.min(C, NAME_COLS * C / textWidth(NAME_TEXT, 1, OPTS));
 }
 
+// Where the name sits when it's on screen, in grid-canvas pixels
+export function nameBounds() {
+  const C = grid.cell, px = namePx(), w = textWidth(NAME_TEXT, px, OPTS);
+  return { x: grid.ox + nameAt.firstCol * C + (NAME_COLS * C - w) / 2, y: grid.oy + nameAt.topRow * C + (NAME_ROWS * C - 7 * px) / 2, w: w, h: 7 * px };
+}
+
 export function drawName(ctx, t) {
   const C = grid.cell;
   // The name slides smoothly off to the right when the About page opens, and down off the bottom
