@@ -122,7 +122,7 @@ export function updateContact(t) {
   const vis = page.q > 0.001;
   contactEl.style.visibility = vis ? 'visible' : 'hidden';
   if (!vis) { ct.over = false; ct.hover = 0; return; }
-  // Rides the sweep line down from above, the same way About and Portfolio slide in from the sides
+  // Slides down from above, the same way About and Portfolio slide in from the sides
   const H = stage.clientHeight || window.innerHeight;
   contactEl.style.transform = 'translateY(' + (page.q * H - H).toFixed(1) + 'px)';
   // Hovering the address

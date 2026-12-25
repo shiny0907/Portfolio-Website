@@ -195,7 +195,7 @@ export function updateAbout(t) {
   const vis = page.p > 0.001;
   aboutEl.style.visibility = vis ? 'visible' : 'hidden';
   if (!vis) return;
-  // The page rides the sweep line: it slides in behind it and slides back out ahead of it,
+  // The page slides in from the left and back out the same way,
   // always keeping the same gap to the centerpiece, so it never passes behind the text
   const W = stage.clientWidth || window.innerWidth;
   aboutEl.style.transform = 'translateX(' + (page.p * W - W).toFixed(1) + 'px)';

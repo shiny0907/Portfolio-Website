@@ -366,7 +366,7 @@ export function updatePortfolio(t, dt) {
   pfEl.style.visibility = vis ? 'visible' : 'hidden';
   if (!vis) { stopCardVideos(); return; }
   loadCovers();
-  // Rides the sweep line the same way, mirrored
+  // Slides the same way as About, mirrored
   pfEl.style.transform = 'translateX(' + ((1 + page.p) * (stage.clientWidth || window.innerWidth)).toFixed(1) + 'px)';
   // Carousel spring (small steps, so the stiff one stays steady at any frame rate)
   const following = pad.following || fing.on, w = following ? FOLLOW_W : SNAP_W, z = following ? 1 : SNAP_Z;

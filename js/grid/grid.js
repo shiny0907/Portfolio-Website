@@ -1,6 +1,5 @@
-import { stage, camera, camBase, degToRad, clamp } from '../core.js';
-import { ACCENT } from '../type.js';
-import { page } from '../pages.js';
+import { stage, camera, camBase, degToRad } from '../core.js';
+import '../pages.js';   // only for the order: the modules import each other, and pages.js has to run before the ones below
 import { NAME_COLS, drawName } from './name.js';
 import { drawLabels } from './labels.js';
 import { drawCorners } from './corners.js';
@@ -8,7 +7,7 @@ import { caseOverlay } from '../case.js';
 
 // ---------- The grid universe behind everything ----------
 // A lattice of squares that things are measured in (the name, the cursor readout). It's never
-// drawn itself. The name, the page sweep line, the labels and the corner texts are drawn on this layer.
+// drawn itself. The name, the labels and the corner texts are drawn on this layer.
 const gridCanvas = document.createElement('canvas');
 gridCanvas.className = 'grid';
 gridCanvas.setAttribute('aria-hidden', 'true');
@@ -63,49 +62,9 @@ export function updateGrid(t, dt) {
   // The name (slides off to the right when the About page opens)
   drawName(ctx, t);
 
-
-  // Page transition: the sweep line
-  drawSweep(ctx, t);
-
-
   // Labels
   drawLabels(ctx, t, dt);
 
   // Corners (inside a case study they go on the veil's canvas, above the case page, so nothing covers them)
   drawCorners(caseOverlay() || ctx, t);
-}
-
-// Page transition: a thin orange line sweeps across the screen with the page edge, a soft glow trailing behind it.
-// Once the move ends it fades out where it stopped.
-function drawSweep(ctx, t) {
-  const fade = page.moving ? 0 : (page.endAt ? (t - page.endAt) / 0.45 : 1);
-  if (!page.moving && fade >= 1) return;
-  const a = 1 - clamp(fade, 0, 1);
-  const lw = Math.max(1, Math.round(1.5 * grid.dpr)), glow = Math.round(70 * grid.dpr);
-  let x0, y0, x1, y1, gx0, gy0, gx1, gy1;
-  if (page.vertical) {
-    // Contact comes down from above: the line runs across and sweeps down (or back up)
-    const dir = page.toQ > page.fromQ ? 1 : -1;
-    const y = page.q * grid.h;
-    x0 = 0; x1 = grid.w; y0 = y - lw / 2; y1 = y + lw / 2;
-    gx0 = 0; gx1 = 0; gy0 = y; gy1 = y - dir * glow;
-    ctx.globalAlpha = a;
-    const gr = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
-    gr.addColorStop(0, 'rgba(255,107,26,0.22)'); gr.addColorStop(1, 'rgba(255,107,26,0)');
-    ctx.fillStyle = gr;
-    ctx.fillRect(0, Math.min(y, y - dir * glow), grid.w, glow);
-  } else {
-    const dir = page.to > page.from ? 1 : -1;
-    const pfSide = page.to === -1 || page.from === -1;
-    const x = (pfSide ? 1 + page.p : page.p) * grid.w;
-    x0 = x - lw / 2; x1 = x + lw / 2; y0 = 0; y1 = grid.h;
-    ctx.globalAlpha = a;
-    const gr = ctx.createLinearGradient(x, 0, x - dir * glow, 0);
-    gr.addColorStop(0, 'rgba(255,107,26,0.22)'); gr.addColorStop(1, 'rgba(255,107,26,0)');
-    ctx.fillStyle = gr;
-    ctx.fillRect(Math.min(x, x - dir * glow), 0, glow, grid.h);
-  }
-  ctx.fillStyle = ACCENT;
-  ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
-  ctx.globalAlpha = 1;
 }
