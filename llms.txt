@@ -1,6 +1,6 @@
 # Shining Yu
 
-> Shining Yu is a UI/UX designer and Applied Computer Science student at George Mason University (Software Engineering concentration, minor in Design Thinking, expected Spring 2028), based in the Washington DC area, who designs in Figma and builds in code. Open to Summer 2027 UI/UX internships.
+> Shining Yu is a UI/UX designer and Applied Computer Science student at George Mason University (Software Engineering concentration, minor in Design Thinking, expected Spring 2028), based in the Washington DC area and working in Figma. Open to Summer 2027 UI/UX internships.
 
 Website: https://shiningyu.com
 Email: shiningyu0907@gmail.com
@@ -36,7 +36,7 @@ Every project below is Shining's own design, in the order the portfolio shows th
 - Mindset2Learn (client website, 2026): logo and website redesign for an in-home K-12 tutoring company, live at https://mindset2learn.com
 - Lumnos (Lead Designer, 2024 to 2026): design studio site in black and gold, live at https://epiclegionstudio.github.io/Lumnos/
 - Loren Pierce (Designer, 2024 to 2026): portfolio site for a travel and street photographer, live at https://shiny0907.github.io/Photography-Website/
-- Feline (Designer, 2023 to 2026): Shining's own project, first built in 2023 around a pixel-art cat, now a tiny pixel-art 3D planet of 46 cats to spin, search and meet, live at https://epiclegionstudio.github.io/Feline/
+- Feline (Designer, 2023 to 2026): Shining's own project, first designed in 2023 around a pixel-art cat, now a tiny pixel-art 3D planet of 46 cats to spin, search and meet, live at https://epiclegionstudio.github.io/Feline/
 - Mark's Modpacks (Lead Designer and Manager, 2023 to 2026): redesigned site for a Minecraft modpack creator, built with a small team, live at https://epiclegionstudio.github.io/MarkModpacks/
 - Mindset2Learn Staff (internal web app, 2026): the staff site behind the same tutoring company, with applications, family inquiries, interviews, clients, tutors, availability grids, a tutor map, and pages where applicants apply and book their own interviews
 

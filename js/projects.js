@@ -338,8 +338,8 @@ const ALL = [
     caseStudy: {
       overview: {
         text: [
-          "Mindset2Learn is an in-home tutoring company serving K–12 and college students in Northern Virginia, Maryland, and DC. I redesigned and rebuilt their website from scratch as the company's Executive Assistant.",
-          "I was the only designer and developer: I designed it in Figma, coded it, hosted it on GitHub Pages, and moved the domain over through Cloudflare. I started in October 2026 and the new site went live on mindset2learn.com on November 11, 2026."
+          "Mindset2Learn is an in-home tutoring company serving K–12 and college students in Northern Virginia, Maryland, and DC. I redesigned their website from scratch as the company's Executive Assistant.",
+          "I was the only designer. I designed it in Figma and handled the launch, including moving the domain over through Cloudflare. I started in October 2026 and the new site went live on mindset2learn.com on November 11, 2026."
         ],
         images: [
           { src: 'assets/images/m2l-home-hero.webp', ratio: 1440 / 851, alt: "The Mindset2Learn homepage on desktop: the headline Tutoring that builds confidence, not just grades, beside a photo of a tutor working with a student" }
@@ -357,7 +357,7 @@ const ALL = [
       },
       process: {
         text: [
-          "I started by listing what parents need to know before they reach out: who the tutors are, what ages and subjects are covered, and how to get started. I designed the pages in Figma, then built them by hand.",
+          "I started by listing what parents need to know before they reach out: who the tutors are, what ages and subjects are covered, and how to get started. Then I designed each page in Figma around those answers.",
           "To launch, I got admin access to the company's Cloudflare account and pointed the domain to GitHub Pages, leaving the email records untouched so nobody's email broke. After launch I set up Google Search Console, submitted a sitemap, and updated the Google Business Profile so search results pointed to the new site."
         ],
         images: [
@@ -383,7 +383,7 @@ const ALL = [
       design: {
         text: [
           "The final site has 14 pages: Home; Tutoring, with a page for each stage of school (Pre-K to 5, 6 to 8, 9 to 12, and college) plus Learning Support, SOL Prep, and Foreign Languages; How It Works; About Us; a booking page; and Careers, with a tutor application. It uses real photos of tutors working with students, and every page has a \"Get Started\" button that leads to the free assessment form. The Careers page also collects tutor applications, which helps with hiring.",
-          "The company now owns and controls its own site, and I can update it any time.",
+          "The company now owns and controls its own site, so updates no longer have to go through an agency.",
           "The owner and the leadership team loved it, and it's in real use: tutors find the job on the Careers page and apply through it."
         ],
         // Every page of the live site, whole, as of December 2026: desktop in the menu's order, then the phone layout
@@ -632,7 +632,7 @@ const ALL = [
           { src: 'assets/images/fe-final-planet.webp', alt: "The planet: a pixel-art Earth in space with cat name tags like Maine Coon, Manx and Norwegian Forest Cat, the sun glowing behind, and the Library of 46 cats on the left" }
         ] },
       problem:   { text: [
-          "The 2023 version was the first website I ever designed, and I coded it myself. I didn't know how to design yet. I was testing the waters, and figuring out how to make a website is how I got into design.",
+          "The 2023 version was the first website I ever designed. I didn't know how to design yet. I was testing the waters, and working on it is how I got into design.",
           "It was pink and purple, the pages didn't hold together, and on phones the layout fell apart."
         ], images: [
           { src: 'assets/images/fe-old-index.webp', alt: "The 2023 home page: a pixel-art banner of a cat on a window ledge looking out over a purple night city under a full moon, titled Shiny's Website, above a counter, a dice roll and test forms in plain browser styling" },
@@ -727,7 +727,7 @@ const ALL = [
         ] },
       process:   { text: [
           "I reopened the design in Figma and started with research, comparing display typefaces until I found one with the heavy, square shapes of Minecraft's blocks.",
-          "Then I rebuilt each section with more room around it, and tried two layouts for the modpack picker before settling on the stacked list. I also removed the navigation bar, since a single scrolling page doesn't need one."
+          "Then I redesigned each section with more room around it, and tried two layouts for the modpack picker before settling on the stacked list. I also removed the navigation bar, since a single scrolling page doesn't need one."
         ], images: [
           { src: 'assets/images/el-figma-home.webp', alt: "The Figma design of the home page: MARK'S MODPACKS over the night forest, the two intro lines, and the stacked modpack list beside a screenshot" },
           { src: 'assets/images/el-figma-picker.webp', alt: "Two Figma layouts for the modpack picker: the stacked list beside a tilted screenshot, and the name and description above a wide screenshot" }
