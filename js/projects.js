@@ -52,9 +52,9 @@ const ALL = [
       // logo frames, wordmarks and first sketch), then earlier versions of screens that changed, then the
       // explorations set aside (the Graveyard page), and the wireframes last, on the outskirts.
       process:   { text: [
-          "I gave everyone on the team a role and tasks, and we met on a call every week to go over the work. We all had different ideas, so we talked them through, and reworked the whole project from Nexus into Colliseam. Feedback from testers helped us fix a bunch of bugs and improve things like making posts.",
+          "I gave everyone on the team a role and tasks, and we met on a call every week to go over the work. We all had different ideas, so we talked them through, and reworked the whole project from Nexus into Colliseam. Feedback from testers helped us fix a bunch of bugs and improve things like making posts. We also presented it to our parents and their peers.",
           "I designed it all in Figma first, from 2024 to 2025. Every frame from that file is here: the wireframes, the landing pages and screens we set aside, and the finished design.",
-          "The old name had its own logo. I started from a moodboard of atoms, orbits and wireframe globes, for people connecting around one center, and drew the mark as a globe of orbits."
+          "Nexus had its own logo, a globe of orbits, which came from a moodboard of atoms, orbits and wireframe globes."
         ], images: [
           { src: 'assets/images/colliseam-home-full.webp', alt: "Home: your projects and tasks, recent posts and activity" },
           { src: 'assets/images/colliseam-project-chat.webp', alt: "A project's chat: channels on the left, members by role on the right" },
