@@ -3,6 +3,7 @@
 // makes it large (a full page shows at a readable width from its top: scroll to read it to the end); the arrows go
 // to the one before or after. SEE ALL zooms out over the whole set. Clicking empty space, Escape, BACK TO CASE
 // STUDY or the browser's back button closes it (from a large picture, the first of those goes back to roaming).
+// On a touchscreen, touching empty space never closes it: fingers land there all the time while pinching and moving.
 // case.js opens it (openPlayground) from a picture on the strip, or from a section's EXPLORE ALL card.
 // It stays light with a lot of pictures (a section can hold 200): each shows as a small copy (js/thumbs.js), a
 // sharper one once it's on screen and large enough to need it, and the original only when it's opened large. While
@@ -27,7 +28,7 @@ const Z_MAX = 3;
 const pg = {
   open: false, title: '', items: [], figs: [], rects: [], box: null, focus: -1,
   cam: { x: 0, y: 0, z: 1 }, tgt: { x: 0, y: 0, z: 1 }, zMin: 0.3,
-  ptrs: new Map(), drag: null, pinch: null, moved: false, press: null, pushed: false, returnFocus: null, applied: '', vw: 0, vh: 0
+  ptrs: new Map(), drag: null, pinch: null, moved: false, press: null, touchAt: -1e9, pushed: false, returnFocus: null, applied: '', vw: 0, vh: 0
 };
 export function playgroundOpen() { return pg.open; }
 
@@ -383,6 +384,11 @@ viewEl.addEventListener('wheel', function (e) {
   zoomAt(Math.exp(-clamp(dy, -200, 200) * 0.0016), e.clientX, e.clientY, false);
 }, { passive: false });
 
+// Fingers on the pictures belong to the playground alone: no page zoom, no double-tap zoom, no swipe back from the
+// edge of the screen (Safari's, which would close it). That also stops the browser's own click, so release() below
+// works out a finger's tap itself.
+viewEl.addEventListener('touchstart', function (e) { if (pg.open && e.cancelable) e.preventDefault(); }, { passive: false });
+
 // Dragging (one pointer) and pinching (two). The listeners for the rest of a drag go on the window, so a press
 // that ends where it began is still an ordinary click on that picture.
 viewEl.addEventListener('pointerdown', function (e) {
@@ -396,7 +402,7 @@ viewEl.addEventListener('pointerdown', function (e) {
     pg.press = fig ? +fig.dataset.i : -1;
     // Catch the view where it is: a glide still running from a throw would otherwise jump on the first move
     pg.tgt = { x: pg.cam.x, y: pg.cam.y, z: pg.cam.z };
-    pg.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, cam0: { x: pg.cam.x, y: pg.cam.y, z: pg.cam.z }, vx: 0, vy: 0, at: performance.now(), lx: e.clientX, ly: e.clientY };
+    pg.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, cam0: { x: pg.cam.x, y: pg.cam.y, z: pg.cam.z }, vx: 0, vy: 0, at: performance.now(), t0: performance.now(), lx: e.clientX, ly: e.clientY };
   } else if (pg.ptrs.size === 2) {
     const p = Array.from(pg.ptrs.values());
     pg.drag = null;
@@ -431,6 +437,8 @@ window.addEventListener('pointermove', function (e) {
 function release(e) {
   if (!pg.ptrs.has(e.pointerId)) return;
   pg.ptrs.delete(e.pointerId);
+  const touch = e.pointerType !== 'mouse';
+  if (touch) pg.touchAt = performance.now();
   const g = pg.drag;
   if (pg.pinch) { if (pg.ptrs.size < 2) pg.pinch = null; if (!pg.ptrs.size) pg.tgt = bounded(pg.tgt); return; }
   pg.drag = null;
@@ -452,6 +460,9 @@ function release(e) {
     pg.tgt = bounded({ x: pg.cam.x - vx * 220 / pg.cam.z, y: pg.cam.y - vy * 220 / pg.cam.z, z: pg.cam.z });
     // and no click from the end of the drag
     setTimeout(function () { pg.moved = false; }, 0);
+  } else if (touch && e.type === 'pointerup' && performance.now() - g.t0 < 600 && performance.now() - pg.openedAt >= 450) {
+    // A finger's tap: a picture opens large (or lets go); empty space only lets go of a large one
+    if (pg.press >= 0 && pg.press !== pg.focus) setFocus(pg.press); else if (pg.focus >= 0) unfocus();
   }
 }
 window.addEventListener('pointerup', release);
@@ -464,6 +475,7 @@ root.addEventListener('click', function (e) {
   pg.press = null;
   if (!pg.open || pg.moved || performance.now() - pg.openedAt < 450) return;
   if (!viewEl.contains(e.target)) return; // the bar and the caption have their own buttons
+  if (e.detail > 0 && performance.now() - pg.touchAt < 800) return;   // a finger's tap: release() has dealt with it
   // A mouse or touch click goes to whatever the press began on; a keyboard click to the focused picture
   let i = -1;
   if (e.detail > 0 && press !== null) i = press;
