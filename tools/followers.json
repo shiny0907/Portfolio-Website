@@ -1,18 +1,18 @@
 {
   "tiktok": {
-    "count": 61800,
-    "checked": "2026-12-31"
+    "count": 62100,
+    "checked": "2027-01-01"
   },
   "tiktokLikes": {
-    "count": 5500000,
-    "checked": "2026-12-31"
+    "count": 5600000,
+    "checked": "2027-01-01"
   },
   "instagram": {
-    "count": 80,
-    "checked": "2026-12-31"
+    "count": 90,
+    "checked": "2027-01-01"
   },
   "facebook": {
-    "count": 4329,
-    "checked": "2026-12-31"
+    "count": 4456,
+    "checked": "2027-01-01"
   }
 }
